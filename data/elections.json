@@ -1,0 +1,237 @@
+{
+  "_help": "Historical results. Student actions never change these numbers. null = not yet sourced; the app shows it as [Fact missing].",
+  "elections": [
+    {
+      "id": "1928",
+      "date": "1928-05-20",
+      "totalSeats": 491,
+      "turnoutPercent": 75.6,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 54,
+          "votePercent": 10.6
+        },
+        {
+          "party": "SPD",
+          "seats": 153,
+          "votePercent": 29.8
+        },
+        {
+          "party": "DDP",
+          "seats": 25,
+          "votePercent": 4.9
+        },
+        {
+          "party": "Z",
+          "seats": 62,
+          "votePercent": 12.1
+        },
+        {
+          "party": "BVP",
+          "seats": 16,
+          "votePercent": 3.1
+        },
+        {
+          "party": "DVP",
+          "seats": 45,
+          "votePercent": 8.7
+        },
+        {
+          "party": "DNVP",
+          "seats": 73,
+          "votePercent": 14.3
+        },
+        {
+          "party": "WP",
+          "seats": 23,
+          "votePercent": null,
+          "source": "lemo-wp"
+        },
+        {
+          "party": "NSDAP",
+          "seats": 12,
+          "votePercent": 2.6
+        },
+        {
+          "party": "OTH",
+          "seats": 28,
+          "votePercent": null
+        }
+      ],
+      "note": "The Wirtschaftspartei and the other small parties won 13.9% together. The source gives no separate share. The USPD won 0.1% and no seat."
+    },
+    {
+      "id": "1930",
+      "date": "1930-09-14",
+      "totalSeats": 577,
+      "turnoutPercent": 82,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 77,
+          "votePercent": 13.1
+        },
+        {
+          "party": "SPD",
+          "seats": 143,
+          "votePercent": 24.5
+        },
+        {
+          "party": "DDP",
+          "seats": 20,
+          "votePercent": 3.8
+        },
+        {
+          "party": "Z",
+          "seats": 68,
+          "votePercent": 11.8
+        },
+        {
+          "party": "BVP",
+          "seats": 19,
+          "votePercent": 3
+        },
+        {
+          "party": "DVP",
+          "seats": 30,
+          "votePercent": 4.8
+        },
+        {
+          "party": "DNVP",
+          "seats": 41,
+          "votePercent": 7
+        },
+        {
+          "party": "WP",
+          "seats": 23,
+          "votePercent": null,
+          "source": "lemo-wp"
+        },
+        {
+          "party": "NSDAP",
+          "seats": 107,
+          "votePercent": 18.3
+        },
+        {
+          "party": "OTH",
+          "seats": 49,
+          "votePercent": null
+        }
+      ],
+      "note": "The Wirtschaftspartei and the other small parties won 13.8% together. The source gives no separate share. The DDP ran as Deutsche Staatspartei."
+    },
+    {
+      "id": "1932-07",
+      "date": "1932-07-31",
+      "totalSeats": 608,
+      "turnoutPercent": 84.1,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 89,
+          "votePercent": 14.6
+        },
+        {
+          "party": "SPD",
+          "seats": 133,
+          "votePercent": 21.6
+        },
+        {
+          "party": "DDP",
+          "seats": 4,
+          "votePercent": 1
+        },
+        {
+          "party": "Z",
+          "seats": 75,
+          "votePercent": 12.4
+        },
+        {
+          "party": "BVP",
+          "seats": 22,
+          "votePercent": 3.3
+        },
+        {
+          "party": "DVP",
+          "seats": 7,
+          "votePercent": 1.2
+        },
+        {
+          "party": "DNVP",
+          "seats": 37,
+          "votePercent": 5.9
+        },
+        {
+          "party": "NSDAP",
+          "seats": 230,
+          "votePercent": 37.4
+        },
+        {
+          "party": "OTH",
+          "seats": 11,
+          "votePercent": 2
+        }
+      ],
+      "note": "The Wirtschaftspartei is counted under Others. The DDP ran as Deutsche Staatspartei."
+    },
+    {
+      "id": "1932-11",
+      "date": "1932-11-06",
+      "totalSeats": 584,
+      "turnoutPercent": 80.6,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 100,
+          "votePercent": 16.9
+        },
+        {
+          "party": "SPD",
+          "seats": 121,
+          "votePercent": 20.4
+        },
+        {
+          "party": "DDP",
+          "seats": 2,
+          "votePercent": 1
+        },
+        {
+          "party": "Z",
+          "seats": 70,
+          "votePercent": 11.9
+        },
+        {
+          "party": "BVP",
+          "seats": 20,
+          "votePercent": 3.1
+        },
+        {
+          "party": "DVP",
+          "seats": 11,
+          "votePercent": 1.9
+        },
+        {
+          "party": "DNVP",
+          "seats": 52,
+          "votePercent": 8.7
+        },
+        {
+          "party": "NSDAP",
+          "seats": 196,
+          "votePercent": 33.1
+        },
+        {
+          "party": "OTH",
+          "seats": 12,
+          "votePercent": 2.6
+        }
+      ],
+      "note": "The Wirtschaftspartei is counted under Others. The DDP ran as Deutsche Staatspartei."
+    }
+  ]
+}

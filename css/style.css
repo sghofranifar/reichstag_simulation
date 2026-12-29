@@ -1,0 +1,22 @@
+/* Large text and large touch targets, because students read this on iPads. */
+:root { --ink: #2a211a; --paper: #fbf7f0; --line: #d8cbb8; --wood: #6d4528; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.125rem/1.55 -apple-system, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+header { background: var(--wood); color: #fff; padding: 1rem 1.5rem; }
+header h1, header p { margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+#party-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .75rem; }
+.party { min-height: 5rem; text-align: left; font: inherit; color: inherit; background: #fff;
+  border: 1px solid var(--line); border-left: 1rem solid var(--party); border-radius: .5rem; padding: .75rem 1rem; }
+.party strong { display: block; font-size: 1.3rem; }
+.party:disabled { opacity: 1; background: #f1ebe1; }
+dialog { width: min(46rem, 94vw); max-height: 90vh; overflow: auto; border: 0; border-top: .75rem solid var(--party, var(--wood)); border-radius: .5rem; padding: 1.25rem 1.5rem; color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { margin-top: 0; }
+.close { min-height: 3rem; min-width: 8rem; font: inherit; border: 2px solid var(--wood); background: #fff; color: var(--ink); border-radius: .5rem; }
+.term { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--wood); padding: .35rem .1rem; min-height: 2.75rem; }
+.source { font-size: .9rem; color: #5c4c3d; }
+.missing { background: #ffe9a8; font-weight: 600; padding: 0 .25rem; }
+.inferred { border: 1px dashed var(--wood); padding: 0 .3rem; font-size: .9rem; }
+blockquote { margin: .5rem 0; padding-left: 1rem; border-left: .25rem solid var(--line); }
+button:focus-visible, a:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 2px; }

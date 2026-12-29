@@ -1,0 +1,41 @@
+{
+  "_help": "German terms that students can tap. In any text, write [[Term]] to make it tappable. The word in the brackets must match a key below.",
+  "terms": {
+    "Panzerkreuzer A": {
+      "text": "An armoured warship for the navy. Its military value was doubtful, and it was very expensive.",
+      "source": "lemo-cruiser"
+    },
+    "Große Koalition": {
+      "text": "A government of the SPD together with middle-class parties, including the DVP. Müller's cabinet of 1928 to 1930 is an example.",
+      "source": "bpb-1924"
+    },
+    "Bürgerblock": {
+      "text": "A government of middle-class and right-wing parties without the SPD: Zentrum, BVP, DVP and DNVP.",
+      "source": "bpb-1924"
+    },
+    "Fraktionszwang": {
+      "text": "Pressure on deputies to vote with their own parliamentary group. In November 1928 it forced SPD ministers to vote against the decision of their own cabinet.",
+      "source": "lemo-cruiser"
+    },
+    "Arbeitslosenversicherung": {
+      "text": "Unemployment insurance, introduced in 1927. Employers and employees each paid half of the contributions.",
+      "source": "bpb-1924"
+    },
+    "Young-Plan": {
+      "text": "A new plan for German reparations, named after the American expert Owen Young and presented in 1929. It lowered the yearly payments, which were to run until 1988.",
+      "source": "lemo-young"
+    },
+    "Volksbegehren": {
+      "text": "A petition for a referendum. If enough voters sign, a [[Volksentscheid]] can follow.",
+      "source": "lemo-cruiser"
+    },
+    "Volksentscheid": {
+      "text": "A referendum: the voters decide on a law directly.",
+      "source": "lemo-constitution"
+    },
+    "Mittelstand": {
+      "text": "The middle class of small business owners, craftsmen and property owners.",
+      "source": "lemo-wp"
+    }
+  }
+}

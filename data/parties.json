@@ -1,0 +1,85 @@
+{
+  "_help": "Names, colours and who plays the party. 'group' = students, 'app' = played by the app.",
+  "parties": [
+    {
+      "id": "KPD",
+      "short": "KPD",
+      "nameDe": "Kommunistische Partei Deutschlands",
+      "nameEn": "Communist Party of Germany",
+      "playedBy": "group",
+      "colour": "#8E1B1B"
+    },
+    {
+      "id": "SPD",
+      "short": "SPD",
+      "nameDe": "Sozialdemokratische Partei Deutschlands",
+      "nameEn": "Social Democratic Party of Germany",
+      "playedBy": "group",
+      "colour": "#D7263D"
+    },
+    {
+      "id": "DDP",
+      "short": "DDP",
+      "nameDe": "Deutsche Demokratische Partei",
+      "nameEn": "German Democratic Party",
+      "playedBy": "group",
+      "colour": "#E0B100"
+    },
+    {
+      "id": "Z",
+      "short": "Zentrum",
+      "nameDe": "Deutsche Zentrumspartei",
+      "nameEn": "Centre Party",
+      "playedBy": "group",
+      "colour": "#3B3B3B"
+    },
+    {
+      "id": "BVP",
+      "short": "BVP",
+      "nameDe": "Bayerische Volkspartei",
+      "nameEn": "Bavarian People's Party",
+      "playedBy": "group",
+      "colour": "#4FA3D1"
+    },
+    {
+      "id": "DVP",
+      "short": "DVP",
+      "nameDe": "Deutsche Volkspartei",
+      "nameEn": "German People's Party",
+      "playedBy": "group",
+      "colour": "#1F5FA8"
+    },
+    {
+      "id": "DNVP",
+      "short": "DNVP",
+      "nameDe": "Deutschnationale Volkspartei",
+      "nameEn": "German National People's Party",
+      "playedBy": "group",
+      "colour": "#2E5E4E"
+    },
+    {
+      "id": "WP",
+      "short": "WP",
+      "nameDe": "Wirtschaftspartei",
+      "nameEn": "Economic Party",
+      "playedBy": "app",
+      "colour": "#8A6D3B"
+    },
+    {
+      "id": "NSDAP",
+      "short": "NSDAP",
+      "nameDe": "Nationalsozialistische Deutsche Arbeiterpartei",
+      "nameEn": "National Socialist German Workers' Party",
+      "playedBy": "app",
+      "colour": "#6B4A2B"
+    },
+    {
+      "id": "OTH",
+      "short": "Others",
+      "nameDe": "Sonstige",
+      "nameEn": "Other small parties",
+      "playedBy": "app",
+      "colour": "#8C8C8C"
+    }
+  ]
+}

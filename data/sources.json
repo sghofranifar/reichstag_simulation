@@ -1,0 +1,170 @@
+{
+  "_help": "Every source gets a short id. Facts in other files point to that id. 'consulted' says whether the source was really opened while the data was written.",
+  "sources": {
+    "falter1986": {
+      "title": "Falter, Lindenberger, Schumann: Wahlen und Abstimmungen in der Weimarer Republik (1986)",
+      "url": null,
+      "consulted": false
+    },
+    "bundestag-results": {
+      "title": "German Bundestag: Reichstagswahlergebnisse und Mandate in der Weimarer Republik (based on Falter et al. 1986)",
+      "url": "https://www.bundestag.de/resource/blob/190456/f8d637d1039a06a614cff0264f8b5d10/reichstagswahlergebnisse.pdf",
+      "consulted": true
+    },
+    "lemo-spd": {
+      "title": "LeMO, German Historical Museum: SPD",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/spd",
+      "consulted": true
+    },
+    "lemo-kpd": {
+      "title": "LeMO, German Historical Museum: KPD",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/kpd",
+      "consulted": true
+    },
+    "lemo-zentrum": {
+      "title": "LeMO, German Historical Museum: Zentrum",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/zentrum",
+      "consulted": true
+    },
+    "lemo-bvp": {
+      "title": "LeMO, German Historical Museum: BVP",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/bvp",
+      "consulted": true
+    },
+    "lemo-ddp": {
+      "title": "LeMO, German Historical Museum: DDP",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/ddp",
+      "consulted": true
+    },
+    "lemo-dvp": {
+      "title": "LeMO, German Historical Museum: DVP",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/dvp",
+      "consulted": true
+    },
+    "lemo-dnvp": {
+      "title": "LeMO, German Historical Museum: DNVP",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/dnvp",
+      "consulted": true
+    },
+    "lemo-wp": {
+      "title": "LeMO, German Historical Museum: Wirtschaftspartei",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/wirtschaftspartei",
+      "consulted": true
+    },
+    "lemo-cruiser": {
+      "title": "LeMO, German Historical Museum: Panzerkreuzer",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer",
+      "consulted": true
+    },
+    "lemo-insurance": {
+      "title": "LeMO, German Historical Museum: Arbeitslosenversicherung 1927",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/arbeitslosenversicherung-1927",
+      "consulted": true
+    },
+    "lemo-cabinets": {
+      "title": "LeMO, German Historical Museum: Kabinette",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/kabinette",
+      "consulted": true
+    },
+    "lemo-electoral-law": {
+      "title": "LeMO, German Historical Museum: Wahlrecht",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/wahlrecht",
+      "consulted": true
+    },
+    "lemo-constitution": {
+      "title": "LeMO, German Historical Museum: Verfassung",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/verfassung",
+      "consulted": true
+    },
+    "lemo-young": {
+      "title": "LeMO, German Historical Museum: Young-Plan 1929",
+      "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/aussenpolitik/young-plan-1929",
+      "consulted": true
+    },
+    "bpb-1918": {
+      "title": "bpb: Vom Kaiserreich zur Republik 1918/19",
+      "url": "https://www.bpb.de/themen/erster-weltkrieg-weimar/weimarer-republik/275834/vom-kaiserreich-zur-republik-1918-19/",
+      "consulted": true
+    },
+    "bpb-1924": {
+      "title": "bpb: Zwischen Festigung und Gefährdung 1924-1929",
+      "url": "https://www.bpb.de/themen/erster-weltkrieg-weimar/weimarer-republik/275840/zwischen-festigung-und-gefaehrdung-1924-1929/",
+      "consulted": true
+    },
+    "bpb-1930": {
+      "title": "bpb: Zerstörung der Demokratie 1930-1933",
+      "url": "https://www.bpb.de/themen/erster-weltkrieg-weimar/weimarer-republik/275841/zerstoerung-der-demokratie-1930-1933/",
+      "consulted": true
+    },
+    "rt-1928-07-04-p50": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 50",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00061.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p55": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 55",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00066.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p65": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 65",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00076.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p66": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 66",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00077.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p67": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 67",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00078.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p68": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 68",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00079.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p72": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 72",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00083.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p73": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 73",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00084.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p77": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 77",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00088.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p78": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 78",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00089.html",
+      "consulted": true
+    },
+    "rt-1928-07-04-p82": {
+      "title": "Reichstag minutes, 5th sitting, 4 July 1928, p. 82",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00093.html",
+      "consulted": true
+    },
+    "rt-1928-07-05-votes": {
+      "title": "Reichstag minutes, 6th sitting, 5 July 1928, roll-call votes, pp. 117-120",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00128.html",
+      "consulted": true
+    },
+    "rt-1928-11-16-votes": {
+      "title": "Reichstag minutes, 15th sitting, 16 November 1928, roll-call votes, pp. 389-392",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html",
+      "consulted": true
+    },
+    "rt-1930-03-12-votes": {
+      "title": "Reichstag minutes, 140th sitting, 12 March 1930, roll-call votes, pp. 4402-4412",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000111_00258.html",
+      "consulted": true
+    }
+  }
+}
