@@ -25,5 +25,5 @@
 
 ## Decisions
 
-- Should a student group play the DNVP? It was an antisemitic party that campaigned with the NSDAP in 1929. The brief lets the app play only the NSDAP, the President and very small parties. The extract chosen here contains no antisemitism.
+- Decided by the teacher: a student group plays the DNVP. The party was antisemitic and campaigned with the NSDAP in 1929. The extract chosen here contains no antisemitism.
 - Should the BVP be a student group or be played by the app? It had 16 seats.
