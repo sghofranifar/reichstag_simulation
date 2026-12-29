@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Only needed to renew the files in /lib. In this folder run: npm install && npm run build",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "three": "0.188.0", "d3": "7.9.2", "esbuild": "0.28.2",
+    "@fontsource-variable/jost": "6.0.0", "@fontsource-variable/inter": "6.0.1"
+  }
+}

@@ -147,3 +147,29 @@ Written by tools/check-data.mjs. Edit the data files, then run the script again.
 | [ ] | Glossary, Volksbegehren | A petition for a referendum. If enough voters sign, a [[Volksentscheid]] can follow. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
 | [ ] | Glossary, Volksentscheid | A referendum: the voters decide on a law directly. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/verfassung |
 | [ ] | Glossary, Mittelstand | The middle class of small business owners, craftsmen and property owners. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/wirtschaftspartei |
+| [ ] | Round "The cruiser vote", motion | The Reichstag asks the government to stop building [[Panzerkreuzer A]]. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", situation | In the 1928 campaign the SPD criticised the plan to build the cruiser. Its slogan was "Kinderspeisung statt Panzerkreuzer" (school meals instead of an armoured cruiser). | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
+| [ ] | Round "The cruiser vote", situation | After the election the new cabinet under Hermann Müller (SPD) agreed to build the ship, in order to avoid a government crisis. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
+| [ ] | Round "The cruiser vote", situation | Many SPD members were outraged. Under this pressure the SPD group now asks the Reichstag to stop the construction. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
+| [ ] | Round "The cruiser vote", situation | The military value of the ship was doubtful, and it was very expensive. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
+| [ ] | Round "The cruiser vote", history | The motion failed: 202 yes, 257 no, 8 abstentions. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", history | The SPD ministers had to vote with their group, against the decision of their own cabinet. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
+| [ ] | Round "The cruiser vote", history | A government crisis was avoided, but many people accused the SPD of hypocrisy. | https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/panzerkreuzer |
+| [ ] | Round "The cruiser vote", history | The groups in the chamber differed a little from the election table. The DNVP group had 78 members in this roll call, the election table gives the party 73 seats. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of KPD | 51 yes, 0 no, 0 abstentions (group of 54) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of SPD | 151 yes, 0 no, 0 abstentions (group of 153) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of DDP | 0 yes, 20 no, 0 abstentions (group of 25) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of Z | 0 yes, 57 no, 0 abstentions (group of 61) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of BVP | 0 yes, 16 no, 0 abstentions (group of 17) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of DVP | 0 yes, 44 no, 0 abstentions (group of 45) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of DNVP | 0 yes, 72 no, 0 abstentions (group of 78) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of WP | 0 yes, 23 no, 0 abstentions (group of 23) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of NSDAP | 0 yes, 11 no, 0 abstentions (group of 12) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", real vote of OTH | 0 yes, 14 no, 8 abstentions (group of 23) | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of KPD | yes. The KPD wanted to ban armoured cruisers. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of SPD | yes. The SPD had campaigned against the cruiser, but its ministers had agreed to it. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of DDP | no. The DDP holds to the decision of the cabinet. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of Z | no. The Zentrum holds to the decision of the cabinet. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of BVP | no. The BVP decides case by case and is not bound to the government programme. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of DVP | no. The DVP holds to the decision of the cabinet. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |
+| [ ] | Round "The cruiser vote", party line of DNVP | no. The DNVP wants the ship to be built. | https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000107_00400.html |

@@ -1,0 +1,398 @@
+{
+  "_help": "The consequence rules. Every number and every reason here is a MODEL ASSUMPTION and no historical fact. Change numbers or sentences as you like, then run: node tools/check-data.mjs. 'when' can hold: party (a list), vote, result (passes or fails), agreement (kept or broken), bothInCabinet. An agreement rule counts once, however many agreements there are. All conditions must be true. 'bar' is trust or unity (the acting party) or stability or parliament (shared by all).",
+  "label": "Model assumptions, no historical facts",
+  "start": {
+    "trust": 50,
+    "unity": 50,
+    "stability": 50,
+    "parliament": 50
+  },
+  "bars": {
+    "trust": {
+      "name": "Voter trust",
+      "scope": "party",
+      "low": "voters turn away",
+      "high": "voters stay loyal"
+    },
+    "unity": {
+      "name": "Party unity",
+      "scope": "party",
+      "low": "open conflict",
+      "high": "the group stands together"
+    },
+    "stability": {
+      "name": "Government stability",
+      "scope": "shared",
+      "low": "close to collapse",
+      "high": "secure"
+    },
+    "parliament": {
+      "name": "Strength of parliament",
+      "scope": "shared",
+      "low": "the President decides",
+      "high": "the Reichstag decides"
+    }
+  },
+  "cabinet": [
+    "SPD",
+    "DDP",
+    "Z",
+    "BVP",
+    "DVP"
+  ],
+  "goals": [
+    {
+      "id": "promise",
+      "text": "Keep the trust of our voters",
+      "bar": "trust",
+      "direction": 1
+    },
+    {
+      "id": "together",
+      "text": "Keep our own group together",
+      "bar": "unity",
+      "direction": 1
+    },
+    {
+      "id": "cabinet",
+      "text": "Keep the cabinet in office",
+      "bar": "stability",
+      "direction": 1
+    },
+    {
+      "id": "pressure",
+      "text": "Put the cabinet under pressure",
+      "bar": "stability",
+      "direction": -1
+    },
+    {
+      "id": "reichstag",
+      "text": "Show that the Reichstag can decide",
+      "bar": "parliament",
+      "direction": 1
+    }
+  ],
+  "rules": [
+    {
+      "id": "spd-yes-trust",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 10,
+      "reason": "The SPD votes as it promised in the campaign."
+    },
+    {
+      "id": "spd-yes-stability",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "stability",
+      "change": -10,
+      "reason": "SPD ministers vote against a decision of their own cabinet."
+    },
+    {
+      "id": "spd-abstain-trust",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -10,
+      "reason": "SPD voters expected a clear vote against the cruiser."
+    },
+    {
+      "id": "spd-abstain-unity",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -5,
+      "reason": "The left wing and the ministers of the SPD blame each other."
+    },
+    {
+      "id": "spd-no-trust",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": -15,
+      "reason": "The SPD breaks its campaign promise in public."
+    },
+    {
+      "id": "spd-no-unity",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "no"
+      },
+      "bar": "unity",
+      "change": -15,
+      "reason": "Many SPD members reject the decision of their ministers."
+    },
+    {
+      "id": "spd-no-stability",
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "no"
+      },
+      "bar": "stability",
+      "change": 10,
+      "reason": "The largest party in the cabinet supports the cabinet's decision."
+    },
+    {
+      "id": "kpd-yes-trust",
+      "when": {
+        "party": [
+          "KPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The KPD repeats its demand to ban armoured cruisers."
+    },
+    {
+      "id": "kpd-abstain-trust",
+      "when": {
+        "party": [
+          "KPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -15,
+      "reason": "KPD voters do not understand why their party gives up its own demand."
+    },
+    {
+      "id": "kpd-abstain-unity",
+      "when": {
+        "party": [
+          "KPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Members ask whether the party still follows its line."
+    },
+    {
+      "id": "line-unity",
+      "when": {
+        "party": [
+          "KPD",
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP",
+          "DNVP"
+        ],
+        "vote": "line"
+      },
+      "bar": "unity",
+      "change": 5,
+      "reason": "The group votes together and follows the party line."
+    },
+    {
+      "id": "centre-no-trust",
+      "when": {
+        "party": [
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "Voters see that the party keeps to its decision."
+    },
+    {
+      "id": "partner-abstain-stability",
+      "when": {
+        "party": [
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "stability",
+      "change": -5,
+      "reason": "A partner in the cabinet no longer defends the cabinet's decision."
+    },
+    {
+      "id": "partner-abstain-unity",
+      "when": {
+        "party": [
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Part of the group wanted to support the cabinet openly."
+    },
+    {
+      "id": "bvp-yes-stability",
+      "when": {
+        "party": [
+          "BVP"
+        ],
+        "vote": "yes"
+      },
+      "bar": "stability",
+      "change": -10,
+      "reason": "A partner in the cabinet votes against the cabinet's decision."
+    },
+    {
+      "id": "bvp-yes-trust",
+      "when": {
+        "party": [
+          "BVP"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": -10,
+      "reason": "Conservative voters are surprised to see the BVP vote with the SPD and the KPD."
+    },
+    {
+      "id": "dnvp-no-trust",
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "DNVP voters want a stronger navy."
+    },
+    {
+      "id": "passes-stability",
+      "when": {
+        "result": "passes"
+      },
+      "bar": "stability",
+      "change": -20,
+      "reason": "The Reichstag overturns a decision of the cabinet."
+    },
+    {
+      "id": "passes-parliament",
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": 10,
+      "reason": "The Reichstag corrects the government by its own majority."
+    },
+    {
+      "id": "fails-stability",
+      "when": {
+        "result": "fails"
+      },
+      "bar": "stability",
+      "change": 5,
+      "reason": "The cabinet's decision stands and the government stays in office."
+    },
+    {
+      "id": "fails-parliament",
+      "when": {
+        "result": "fails"
+      },
+      "bar": "parliament",
+      "change": -5,
+      "reason": "The public sees a Reichstag that argues for weeks and changes nothing."
+    },
+    {
+      "id": "kept-cabinet",
+      "when": {
+        "agreement": "kept",
+        "bothInCabinet": true
+      },
+      "bar": "stability",
+      "change": 5,
+      "reason": "Partners in the cabinet kept their agreements."
+    },
+    {
+      "id": "kept-unity",
+      "when": {
+        "agreement": "kept"
+      },
+      "bar": "unity",
+      "change": 5,
+      "reason": "The group sees that its leaders can negotiate."
+    },
+    {
+      "id": "broken-unity",
+      "when": {
+        "agreement": "broken"
+      },
+      "bar": "unity",
+      "change": -5,
+      "reason": "The group asks why an agreement was not kept."
+    },
+    {
+      "id": "broken-cabinet",
+      "when": {
+        "agreement": "broken",
+        "bothInCabinet": true
+      },
+      "bar": "stability",
+      "change": -10,
+      "reason": "Partners in the cabinet trust each other less."
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "pressures",
+      "question": "Which pressures on real deputies were missing here?",
+      "prompts": [
+        "street violence",
+        "mass unemployment",
+        "threats",
+        "party members",
+        "Hindenburg's aims"
+      ]
+    },
+    {
+      "id": "hindsight",
+      "question": "What did you know that people at the time could not know?",
+      "prompts": []
+    },
+    {
+      "id": "rule",
+      "question": "Pick one consequence rule. Do you find it convincing? Why?",
+      "prompts": [],
+      "pickRule": true
+    },
+    {
+      "id": "limits",
+      "question": "What could your choice not have changed?",
+      "prompts": []
+    }
+  ]
+}

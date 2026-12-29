@@ -3,28 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weimar Reichstag: party info boxes</title>
+  <title>Weimar Reichstag</title>
+  <meta name="claude:search" content="A 3D classroom simulation of the Weimar Reichstag in 1928. Groups choose a party, negotiate, give a short speech and vote on the armoured cruiser while 491 wooden figures raise their cards. Consequence bars, a comparison with the real roll call and a written evaluation follow. There is also a flat seating plan.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Weimar Reichstag</h1>
-    <p id="session-title"></p>
+  <!-- The two pictures of the chamber. Only one is visible at a time. -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="plan" hidden><svg role="img" aria-label="Seating plan of the Reichstag"></svg></div>
+  <div id="plates"></div>
+
+  <header id="top">
+    <p id="brand">Reichstag <span>1928</span></p>
+    <ol id="steps" aria-label="Phases of this round"></ol>
+    <div id="tools">
+      <button id="view-button" type="button"></button>
+      <button id="quality-button" type="button"></button>
+    </div>
   </header>
+
   <main>
-    <section aria-labelledby="h-parties">
-      <h2 id="h-parties">Parties</h2>
-      <p>Tap a party to open its info box.</p>
-      <div id="party-list"></div>
-    </section>
-    <section aria-labelledby="h-events">
-      <h2 id="h-events">What happened</h2>
-      <ol id="events"></ol>
-    </section>
+    <section id="start" aria-labelledby="start-title"></section>
+    <section id="panel" aria-live="polite" hidden></section>
+    <section id="caption" aria-live="polite" hidden></section>
+    <section id="counter" aria-label="Seats and votes" hidden></section>
   </main>
-  <!-- One dialog for info boxes and one for glossary terms, filled by js/infobox.js -->
-  <dialog id="info-dialog" aria-labelledby="info-heading"></dialog>
-  <dialog id="term-dialog" aria-labelledby="term-heading"></dialog>
-  <script type="module" src="js/infobox.js"></script>
+
+  <dialog id="pop" aria-labelledby="pop-title"></dialog>
+  <p id="loading" role="status">Building the chamber</p>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

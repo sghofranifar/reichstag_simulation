@@ -514,5 +514,196 @@
         "source": "rt-1928-07-04-p65"
       }
     }
-  }
+  },
+  "rounds": [
+    {
+      "id": "cruiser",
+      "number": 1,
+      "title": "The cruiser vote",
+      "date": "1928-11-16",
+      "motion": "The Reichstag asks the government to stop building [[Panzerkreuzer A]].",
+      "motionSource": "rt-1928-11-16-votes",
+      "situation": [
+        {
+          "text": "In the 1928 campaign the SPD criticised the plan to build the cruiser. Its slogan was \"Kinderspeisung statt Panzerkreuzer\" (school meals instead of an armoured cruiser).",
+          "source": "lemo-cruiser"
+        },
+        {
+          "text": "After the election the new cabinet under Hermann Müller (SPD) agreed to build the ship, in order to avoid a government crisis.",
+          "source": "lemo-cruiser"
+        },
+        {
+          "text": "Many SPD members were outraged. Under this pressure the SPD group now asks the Reichstag to stop the construction.",
+          "source": "lemo-cruiser"
+        },
+        {
+          "text": "The military value of the ship was doubtful, and it was very expensive.",
+          "source": "lemo-cruiser"
+        }
+      ],
+      "_help_positions": "'line' is the party line and comes from the roll call of 16 November 1928. 'open' lists the other votes a group may choose in this round. 'open' is a model assumption, so please change it if you disagree.",
+      "positions": {
+        "KPD": {
+          "line": "yes",
+          "open": [
+            "abstain"
+          ],
+          "reason": "The KPD wanted to ban armoured cruisers."
+        },
+        "SPD": {
+          "line": "yes",
+          "open": [
+            "abstain",
+            "no"
+          ],
+          "reason": "The SPD had campaigned against the cruiser, but its ministers had agreed to it."
+        },
+        "DDP": {
+          "line": "no",
+          "open": [
+            "abstain"
+          ],
+          "reason": "The DDP holds to the decision of the cabinet."
+        },
+        "Z": {
+          "line": "no",
+          "open": [
+            "abstain"
+          ],
+          "reason": "The Zentrum holds to the decision of the cabinet."
+        },
+        "BVP": {
+          "line": "no",
+          "open": [
+            "abstain",
+            "yes"
+          ],
+          "reason": "The BVP decides case by case and is not bound to the government programme."
+        },
+        "DVP": {
+          "line": "no",
+          "open": [
+            "abstain"
+          ],
+          "reason": "The DVP holds to the decision of the cabinet."
+        },
+        "DNVP": {
+          "line": "no",
+          "open": [],
+          "reason": "The DNVP wants the ship to be built."
+        }
+      },
+      "_help_appVotes": "Votes of the parties that the app plays, for all seats of the election table. Others: the eight deputies of the Bauernpartei abstained in the roll call, the rest is counted as no.",
+      "appVotes": {
+        "WP": {
+          "no": 23
+        },
+        "NSDAP": {
+          "no": 12
+        },
+        "OTH": {
+          "no": 20,
+          "abstain": 8
+        }
+      },
+      "speechStarters": [
+        "Ladies and gentlemen, our party ...",
+        "Before the election we told our voters ...",
+        "The government has decided ... We believe ...",
+        "We ask the other parties to consider ..."
+      ],
+      "speechNotes": {
+        "DNVP": "Argue from the party's positions on the monarchy, Versailles, defence and the coalition. Do not write or perform antisemitic statements. Name the party's antisemitism in your evaluation instead."
+      },
+      "history": {
+        "source": "rt-1928-11-16-votes",
+        "totals": {
+          "yes": 202,
+          "no": 257,
+          "abstain": 8
+        },
+        "_help_votes": "Counted from the printed roll call, deputy by deputy. 'group' is the size of the group in that list.",
+        "votes": {
+          "KPD": {
+            "group": 54,
+            "yes": 51,
+            "no": 0,
+            "abstain": 0
+          },
+          "SPD": {
+            "group": 153,
+            "yes": 151,
+            "no": 0,
+            "abstain": 0
+          },
+          "DDP": {
+            "group": 25,
+            "yes": 0,
+            "no": 20,
+            "abstain": 0
+          },
+          "Z": {
+            "group": 61,
+            "yes": 0,
+            "no": 57,
+            "abstain": 0
+          },
+          "BVP": {
+            "group": 17,
+            "yes": 0,
+            "no": 16,
+            "abstain": 0
+          },
+          "DVP": {
+            "group": 45,
+            "yes": 0,
+            "no": 44,
+            "abstain": 0
+          },
+          "DNVP": {
+            "group": 78,
+            "yes": 0,
+            "no": 72,
+            "abstain": 0
+          },
+          "WP": {
+            "group": 23,
+            "yes": 0,
+            "no": 23,
+            "abstain": 0
+          },
+          "NSDAP": {
+            "group": 12,
+            "yes": 0,
+            "no": 11,
+            "abstain": 0
+          },
+          "OTH": {
+            "group": 23,
+            "yes": 0,
+            "no": 14,
+            "abstain": 8
+          }
+        },
+        "facts": [
+          {
+            "text": "The motion failed: 202 yes, 257 no, 8 abstentions.",
+            "source": "rt-1928-11-16-votes"
+          },
+          {
+            "text": "The SPD ministers had to vote with their group, against the decision of their own cabinet.",
+            "source": "lemo-cruiser"
+          },
+          {
+            "text": "A government crisis was avoided, but many people accused the SPD of hypocrisy.",
+            "source": "lemo-cruiser"
+          },
+          {
+            "text": "The groups in the chamber differed a little from the election table. The DNVP group had 78 members in this roll call, the election table gives the party 73 seats.",
+            "source": "rt-1928-11-16-votes"
+          }
+        ]
+      }
+    }
+  ]
 }

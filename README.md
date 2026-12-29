@@ -2,7 +2,9 @@
 
 A classroom simulation for a bilingual Grade 11 History course. Guiding question: Could a 5% hurdle have saved Weimar?
 
-Build step 1 of 7 is done: data files and party info boxes for session 1.
+Done so far: data files and info boxes for session 1, the 3D chamber, and round 1 (the cruiser vote) with consequence bars and evaluation.
+
+The teacher view, save codes and secret agreements do not exist yet. Answers stay on the iPad on which they were written.
 
 ## Which file does what
 
@@ -13,7 +15,15 @@ Build step 1 of 7 is done: data files and party info boxes for session 1.
 - `data/sources.json`: all sources with links
 - `docs/CLAIMS_TO_CHECK.md`: every historical claim, for checking before class use
 - `docs/OPEN_QUESTIONS.md`: conflicts between sources, gaps and decisions
-- `index.html`, `css/`, `js/`: the page that shows the info boxes
+- `data/rules.json`: goals, consequence rules and evaluation questions. All numbers are model assumptions.
+- `index.html`, `css/style.css`: the page and its look
+- `js/app.js`: the course of a round, all buttons and panels
+- `js/rules.js`: counts votes and applies the consequence rules
+- `js/seats.js`: works out where each deputy sits
+- `js/chamber3d.js`: the 3D chamber (three.js)
+- `js/chamber2d.js`: the flat seating plan (D3)
+- `js/text.js`: loads the data and turns it into text with glossary terms and source numbers
+- `lib/`: three.js, D3 and two fonts, packed with the site. `tools/libs/` shows how to renew them.
 
 ## Changing a text
 
@@ -30,3 +40,8 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000 in the browser.
+
+## If the 3D picture causes trouble
+
+- Tap "Quality: high" to switch to low quality, or "Flat view" for the seating plan with the same functions.
+- Add `?webgl` to the address to use the older graphics standard WebGL 2 in place of WebGPU.

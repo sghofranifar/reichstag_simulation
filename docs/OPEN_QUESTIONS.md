@@ -27,3 +27,18 @@
 
 - Decided by the teacher: a student group plays the DNVP. The party was antisemitic and campaigned with the NSDAP in 1929. The extract chosen here contains no antisemitism.
 - Should the BVP be a student group or be played by the app? It had 16 seats.
+- Decided by the teacher: the app gets a 3D chamber already now. Build steps 2 and 3 were done together for the first round.
+
+## Please check in round 1 (cruiser vote)
+
+- Room to negotiate: the file session1.json lists under "open" which votes a group may choose besides the party line. This is a model assumption. At the moment KPD, DDP, Zentrum and DVP may abstain, the SPD and the BVP may choose freely, and the DNVP must vote no.
+- The numbers and reasons in rules.json are model assumptions.
+- The DNVP group sees a note that forbids antisemitic statements in the speech. The note is in session1.json under "speechNotes".
+- The per-party votes of 16 November 1928 were counted by hand from the printed roll call. The sums match the official result: 202, 257 and 8.
+
+## What is simplified in the 3D model
+
+- The chamber is a stylised model. Wood panels, lamps, desks and the wall with flags are invented and follow no plan or photograph.
+- The parties sit from left to right as seen from the president. The exact order of the small groups and the seats inside a block are simplified.
+- The flags are black, red and gold, the colours of the republic. [Fact missing]: whether and where a flag hung in the chamber in 1928.
+- The way of voting is simplified: figures raise a card, and those who vote yes stand up.
