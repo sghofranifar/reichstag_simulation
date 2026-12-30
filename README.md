@@ -16,6 +16,8 @@ The teacher view, save codes and secret agreements do not exist yet. Answers and
 - `data/glossary.json`: German terms that students can tap
 - `data/sources.json`: all sources with links
 - `docs/CLAIMS_TO_CHECK.md`: every historical claim, for checking before class use
+- `test.html`, `js/test-scene.js`, `js/test-models.js`: test scene for the look and speed of the next chamber, not part of the app
+- `docs/THREE_NOTES.md`: notes on three.js 0.188.0 and the test scene
 - `docs/OPEN_QUESTIONS.md`: conflicts between sources, gaps and decisions
 - `data/rules.json`: goals, consequence rules and evaluation questions. All numbers are model assumptions.
 - `index.html`, `css/style.css`: the page and its look
