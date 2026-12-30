@@ -21,13 +21,14 @@ export function countVotes(round, seats, votes) {
 // Applies the rules from data/rules.json for one party and returns the new bars with all reasons.
 // agreements = [{ partner: "Z", vote: "abstain" }] means: we agreed that the partner will vote this way.
 export function consequences(rules, round, me, votes, result, agreements) {
-  const inCabinet = (p) => rules.cabinet.includes(p);
+  const inCabinet = (p) => round.cabinet.includes(p); // parties that support the cabinet
   const outcome = agreements.map((a) => ({
     ...a, state: votes[a.partner] === a.vote ? "kept" : "broken", bothInCabinet: inCabinet(me) && inCabinet(a.partner)
   }));
   const steps = [];
   const add = (rule, extra = "") => steps.push({ rule: rule.id, bar: rule.bar, change: rule.change, reason: rule.reason, party: extra });
   for (const rule of rules.rules) {
+    if (rule.rounds && !rule.rounds.includes(round.id)) continue; // a rule for another sitting
     const w = rule.when;
     if (w.result) { if (w.result === result) add(rule); continue; }
     if (w.agreement) {

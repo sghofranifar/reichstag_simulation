@@ -1,5 +1,5 @@
 {
-  "_help": "The consequence rules. Every number and every reason here is a MODEL ASSUMPTION and no historical fact. Change numbers or sentences as you like, then run: node tools/check-data.mjs. 'when' can hold: party (a list), vote, result (passes or fails), agreement (kept or broken), bothInCabinet. An agreement rule counts once, however many agreements there are. All conditions must be true. 'bar' is trust or unity (the acting party) or stability or parliament (shared by all). 'reason' is the English text, 'reasonDe' the German one.",
+  "_help": "The consequence rules. Every number and every reason here is a MODEL ASSUMPTION and no historical fact. Change numbers or sentences as you like, then run: node tools/check-data.mjs. 'rounds' names the sittings in which a rule counts, without it the rule counts in all. 'when' can hold: party (a list), vote, result (passes or fails), agreement (kept or broken), bothInCabinet (both parties stand in the list 'cabinet' of the round). An agreement rule counts once, however many agreements there are. All conditions must be true. 'bar' is trust or unity (the acting party) or stability or parliament (shared by all). 'reason' is the English text, 'reasonDe' the German one.",
   "label": "Model assumptions, no historical facts",
   "labelDe": "Modellannahmen, keine historischen Fakten",
   "start": {
@@ -46,13 +46,6 @@
       "highDe": "der Reichstag entscheidet"
     }
   },
-  "cabinet": [
-    "SPD",
-    "DDP",
-    "Z",
-    "BVP",
-    "DVP"
-  ],
   "goals": [
     {
       "id": "promise",
@@ -93,6 +86,9 @@
   "rules": [
     {
       "id": "spd-yes-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -106,6 +102,9 @@
     },
     {
       "id": "spd-yes-stability",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -119,6 +118,9 @@
     },
     {
       "id": "spd-abstain-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -132,6 +134,9 @@
     },
     {
       "id": "spd-abstain-unity",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -145,6 +150,9 @@
     },
     {
       "id": "spd-no-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -158,6 +166,9 @@
     },
     {
       "id": "spd-no-unity",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -171,6 +182,9 @@
     },
     {
       "id": "spd-no-stability",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "SPD"
@@ -184,6 +198,9 @@
     },
     {
       "id": "kpd-yes-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "KPD"
@@ -197,6 +214,9 @@
     },
     {
       "id": "kpd-abstain-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "KPD"
@@ -210,6 +230,9 @@
     },
     {
       "id": "kpd-abstain-unity",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "KPD"
@@ -223,6 +246,9 @@
     },
     {
       "id": "line-unity",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "KPD",
@@ -241,6 +267,9 @@
     },
     {
       "id": "centre-no-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "DDP",
@@ -257,6 +286,9 @@
     },
     {
       "id": "partner-abstain-stability",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "DDP",
@@ -273,6 +305,9 @@
     },
     {
       "id": "partner-abstain-unity",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "DDP",
@@ -289,6 +324,9 @@
     },
     {
       "id": "bvp-yes-stability",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "BVP"
@@ -302,6 +340,9 @@
     },
     {
       "id": "bvp-yes-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "BVP"
@@ -315,6 +356,9 @@
     },
     {
       "id": "dnvp-no-trust",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "party": [
           "DNVP"
@@ -328,6 +372,9 @@
     },
     {
       "id": "passes-stability",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "result": "passes"
       },
@@ -338,6 +385,9 @@
     },
     {
       "id": "passes-parliament",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "result": "passes"
       },
@@ -348,6 +398,9 @@
     },
     {
       "id": "fails-stability",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "result": "fails"
       },
@@ -358,6 +411,9 @@
     },
     {
       "id": "fails-parliament",
+      "rounds": [
+        "cruiser"
+      ],
       "when": {
         "result": "fails"
       },
@@ -367,6 +423,793 @@
       "reasonDe": "Die Öffentlichkeit sieht einen Reichstag, der wochenlang streitet und nichts ändert."
     },
     {
+      "id": "line-unity-crisis",
+      "rounds": [
+        "decree",
+        "toleration",
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "KPD",
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "line"
+      },
+      "bar": "unity",
+      "change": 5,
+      "reason": "The group votes together and follows the party line.",
+      "reasonDe": "Die Fraktion stimmt geschlossen und folgt der Parteilinie."
+    },
+    {
+      "id": "spd-yes-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The SPD defends the rights of parliament and fights the cuts.",
+      "reasonDe": "Die SPD verteidigt die Rechte des Parlaments und bekämpft die Kürzungen."
+    },
+    {
+      "id": "spd-yes-unity-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "unity",
+      "change": 5,
+      "reason": "The whole group supports its own motion.",
+      "reasonDe": "Die ganze Fraktion steht hinter ihrem eigenen Antrag."
+    },
+    {
+      "id": "spd-abstain-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -10,
+      "reason": "The SPD brings in a motion and then does not vote for it.",
+      "reasonDe": "Die SPD stellt einen Antrag und stimmt dann nicht dafür."
+    },
+    {
+      "id": "spd-abstain-unity-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Many deputies do not understand the change of course.",
+      "reasonDe": "Viele Abgeordnete verstehen den Kurswechsel nicht."
+    },
+    {
+      "id": "kpd-yes-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "KPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The KPD votes against taxes that hit working people.",
+      "reasonDe": "Die KPD stimmt gegen Steuern, die arbeitende Menschen treffen."
+    },
+    {
+      "id": "kpd-abstain-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "KPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -15,
+      "reason": "KPD voters expect opposition to the government in every vote.",
+      "reasonDe": "Die KPD-Wähler erwarten in jeder Abstimmung Opposition gegen die Regierung."
+    },
+    {
+      "id": "cabinet-no-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": -5,
+      "reason": "The party defends taxes and cuts that its own voters have to pay for.",
+      "reasonDe": "Die Partei verteidigt Steuern und Kürzungen, die ihre eigenen Wähler treffen."
+    },
+    {
+      "id": "cabinet-abstain-stability-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DDP",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "stability",
+      "change": -10,
+      "reason": "A party with a minister in the cabinet does not defend the decrees.",
+      "reasonDe": "Eine Partei mit einem Minister im Kabinett verteidigt die Verordnungen nicht."
+    },
+    {
+      "id": "cabinet-abstain-unity-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DDP",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Part of the group wanted to support the chancellor openly.",
+      "reasonDe": "Ein Teil der Fraktion wollte den Reichskanzler offen unterstützen."
+    },
+    {
+      "id": "dnvp-yes-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The DNVP keeps its word and votes against new taxes.",
+      "reasonDe": "Die DNVP hält Wort und stimmt gegen neue Steuern."
+    },
+    {
+      "id": "dnvp-yes-unity-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "yes"
+      },
+      "bar": "unity",
+      "change": -15,
+      "reason": "The wing around Westarp wanted to save the government.",
+      "reasonDe": "Der Flügel um Westarp wollte die Regierung retten."
+    },
+    {
+      "id": "dnvp-no-trust-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": -10,
+      "reason": "The DNVP helps to pass taxes that it has attacked in public.",
+      "reasonDe": "Die DNVP verhilft Steuern zum Erfolg, die sie öffentlich angegriffen hat."
+    },
+    {
+      "id": "dnvp-no-unity-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "unity",
+      "change": -15,
+      "reason": "The wing around Hugenberg wanted to bring the government down.",
+      "reasonDe": "Der Flügel um Hugenberg wollte die Regierung stürzen."
+    },
+    {
+      "id": "dnvp-abstain-unity-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Both wings accuse the leadership of weakness.",
+      "reasonDe": "Beide Flügel werfen der Führung Schwäche vor."
+    },
+    {
+      "id": "passes-stability-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "stability",
+      "change": -30,
+      "reason": "The government loses the decrees that pay for its budget.",
+      "reasonDe": "Die Regierung verliert die Verordnungen, mit denen sie ihren Haushalt deckt."
+    },
+    {
+      "id": "passes-parliament-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": 10,
+      "reason": "The Reichstag uses its right to lift decrees.",
+      "reasonDe": "Der Reichstag nutzt sein Recht, Verordnungen aufzuheben."
+    },
+    {
+      "id": "dissolved-parliament-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": -20,
+      "reason": "The President dissolves the Reichstag. Until the new election it cannot stop any decree.",
+      "reasonDe": "Der Reichspräsident löst den Reichstag auf. Bis zur Neuwahl kann er keine Verordnung mehr stoppen."
+    },
+    {
+      "id": "fails-stability-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "result": "fails"
+      },
+      "bar": "stability",
+      "change": 10,
+      "reason": "The decrees stay in force and the government remains in office.",
+      "reasonDe": "Die Verordnungen bleiben in Kraft und die Regierung bleibt im Amt."
+    },
+    {
+      "id": "fails-parliament-decree",
+      "rounds": [
+        "decree"
+      ],
+      "when": {
+        "result": "fails"
+      },
+      "bar": "parliament",
+      "change": -15,
+      "reason": "A programme that the Reichstag had rejected in part now counts as law.",
+      "reasonDe": "Ein Programm, das der Reichstag in Teilen abgelehnt hatte, gilt jetzt wie ein Gesetz."
+    },
+    {
+      "id": "spd-yes-trust-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": -10,
+      "reason": "Voters see the SPD protect a chancellor whose cuts it has attacked.",
+      "reasonDe": "Die Wähler sehen, wie die SPD einen Kanzler schützt, dessen Kürzungen sie angegriffen hat."
+    },
+    {
+      "id": "spd-yes-unity-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "unity",
+      "change": -5,
+      "reason": "The left wing of the SPD does not want to spare Brüning.",
+      "reasonDe": "Der linke Flügel der SPD will Brüning nicht schonen."
+    },
+    {
+      "id": "spd-no-trust-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The SPD votes the way it spoke in the campaign.",
+      "reasonDe": "Die SPD stimmt so, wie sie im Wahlkampf geredet hat."
+    },
+    {
+      "id": "spd-no-unity-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "no"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Many deputies fear a new election and an even larger NSDAP.",
+      "reasonDe": "Viele Abgeordnete fürchten eine Neuwahl und eine noch größere NSDAP."
+    },
+    {
+      "id": "spd-abstain-trust-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -5,
+      "reason": "Voters cannot see where the party stands.",
+      "reasonDe": "Die Wähler erkennen nicht, wo die Partei steht."
+    },
+    {
+      "id": "spd-abstain-unity-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -5,
+      "reason": "Both wings of the group are dissatisfied.",
+      "reasonDe": "Beide Flügel der Fraktion sind unzufrieden."
+    },
+    {
+      "id": "cabinet-yes-trust-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "DDP",
+          "Z",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "Voters who want a stable government see that the party supports it.",
+      "reasonDe": "Wähler, die eine stabile Regierung wollen, sehen die Unterstützung ihrer Partei."
+    },
+    {
+      "id": "cabinet-abstain-stability-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "DDP",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "stability",
+      "change": -10,
+      "reason": "A party with a minister in the cabinet does not support it openly.",
+      "reasonDe": "Eine Partei mit einem Minister im Kabinett unterstützt es nicht offen."
+    },
+    {
+      "id": "cabinet-abstain-unity-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "DDP",
+          "BVP",
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Part of the group wanted to support the chancellor openly.",
+      "reasonDe": "Ein Teil der Fraktion wollte den Reichskanzler offen unterstützen."
+    },
+    {
+      "id": "against-trust-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "KPD",
+          "DNVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "Voters who reject the government see a clear no.",
+      "reasonDe": "Wähler, die die Regierung ablehnen, sehen ein klares Nein."
+    },
+    {
+      "id": "passes-stability-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "stability",
+      "change": 15,
+      "reason": "The motions of no confidence are off the table.",
+      "reasonDe": "Die Misstrauensanträge sind vom Tisch."
+    },
+    {
+      "id": "passes-parliament-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": -10,
+      "reason": "The Reichstag lets the government go on ruling by decree.",
+      "reasonDe": "Der Reichstag lässt die Regierung weiter mit Notverordnungen regieren."
+    },
+    {
+      "id": "works-parliament-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": 5,
+      "reason": "There is no new election, so the committees can work on the decree.",
+      "reasonDe": "Es gibt keine Neuwahl, und die Ausschüsse können über die Verordnung beraten."
+    },
+    {
+      "id": "fails-stability-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "result": "fails"
+      },
+      "bar": "stability",
+      "change": -25,
+      "reason": "The government now has to face the motions of no confidence.",
+      "reasonDe": "Die Regierung muss sich jetzt den Misstrauensanträgen stellen."
+    },
+    {
+      "id": "fails-parliament-toleration",
+      "rounds": [
+        "toleration"
+      ],
+      "when": {
+        "result": "fails"
+      },
+      "bar": "parliament",
+      "change": -10,
+      "reason": "No majority for another government is in sight, and a new dissolution may follow.",
+      "reasonDe": "Eine Mehrheit für eine andere Regierung ist nicht in Sicht, und eine neue Auflösung kann folgen."
+    },
+    {
+      "id": "spd-yes-trust-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The SPD turns against the man who removed the Prussian government.",
+      "reasonDe": "Die SPD wendet sich gegen den Mann, der die preußische Regierung abgesetzt hat."
+    },
+    {
+      "id": "spd-yes-unity-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "unity",
+      "change": 5,
+      "reason": "The group is united against Papen.",
+      "reasonDe": "Die Fraktion ist sich gegen Papen einig."
+    },
+    {
+      "id": "spd-abstain-trust-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -15,
+      "reason": "SPD voters expected a clear vote against Papen.",
+      "reasonDe": "Die SPD-Wähler haben eine klare Stimme gegen Papen erwartet."
+    },
+    {
+      "id": "spd-abstain-unity-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "SPD"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -10,
+      "reason": "Many deputies find it wrong to spare Papen.",
+      "reasonDe": "Viele Abgeordnete finden es falsch, Papen zu schonen."
+    },
+    {
+      "id": "kpd-yes-trust-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "KPD"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "The KPD is seen as the party that started the vote against Papen.",
+      "reasonDe": "Die KPD gilt als die Partei, die die Abstimmung gegen Papen angestoßen hat."
+    },
+    {
+      "id": "catholic-yes-trust-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "Z",
+          "BVP"
+        ],
+        "vote": "yes"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "Catholic voters see that their party does not forgive Papen.",
+      "reasonDe": "Katholische Wähler sehen, dass ihre Partei Papen nicht verzeiht."
+    },
+    {
+      "id": "catholic-abstain-trust-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "Z",
+          "BVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "trust",
+      "change": -5,
+      "reason": "Voters ask why the party does not vote against Papen.",
+      "reasonDe": "Die Wähler fragen, warum die Partei nicht gegen Papen stimmt."
+    },
+    {
+      "id": "catholic-abstain-unity-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "Z",
+          "BVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -5,
+      "reason": "Part of the group wanted a clear vote against Papen.",
+      "reasonDe": "Ein Teil der Fraktion wollte klar gegen Papen stimmen."
+    },
+    {
+      "id": "papen-no-trust",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "DVP",
+          "DNVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "trust",
+      "change": 5,
+      "reason": "Voters who support Papen see that the party stands by him.",
+      "reasonDe": "Wähler, die Papen unterstützen, sehen, dass die Partei zu ihm steht."
+    },
+    {
+      "id": "dnvp-no-unity-papen",
+      "rounds": [
+        "papen",
+        "toleration"
+      ],
+      "when": {
+        "party": [
+          "DNVP"
+        ],
+        "vote": "no"
+      },
+      "bar": "unity",
+      "change": 5,
+      "reason": "The group votes together and follows the party line.",
+      "reasonDe": "Die Fraktion stimmt geschlossen und folgt der Parteilinie."
+    },
+    {
+      "id": "dvp-abstain-stability-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "stability",
+      "change": -5,
+      "reason": "One of the last two supporters of the cabinet stands aside.",
+      "reasonDe": "Eine der letzten beiden Stützen des Kabinetts tritt zur Seite."
+    },
+    {
+      "id": "dvp-abstain-unity-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "party": [
+          "DVP"
+        ],
+        "vote": "abstain"
+      },
+      "bar": "unity",
+      "change": -5,
+      "reason": "Part of the group wanted to stand by Papen.",
+      "reasonDe": "Ein Teil der Fraktion wollte zu Papen stehen."
+    },
+    {
+      "id": "passes-stability-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "stability",
+      "change": -40,
+      "reason": "Almost nobody in the Reichstag supports the chancellor.",
+      "reasonDe": "Fast niemand im Reichstag unterstützt den Reichskanzler."
+    },
+    {
+      "id": "passes-parliament-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": 5,
+      "reason": "The Reichstag shows that the chancellor does not have its confidence.",
+      "reasonDe": "Der Reichstag zeigt, dass der Reichskanzler sein Vertrauen nicht hat."
+    },
+    {
+      "id": "dissolved-parliament-papen",
+      "rounds": [
+        "papen"
+      ],
+      "when": {
+        "result": "passes"
+      },
+      "bar": "parliament",
+      "change": -25,
+      "reason": "The majority agrees only in its no, and the President dissolves the Reichstag.",
+      "reasonDe": "Die Mehrheit ist sich nur im Nein einig, und der Reichspräsident löst den Reichstag auf."
+    },
+    {
       "id": "kept-cabinet",
       "when": {
         "agreement": "kept",
@@ -374,8 +1217,8 @@
       },
       "bar": "stability",
       "change": 5,
-      "reason": "Partners in the cabinet kept their agreements.",
-      "reasonDe": "Partner im Kabinett haben ihre Absprachen gehalten."
+      "reason": "Parties that support the cabinet kept their agreements.",
+      "reasonDe": "Parteien, die das Kabinett stützen, haben ihre Absprachen gehalten."
     },
     {
       "id": "kept-unity",
@@ -405,8 +1248,8 @@
       },
       "bar": "stability",
       "change": -10,
-      "reason": "Partners in the cabinet trust each other less.",
-      "reasonDe": "Partner im Kabinett vertrauen einander weniger."
+      "reason": "Parties that support the cabinet trust each other less.",
+      "reasonDe": "Parteien, die das Kabinett stützen, vertrauen einander weniger."
     }
   ],
   "evaluation": [

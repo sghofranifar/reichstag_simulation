@@ -1,26 +1,31 @@
 // The course of the round: phases, buttons, panels. The pictures are in chamber3d.js and chamber2d.js,
 // the game logic is in rules.js, the minutes in minutes.js, and all texts are in the files in /data.
-import { session, rules, guide, parties, party, election, result, sources, terms, safe, rich, value, percent, footnotes, sourceLink, VOTE_SIGNS, t, tr, lang, setLang, shortName, longDate } from "./text.js";
+import { session, round, rounds, openRound, infoBoxes, seats, totalSeats, partyIn, rules, guide, parties, party, election, result, sources, terms, safe, rich, value, percent, footnotes, sourceLink, VOTE_SIGNS, t, tr, lang, setLang, shortName, longDate } from "./text.js";
 import * as minutes from "./minutes.js";
 import { layoutSeats } from "./seats.js";
 import { allowedVotes, countVotes, consequences, VOTES } from "./rules.js";
 import { createPlan } from "./chamber2d.js";
+import { resultsHtml, drawResults, chooseResult } from "./results.js";
 import { select } from "../lib/d3.js";
 
 const $ = (id) => document.getElementById(id);
-const round = session.rounds[0];
-const groups = parties.filter((p) => p.playedBy === "group").map((p) => p.id);
-const seats = Object.fromEntries(election.results.map((r) => [r.party, r.seats]));
-const majority = Math.floor(election.totalSeats / 2) + 1;
-const layout = layoutSeats(election.results);
+const groups = parties.filter((p) => round.positions[p.id]).map((p) => p.id); // the parties that students play in this round
+const majority = Math.floor(totalSeats / 2) + 1;
+const layout = layoutSeats(Object.entries(seats).map(([id, n]) => ({ party: id, seats: n })));
 const colours = Object.fromEntries(parties.map((p) => [p.id, p.colour]));
 
 // ---- What this iPad remembers. Stored only on this device, without names. ----
-const KEY = "reichstag-1928-round1";
-const fresh = () => ({ party: null, phase: "start", goal: null, deals: {}, speech: "", votes: {}, answers: {}, log: null, flat: false, low: false });
+const KEY = round.number === 1 ? "reichstag-1928-round1" : `reichstag-${round.id}`; // every round is saved on its own
+const fresh = () => ({ party: null, phase: "start", goal: null, deals: {}, speech: "", votes: {}, answers: {}, log: null });
 let state = fresh();
 try { state = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; } catch { /* storage is switched off: play without saving */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* see above */ } };
+
+// Flat or 3D, high or low quality: the same for all rounds
+const VIEW_KEY = "reichstag-view";
+const look = { flat: !!state.flat, low: !!state.low };
+try { Object.assign(look, JSON.parse(localStorage.getItem(VIEW_KEY) ?? "{}")); } catch { /* see above */ }
+const saveLook = () => { try { localStorage.setItem(VIEW_KEY, JSON.stringify(look)); } catch { /* see above */ } };
 
 const PHASES = ["chamber", "situation", "talks", "speech", "vote", "effects", "history", "evaluation"];
 const AFTER_VOTE = PHASES.indexOf("effects");
@@ -77,7 +82,7 @@ function drawCounter(title, parts, total, line, text) {
 const showSeats = (chosen) => {
   const sum = chosen.reduce((n, p) => n + seats[p], 0);
   drawCounter(t("nSeats", { n: sum }), layout.blocks.filter((b) => chosen.includes(b.party)).map((b) => ({ id: b.party, n: b.seats, label: shortName(b.party), colour: colours[b.party] })),
-    election.totalSeats, majority, sum >= majority ? t("half", { n: election.totalSeats }) : t("missingSeats", { n: majority - sum }));
+    totalSeats, majority, sum >= majority ? t("half", { n: totalSeats }) : t("missingSeats", { n: majority - sum }));
 };
 const showTotals = (n, sum) => drawCounter(t("totals", n),
   VOTES.filter((v) => n[v]).sort((a, b) => "yan".indexOf(a[0]) - "yan".indexOf(b[0])).map((v) => ({ id: v, n: n[v], label: `${VOTE_SIGNS[v]} ${n[v]}`, kind: v })),
@@ -90,16 +95,17 @@ const facts = (heading, list, notes, kind = "") => `<section class="facts ${kind
   `<li>${rich(tr(f))}${notes.mark(f.source)}${f.inferred ? ` <em class="ours">${t("interpretation")}</em>` : ""}</li>`).join("")}</ul></section>`;
 
 function infoBox(id) {
-  const p = party[id], box = session.infoBoxes[id], r = result[id], notes = footnotes(), de = lang === "de";
+  const p = partyIn(id), box = infoBoxes[id], r = result[id], notes = footnotes(), de = lang === "de";
+  const small = r.votePercent === null ? election.smallPartiesPercent : null; // the source counts WP and Others together
   const head = `<header class="party-head" style="--c:${p.colour}"><h2>${safe(shortName(id))}</h2><p><span lang="${de ? "de" : "en"}">${safe(de ? p.nameDe : p.nameEn)}</span><br><span lang="${de ? "en" : "de"}">${safe(de ? p.nameEn : p.nameDe)}</span></p>
-    <dl><div><dt>${t("seatsLabel")}</dt><dd>${value(r.seats)}${notes.mark(r.source ?? election.source)}</dd></div><div><dt>${t("voteShare")}</dt><dd>${percent(r.votePercent)}</dd></div></dl></header>`;
+    <dl><div><dt>${t("seatsLabel")}</dt><dd>${value(seats[id])}${notes.mark(round.groupsSource ?? r.source ?? election.source)}</dd></div><div><dt>${t("voteShare", { year: election.date.slice(0, 4) })}</dt><dd>${percent(small ?? r.votePercent)}${notes.mark(r.source ?? election.source)}${small ? ` <small>${t("smallParties")}</small>` : ""}</dd></div></dl></header>`;
   if (!box) return `${head}<p>${p.note ? safe(tr(p, "note")) : ""}</p><p>${t("noBox")}</p>${notes.list()}`;
-  const english = `<p lang="en">${rich(box.extract.translation)}</p>`;
+  const x = box.extract, english = x && `<p lang="en">${rich(x.translation)}</p>`;
   return `${head}
     ${facts(t("redLines"), box.redLines, notes, "red")}${facts(t("negotiable"), box.negotiable, notes, "open")}
     ${["priorities", "partners", "programme", "voters"].map((k) => facts(t(k), box[k], notes)).join("")}
-    <figure><blockquote lang="de">${rich(box.extract.original)}</blockquote>${de ? `<details class="sources"><summary>${t("translation")}</summary>${english}</details>` : english}
-    <figcaption>${rich(tr(box.extract, "origin"))}${notes.mark(box.extract.source)}</figcaption></figure>${notes.list()}`;
+    ${x ? `<figure><blockquote lang="de">${rich(x.original)}</blockquote>${de ? `<details class="sources"><summary>${t("translation")}</summary>${english}</details>` : english}
+    <figcaption>${rich(tr(x, "origin"))}${notes.mark(x.source)}</figcaption></figure>` : `<p class="small">${rich(tr(box.noExtract))}${notes.mark(box.noExtract.source)}</p>`}${notes.list()}`;
 }
 
 const voteButtons = (id) => `<div class="votes" role="group" aria-label="${safe(t("voteOf", { party: shortName(id) }))}">${["yes", "abstain", "no"].map((v) => {
@@ -120,6 +126,8 @@ function fly(...view) { flown = view; requestAnimationFrame(() => { updateInsets
 
 // ---- The phases. Each one fills the panel and tells the chamber what to show. ----
 const PROMISE = { yes: "willYes", no: "willNo", abstain: "willAbstain" }, MAY = { yes: "voteYes", no: "voteNo", abstain: "voteAbstain" };
+const monthYear = (iso) => new Date(`${iso}T12:00`).toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { month: "long", year: "numeric" });
+const roundName = (r) => `${safe(tr(r, "short"))}, ${r.date.slice(0, 4)}`;
 const signed = (n) => `${n > 0 ? "+" : "−"}${Math.abs(n)}`;
 const screens = {
   chamber() {
@@ -163,13 +171,15 @@ const screens = {
       <h3>${t("othersVote")}</h3>
       ${groups.filter((p) => p !== state.party).map((p) => `<div class="ballot">${chip(p)}${voteButtons(p)}</div>`).join("")}
       <button class="second" id="fill" type="button">${t("fill")}</button>
-      <p class="small">${t("voteNote")}</p>${next(t("call"), "call")}`;
+      <p class="small">${t("voteNote", { parties: Object.keys(round.appVotes).map((p) => safe(shortName(p))).join(", ") })}</p>${next(t("call"), "call")}`;
   },
   effects() {
     const o = outcome(), e = effects(), goal = rules.goals.find((g) => g.id === state.goal), bar = e.bars[goal?.bar];
-    both((c) => { c.highlight(); c.showVotes(o.perParty); }); fly("vote"); showTotals(o.totals, election.totalSeats);
+    both((c) => { c.highlight(); c.showVotes(o.perParty); }); fly("vote"); showTotals(o.totals, totalSeats);
+    const after = round.aftermath?.[o.result], notes = footnotes();
     const way = bar ? Math.sign(bar.after - bar.before) * goal.direction : 0;
     return `<h2>${t(o.result)}</h2><p class="lead">${t("totals", o.totals)}.</p>
+      ${after ? `<p class="motion">${rich(tr(after))}${notes.mark(after.source)}</p>` : ""}
       ${goal ? `<p class="own">${t("yourGoal")} <b>${safe(tr(goal))}</b>. ${t(way > 0 ? "goalTowards" : way < 0 ? "goalAway" : "goalSame")}</p>` : ""}
       ${Object.entries(rules.bars).map(([id, b]) => {
         const v = e.bars[id], own = e.steps.filter((s) => s.bar === id), d = v.after - v.before;
@@ -177,21 +187,22 @@ const screens = {
           <div class="meter ${d < 0 ? "down" : "up"}" style="--from:${v.before}%;--to:${v.after}%"><i></i></div><p class="ends"><span>${safe(tr(b, "low"))}</span><span>${safe(tr(b, "high"))}</span></p>
           <ul>${own.length ? own.map((s) => `<li><b>${signed(s.change)}</b><span>${safe(tr(ruleOf(s.rule), "reason"))}${s.party && s.party !== state.party ? ` <small>(${safe(shortName(s.party))})</small>` : ""}</span></li>`).join("") : `<li><b>0</b><span>${t("noRule")}</span></li>`}</ul></section>`;
       }).join("")}
-      <p class="rule">${safe(tr(rules, "label"))}. ${t("ruleNote")}</p>${next(t("toHistory"))}`;
+      <p class="rule">${safe(tr(rules, "label"))}. ${t("ruleNote")}</p>${notes.list()}${next(t("toHistory"))}`;
   },
   history() {
     both((c) => { c.highlight(); c.showVotes(historySplit); }); fly("vote");
     const h = round.history, sum = h.totals.yes + h.totals.no + h.totals.abstain, notes = footnotes(), mine = outcome();
     showTotals(h.totals, sum);
-    const word = (v) => VOTES.filter((x) => v[x]).map((x) => `${v[x]} ${VOTE_SIGNS[x]}`).join(", ");
+    const word = (v) => VOTES.filter((x) => v[x]).map((x) => `${v[x]} ${VOTE_SIGNS[x]}`).join(", ") || `<small>${t("absent")}</small>`;
+    const later = session.events.filter((x) => x.date > round.date);
     return `<h2>${t("historyTitle")}</h2><p class="lead">${t("historyLead", { date: longDate(round.date) })}</p>
       <ul class="story">${h.facts.map((f) => `<li>${rich(tr(f))}${notes.mark(f.source)}</li>`).join("")}</ul>
-      <table><thead><tr><th scope="col">${t("chamber")}</th><th scope="col">${t("yourVote")}</th><th scope="col">1928${notes.mark(h.source)}</th></tr></thead><tbody>${layout.blocks.map((b) =>
+      <table><thead><tr><th scope="col">${t("chamber")}</th><th scope="col">${t("yourVote")}</th><th scope="col">${round.date.slice(0, 4)}${notes.mark(h.source)}</th></tr></thead><tbody>${layout.blocks.map((b) =>
         `<tr><th scope="row">${chip(b.party)}</th><td>${word(mine.perParty[b.party])}</td><td>${word(h.votes[b.party])}</td></tr>`).join("")}
         <tr class="sum"><th scope="row">${t("result")}</th><td>${t(`${mine.result}Short`)}</td><td>${t(h.totals.yes > h.totals.no ? "passesShort" : "failsShort")}</td></tr></tbody></table>
       <p class="small">${t("legend")}</p>
       <button class="second" id="replay" type="button">${t("replay")}</button>
-      <details class="sources"><summary>${t("later")}</summary><ol class="events">${session.events.filter((x) => x.date > round.date).map((x) => `<li><b>${longDate(x.date)}</b> ${rich(tr(x))}${notes.mark(x.source)}</li>`).join("")}</ol></details>
+      <details class="sources"><summary>${t("later", { date: monthYear(later.at(-1).date) })}</summary><ol class="events">${later.map((x) => `<li><b>${longDate(x.date)}</b> ${rich(tr(x))}${notes.mark(x.source)}</li>`).join("")}</ol></details>
       ${notes.list()}${next(t("toEvaluation"))}`;
   },
   evaluation() {
@@ -202,11 +213,13 @@ const screens = {
         ${q.prompts.length ? `<p class="small">${t("think")} ${tr(q, "prompts").map(safe).join(", ")}</p>` : ""}
         ${q.pickRule ? `<select id="pick" aria-label="${t("ruleLabel")}"><option value="">${t("chooseRule")}</option>${used.map((r) => `<option value="${r.id}" ${state.answers.pick === r.id ? "selected" : ""}>${safe(tr(rules.bars[r.bar], "name"))} ${signed(r.change)}: ${safe(tr(r, "reason"))}</option>`).join("")}</select>` : ""}
         <textarea id="q-${q.id}" data-answer="${q.id}" rows="4">${safe(state.answers[q.id] ?? "")}</textarea></div>`).join("")}
-      ${next(t("finish"))}`;
+      ${next(t("finish", { n: round.number }))}`;
   },
   done() {
     both((c) => { c.clearVotes(); c.highlight(); }); fly("overview"); $("counter").hidden = true;
-    return `<h2>${t("doneTitle")}</h2><p class="lead">${t("doneLead")}</p>
+    const following = rounds[rounds.indexOf(round) + 1];
+    return `<h2>${t("doneTitle", { n: round.number })}</h2><p class="lead">${t(following ? "doneLead" : "doneLast")}</p>
+      ${following ? `<button class="second" data-round="${following.id}" type="button">${t("nextRound", { round: roundName(following) })}</button>` : ""}
       <button class="second" id="minutes-button-2" type="button">${t("minutes")}</button>
       <button class="second" id="back" type="button">${t("backToEvaluation")}</button>${next(t("reset"), "reset")}
       <p class="small">${t("resetNote")}</p>`;
@@ -285,12 +298,17 @@ function openPeek(id, again) {
   if (!again) $("panel").scrollTop = 0;
 }
 
+// The four rounds from 1928 to 1932. Changing the round loads the page again, because every round has its own seats.
+const roundButtons = () => `<div class="rounds" role="group" aria-label="${t("roundsLabel")}">${rounds.map((r) =>
+  `<button type="button" data-round="${r.id}" aria-pressed="${r === round}"><b>${monthYear(r.date)}</b><span>${safe(tr(r, "short"))}</span></button>`).join("")}</div>`;
+
 // ---- The fixed texts of the page, drawn again after a change of language ----
 function drawFrame() {
   document.title = t("title");
-  $("start").innerHTML = `<div class="title"><h1 id="start-title">${t("title")}</h1><p>${t("startLead", { n: election.totalSeats })}</p></div>
-  <div class="cards">${groups.map((id, i) => `<button type="button" data-choose="${id}" style="--c:${colours[id]};--i:${i}"><b>${safe(shortName(id))}</b><span lang="${lang}">${safe(lang === "de" ? party[id].nameDe : party[id].nameEn)}</span><strong>${seats[id]}<small> ${t("seats")}</small></strong></button>`).join("")}</div>`;
-  $("guide-button").innerHTML = `<i aria-hidden="true">?</i>${t("guide")}`; $("minutes-button").textContent = t("minutes"); $("options-button").textContent = t("options");
+  $("start").innerHTML = `<div class="title"><h1 id="start-title">${t("title")}</h1><p>${t("startLead", { n: totalSeats })}</p>${roundButtons()}</div>
+  <div class="cards" style="--n:${groups.length}">${groups.map((id, i) => `<button type="button" data-choose="${id}" style="--c:${colours[id]};--i:${i}"><b>${safe(shortName(id))}</b><span lang="${lang}">${safe(lang === "de" ? partyIn(id).nameDe : partyIn(id).nameEn)}</span><strong>${seats[id]}<small> ${t("seats")}</small></strong></button>`).join("")}</div>`;
+  $("guide-button").innerHTML = `<i aria-hidden="true">?</i>${t("guide")}`; $("results-button").textContent = t("results"); $("minutes-button").textContent = t("minutes");
+  $("brand").innerHTML = `Reichstag <span>${round.date.slice(0, 4)}</span>`; $("options-button").textContent = t("options");
   $("steps").setAttribute("aria-label", t("stepsLabel")); $("counter").setAttribute("aria-label", t("counterLabel"));
   document.querySelector("#plan svg").setAttribute("aria-label", t("planLabel")); document.querySelectorAll(".lang").forEach((x) => x.setAttribute("aria-label", t("language")));
   document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.lang === lang));
@@ -299,12 +317,13 @@ function drawFrame() {
 }
 const languageSwitch = () => `<div class="lang" role="group" aria-label="${t("language")}">${["de", "en"].map((l) => `<button type="button" data-lang="${l}" lang="${l}" aria-label="${l === "de" ? "Deutsch" : "English"}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
 
-// ---- Large windows: the guide and the minutes ----
+// ---- Large windows: the guide, the minutes and the election results ----
 let sheet = null, chosen = null; // which window is open, and which minutes are shown
 function openSheet(kind) {
-  sheet = kind;
+  sheet = kind; $("sheet").dataset.kind = kind;
   const top = $("sheet").scrollTop, was = $("sheet").open;
-  $("sheet").innerHTML = `<div class="bar-top">${languageSwitch()}<button type="button" class="x" data-shut>${t("close")}</button></div>${kind === "guide" ? guideHtml() : minutesHtml()}`;
+  $("sheet").innerHTML = `<div class="bar-top">${languageSwitch()}<button type="button" class="x" data-shut>${t("close")}</button></div>${{ guide: guideHtml, minutes: minutesHtml, results: () => resultsHtml(election.id) }[kind]()}`;
+  if (kind === "results") drawResults();
   if (!was) $("sheet").showModal();
   $("sheet").scrollTop = was ? top : 0;
 }
@@ -361,14 +380,14 @@ function pop(title, html, language = lang) {
 }
 
 function applyView() {
-  const flat = state.flat || !chamber;
+  const flat = look.flat || !chamber;
   $("plan").hidden = !flat; $("stage").hidden = flat; $("plates").hidden = flat; document.body.classList.toggle("flat", flat);
-  chamber?.run(!flat); chamber?.setQuality(state.low ? "low" : "high");
+  chamber?.run(!flat); chamber?.setQuality(look.low ? "low" : "high");
 }
 function openOptions() {
-  const flat = state.flat || !chamber;
-  pop(t("options"), `${chamber ? `<button class="second" id="view-button" type="button">${t(flat ? "to3d" : "to2d")}</button>` : ""}
-    ${flat ? "" : `<button class="second" id="quality-button" type="button">${t(state.low ? "toHigh" : "toLow")}</button>`}
+  const flat = look.flat || !chamber;
+  pop(t("options"), `<h3>${t("roundsLabel")}</h3>${roundButtons()}<p class="small">${t("roundsNote")}</p>${chamber ? `<button class="second" id="view-button" type="button">${t(flat ? "to3d" : "to2d")}</button>` : ""}
+    ${flat ? "" : `<button class="second" id="quality-button" type="button">${t(look.low ? "toHigh" : "toLow")}</button>`}
     ${state.phase === "start" ? "" : `<button class="second" id="reset" type="button">${t("reset")}</button><p class="small">${t("resetNote")}</p>`}`);
 }
 
@@ -395,9 +414,11 @@ document.addEventListener("click", async (event) => {
   if (d.source) return pop(t("source"), `<p>${sourceLink(d.source)}</p>`);
   if ("close" in d) return $("pop").close();
   if ("shut" in d) return $("sheet").close();
+  if (d.round) return d.round === round.id ? $("pop").close() : openRound(d.round);
+  if (chooseResult(d)) { openSheet("results"); $("sheet").querySelector(d.by ? `[data-by="${d.by}"]` : `[data-election="${d.election}"]`).focus({ preventScroll: true }); return; }
   if (d.see) return replay(Number(d.see));
   if (d.go) { if (canGoTo(PHASES.indexOf(d.go))) { $("sheet").close(); go(d.go); } return; }
-  if (d.choose) { state = { ...fresh(), party: d.choose, flat: state.flat, low: state.low, log: minutes.begin(round.id, d.choose) }; chosen = null; return go("chamber"); }
+  if (d.choose) { state = { ...fresh(), party: d.choose, log: minutes.begin(round.id, d.choose) }; chosen = null; return go("chamber"); }
   if (d.plate) return d.plate === state.party && state.phase === "chamber" ? show() : openPeek(d.plate);
   if (d.goal) { state.goal = d.goal; document.querySelectorAll("[data-goal]").forEach((x) => x.setAttribute("aria-pressed", x === b)); return save(); }
   if (d.vote) {
@@ -412,6 +433,7 @@ document.addEventListener("click", async (event) => {
   switch (b.id) {
     case "guide-button": return openSheet("guide");
     case "minutes-button": case "minutes-button-2": if (state.log) chosen = state.log; return openSheet("minutes");
+    case "results-button": return openSheet("results");
     case "options-button": return openOptions();
     case "unpeek": peek = null; return show();
     case "next": case "call": {
@@ -441,9 +463,9 @@ document.addEventListener("click", async (event) => {
     }
     case "print-minutes": $("print").innerHTML = minutes.toHtml(m, false); return window.print();
     case "delete-minutes": if (sure(b, t("deleteSure"))) { minutes.remove(m.id); chosen = null; openSheet("minutes"); } return;
-    case "reset": if (sure(b, t("resetSure"))) { $("pop").close(); peek = null; state = { ...fresh(), flat: state.flat, low: state.low }; show(); } return;
-    case "view-button": state.flat = !state.flat; applyView(); save(); return $("pop").close();
-    case "quality-button": state.low = !state.low; applyView(); save(); return $("pop").close();
+    case "reset": if (sure(b, t("resetSure"))) { $("pop").close(); peek = null; state = fresh(); show(); } return;
+    case "view-button": look.flat = !look.flat; applyView(); saveLook(); return $("pop").close();
+    case "quality-button": look.low = !look.low; applyView(); saveLook(); return $("pop").close();
   }
 });
 document.addEventListener("input", (event) => {

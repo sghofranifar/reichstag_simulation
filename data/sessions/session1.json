@@ -827,7 +827,17 @@
             "source": "rt-1928-11-16-votes"
           }
         ]
-      }
+      },
+      "cabinet": [
+        "SPD",
+        "DDP",
+        "Z",
+        "BVP",
+        "DVP"
+      ],
+      "short": "Armoured cruiser",
+      "shortDe": "Panzerkreuzer",
+      "election": "1928"
     }
   ]
 }

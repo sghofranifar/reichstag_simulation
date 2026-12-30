@@ -1,5 +1,5 @@
 {
-  "_help": "Names, colours and who plays the party. 'group' = students, 'app' = played by the app.",
+  "_help": "Names, colours and who plays the party. 'group' = students, 'app' = played by the app, 'table' = appears only in the table of election results.",
   "parties": [
     {
       "id": "KPD",
@@ -8,6 +8,14 @@
       "nameEn": "Communist Party of Germany",
       "playedBy": "group",
       "colour": "#8E1B1B"
+    },
+    {
+      "id": "USPD",
+      "short": "USPD",
+      "nameDe": "Unabhängige Sozialdemokratische Partei Deutschlands",
+      "nameEn": "Independent Social Democratic Party of Germany",
+      "playedBy": "table",
+      "colour": "#A8436B"
     },
     {
       "id": "SPD",

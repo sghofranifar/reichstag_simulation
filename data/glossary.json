@@ -45,6 +45,51 @@
       "text": "The middle class of small business owners, craftsmen and property owners.",
       "textDe": "Die Mittelschicht der kleinen Unternehmer, Handwerker und Hausbesitzer.",
       "source": "lemo-wp"
+    },
+    "Artikel 48": {
+      "text": "Article 48 of the constitution. In an emergency the President could issue decrees with the force of law. The Reichstag could demand that they be lifted.",
+      "textDe": "Artikel 48 der Verfassung. Im Notstand konnte der Reichspräsident Verordnungen mit Gesetzeskraft erlassen. Der Reichstag konnte ihre Aufhebung verlangen.",
+      "source": "rt-1930-07-18-p6502"
+    },
+    "Notverordnung": {
+      "text": "Emergency decree of the President under [[Artikel 48]]. It worked like a law without a vote in the Reichstag.",
+      "textDe": "Verordnung des Reichspräsidenten nach [[Artikel 48]]. Sie wirkte wie ein Gesetz, über das der Reichstag nicht abgestimmt hatte.",
+      "source": "bpb-1930"
+    },
+    "Präsidialkabinett": {
+      "text": "A government that relied on the President and his powers. It had no majority in the Reichstag.",
+      "textDe": "Eine Regierung, die sich auf den Reichspräsidenten und seine Rechte stützte. Sie hatte keine Mehrheit im Reichstag.",
+      "source": "bpb-1930"
+    },
+    "Tolerierung": {
+      "text": "A party does not join the government and does not bring it down either. From autumn 1930 the SPD tolerated Brüning in this way.",
+      "textDe": "Eine Partei tritt der Regierung nicht bei und stürzt sie auch nicht. So tolerierte die SPD ab Herbst 1930 das Kabinett Brüning.",
+      "source": "bpb-1930"
+    },
+    "Misstrauensvotum": {
+      "text": "A vote in which the Reichstag withdraws its confidence from the government.",
+      "textDe": "Eine Abstimmung, mit der der Reichstag der Regierung das Vertrauen entzieht.",
+      "source": "bpb-1930"
+    },
+    "Preußenschlag": {
+      "text": "On 20 July 1932 Papen removed the government of Prussia by a decree of the President and took over its powers himself.",
+      "textDe": "Am 20. Juli 1932 setzte Papen mit einer Verordnung des Reichspräsidenten die Regierung Preußens ab und übernahm selbst deren Aufgaben.",
+      "source": "bpb-1930"
+    },
+    "negative Mehrheit": {
+      "text": "A majority that can only block. In July 1932 NSDAP and KPD held more than half of the seats and had no common government in mind.",
+      "textDe": "Eine Mehrheit, die nur blockieren kann. Im Juli 1932 hatten NSDAP und KPD mehr als die Hälfte der Sitze und kein gemeinsames Regierungsziel.",
+      "source": "bpb-1930"
+    },
+    "Harzburger Front": {
+      "text": "A meeting of the nationalist right in Bad Harzburg on 11 October 1931, with NSDAP, DNVP and the Stahlhelm.",
+      "textDe": "Ein Treffen der nationalistischen Rechten in Bad Harzburg am 11. Oktober 1931, unter anderem mit NSDAP, DNVP und Stahlhelm.",
+      "source": "bpb-1930"
+    },
+    "Weimarer Koalition": {
+      "text": "A government of SPD, Zentrum and DDP, the three parties that carried the republic in 1919.",
+      "textDe": "Eine Regierung aus SPD, Zentrum und DDP, den drei Parteien, die 1919 die Republik trugen.",
+      "source": "bundestag-elections-text"
     }
   }
 }

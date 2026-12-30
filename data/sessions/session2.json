@@ -1,0 +1,1532 @@
+{
+ "_help": "Scenario for session 1. 'source' points to an id in data/sources.json. 'inferred': true means: our interpretation of that source, because no source states the point in this form. Every text has a German twin: 'text' and 'textDe'. Please change both.",
+ "id": "session2",
+ "title": "Decrees and toleration",
+ "titleDe": "Notverordnungen und Tolerierung",
+ "period": "1930 to 1932",
+ "periodDe": "1930 bis 1932",
+ "events": [
+  {
+   "text": "Heinrich Brüning (Zentrum) becomes chancellor.",
+   "textDe": "Heinrich Brüning (Zentrum) wird Reichskanzler.",
+   "source": "bpb-1930",
+   "date": "1930-03-30"
+  },
+  {
+   "text": "The Reichstag lifts two emergency decrees and is dissolved on the same day.",
+   "textDe": "Der Reichstag hebt zwei Notverordnungen auf und wird am selben Tag aufgelöst.",
+   "source": "rt-1930-07-18-votes",
+   "date": "1930-07-18"
+  },
+  {
+   "text": "Reichstag election. The NSDAP becomes the second largest party with 107 seats.",
+   "textDe": "Reichstagswahl. Die NSDAP wird mit 107 Sitzen zweitstärkste Partei.",
+   "source": "bpb-1930",
+   "date": "1930-09-14"
+  },
+  {
+   "text": "The SPD helps to keep Brüning's government in office.",
+   "textDe": "Die SPD hilft, die Regierung Brüning im Amt zu halten.",
+   "source": "rt-1930-10-18-votes",
+   "date": "1930-10-18"
+  },
+  {
+   "text": "NSDAP, DNVP and other nationalists meet in Bad Harzburg ([[Harzburger Front]]).",
+   "textDe": "NSDAP, DNVP und andere Nationalisten treffen sich in Bad Harzburg ([[Harzburger Front]]).",
+   "source": "bpb-1930",
+   "date": "1931-10-11"
+  },
+  {
+   "text": "A vote of no confidence by DNVP, NSDAP, DVP and KPD narrowly fails. The votes of the SPD save Brüning.",
+   "textDe": "Ein Misstrauensvotum von DNVP, NSDAP, DVP und KPD scheitert knapp. Die Stimmen der SPD retten Brüning.",
+   "source": "bpb-1930",
+   "date": "1931-11-16"
+  },
+  {
+   "text": "Hindenburg is re-elected President with 53%. Hitler wins 36.8%.",
+   "textDe": "Hindenburg wird mit 53 % als Reichspräsident wiedergewählt. Hitler erhält 36,8 %.",
+   "source": "bpb-1930",
+   "date": "1932-04-10"
+  },
+  {
+   "text": "Brüning resigns after Hindenburg has refused him any further emergency decrees.",
+   "textDe": "Brüning tritt zurück, nachdem Hindenburg ihm weitere Notverordnungen verweigert hat.",
+   "source": "bpb-1930",
+   "date": "1932-05-30"
+  },
+  {
+   "text": "Franz von Papen becomes chancellor.",
+   "textDe": "Franz von Papen wird Reichskanzler.",
+   "source": "lemo-cabinets",
+   "date": "1932-06-01"
+  }
+ ],
+ "rounds": [
+  {
+   "id": "decree",
+   "number": 2,
+   "election": "1928",
+   "short": "Emergency decree",
+   "shortDe": "Notverordnung",
+   "title": "The vote on the emergency decrees",
+   "titleDe": "Die Abstimmung über die Notverordnungen",
+   "date": "1930-07-18",
+   "motion": "The Reichstag demands that the President's two emergency decrees of 16 July 1930 be lifted.",
+   "motionDe": "Der Reichstag verlangt, dass die beiden [[Notverordnung|Notverordnungen]] des Reichspräsidenten vom 16. Juli 1930 aufgehoben werden.",
+   "motionSource": "rt-1930-07-18-votes",
+   "situation": [
+    {
+     "text": "In March 1930 the [[Große Koalition]] broke. Three days later President Hindenburg made Heinrich Brüning (Zentrum) chancellor, without the usual talks between the parties.",
+     "textDe": "Im März 1930 zerbrach die [[Große Koalition]]. Drei Tage später ernannte Reichspräsident Hindenburg Heinrich Brüning (Zentrum) zum Reichskanzler, ohne die üblichen Koalitionsverhandlungen.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "Brüning has no majority. He said that his cabinet was not tied to any coalition. It is a [[Präsidialkabinett]].",
+     "textDe": "Brüning hat keine Mehrheit. Er sagte, sein Kabinett sei an keine Koalition gebunden. Es ist ein [[Präsidialkabinett]].",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "Unemployment keeps rising. The government wants higher contributions to the [[Arbeitslosenversicherung]], lower benefits, an extra payment from civil servants and employees, a tax on unmarried people and a tax of the same amount for everybody.",
+     "textDe": "Die Arbeitslosigkeit steigt weiter. Die Regierung will höhere Beiträge zur [[Arbeitslosenversicherung]], niedrigere Leistungen, ein Notopfer für Beamte und Angestellte, eine Ledigensteuer und eine einheitliche Kopfsteuer.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "On 16 July the Reichstag rejected parts of this programme. Brüning then put all of it into force with two decrees of the President under [[Artikel 48]].",
+     "textDe": "Am 16. Juli lehnte der Reichstag Teile dieses Programms ab. Brüning setzte daraufhin alles mit zwei Verordnungen des Reichspräsidenten nach [[Artikel 48]] in Kraft.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "The Reichstag has the right to lift such decrees.",
+     "textDe": "Der Reichstag hat das Recht, solche Verordnungen aufzuheben.",
+     "source": "rt-1930-07-18-p6502"
+    },
+    {
+     "text": "The President has the right to dissolve the Reichstag.",
+     "textDe": "Der Reichspräsident hat das Recht, den Reichstag aufzulösen.",
+     "source": "lemo-constitution"
+    }
+   ],
+   "groupSeats": {
+    "KPD": 54,
+    "SPD": 152,
+    "DDP": 25,
+    "Z": 60,
+    "BVP": 17,
+    "DVP": 45,
+    "WP": 23,
+    "DNVP": 63,
+    "NSDAP": 12,
+    "OTH": 40
+   },
+   "groupsSource": "rt-1930-07-18-votes",
+   "cabinet": [
+    "DDP",
+    "Z",
+    "BVP",
+    "DVP"
+   ],
+   "positions": {
+    "KPD": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The KPD rejects the new taxes and the government.",
+     "reasonDe": "Die KPD lehnt die neuen Steuern und die Regierung ab."
+    },
+    "SPD": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The SPD has brought in this motion itself. It risks a new election.",
+     "reasonDe": "Die SPD hat diesen Antrag selbst gestellt. Sie riskiert damit eine Neuwahl."
+    },
+    "DDP": {
+     "line": "no",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The DDP has ministers in the cabinet, but it did not want to use Article 48.",
+     "reasonDe": "Die DDP stellt Minister, wollte Artikel 48 aber vermeiden."
+    },
+    "Z": {
+     "line": "no",
+     "open": [],
+     "reason": "The chancellor belongs to the Zentrum.",
+     "reasonDe": "Der Reichskanzler gehört dem Zentrum an."
+    },
+    "BVP": {
+     "line": "no",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The BVP has a minister in the cabinet.",
+     "reasonDe": "Die BVP stellt einen Minister im Kabinett."
+    },
+    "DVP": {
+     "line": "no",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The DVP disagrees with some taxes and still supports the government.",
+     "reasonDe": "Die DVP ist gegen einzelne Steuern und unterstützt die Regierung trotzdem."
+    },
+    "DNVP": {
+     "line": "yes",
+     "open": [
+      "abstain",
+      "no"
+     ],
+     "reason": "The group is divided. The wing around Hugenberg wants to vote yes, the wing around Westarp wants to vote no.",
+     "reasonDe": "Die Fraktion ist gespalten. Der Flügel um Hugenberg will mit Ja stimmen, der Flügel um Westarp mit Nein."
+    }
+   },
+   "_help_appVotes": "Votes of the parties that the app plays. They follow the roll call. Deputies who were absent are counted with their group: the small parties had 1 yes and 36 no.",
+   "appVotes": {
+    "WP": {
+     "no": 23
+    },
+    "NSDAP": {
+     "yes": 12
+    },
+    "OTH": {
+     "yes": 1,
+     "no": 39
+    }
+   },
+   "speechStarters": [
+    "Ladies and gentlemen, our party ...",
+    "The government says ... We answer ...",
+    "If this motion passes ...",
+    "We ask the other parties to consider ..."
+   ],
+   "speechStartersDe": [
+    "Meine Damen und Herren, unsere Partei ...",
+    "Die Regierung sagt ... Wir antworten darauf ...",
+    "Wenn dieser Antrag angenommen wird ...",
+    "Wir bitten die anderen Parteien zu bedenken ..."
+   ],
+   "aftermath": {
+    "passes": {
+     "text": "The chancellor reads out an order of the President: the Reichstag is dissolved. This also happened in July 1930.",
+     "textDe": "Der Reichskanzler verliest eine Verordnung des Reichspräsidenten: Der Reichstag ist aufgelöst. So geschah es auch im Juli 1930.",
+     "source": "rt-1930-07-18-p6523"
+    },
+    "fails": {
+     "text": "The decrees stay in force and the Reichstag continues. Nobody can know what would have followed.",
+     "textDe": "Die Verordnungen bleiben in Kraft und der Reichstag arbeitet weiter. Niemand kann wissen, was danach gekommen wäre."
+    }
+   },
+   "history": {
+    "source": "rt-1930-07-18-votes",
+    "totals": {
+     "yes": 236,
+     "no": 222,
+     "abstain": 0
+    },
+    "_help_votes": "Counted from the printed roll call, deputy by deputy. OTH = Christlich-Nationale Arbeitsgemeinschaft 22, Bauernpartei 8, Deutsch-Hannoversche 4, Volksrechtpartei 2, no group 4.",
+    "votes": {
+     "KPD": {
+      "group": 54,
+      "yes": 48,
+      "no": 0,
+      "abstain": 0
+     },
+     "SPD": {
+      "group": 152,
+      "yes": 144,
+      "no": 0,
+      "abstain": 0
+     },
+     "DDP": {
+      "group": 25,
+      "yes": 0,
+      "no": 22,
+      "abstain": 0
+     },
+     "Z": {
+      "group": 60,
+      "yes": 0,
+      "no": 59,
+      "abstain": 0
+     },
+     "BVP": {
+      "group": 17,
+      "yes": 0,
+      "no": 17,
+      "abstain": 0
+     },
+     "DVP": {
+      "group": 45,
+      "yes": 0,
+      "no": 42,
+      "abstain": 0
+     },
+     "WP": {
+      "group": 23,
+      "yes": 0,
+      "no": 21,
+      "abstain": 0
+     },
+     "DNVP": {
+      "group": 63,
+      "yes": 32,
+      "no": 25,
+      "abstain": 0
+     },
+     "NSDAP": {
+      "group": 12,
+      "yes": 11,
+      "no": 0,
+      "abstain": 0
+     },
+     "OTH": {
+      "group": 40,
+      "yes": 1,
+      "no": 36,
+      "abstain": 0
+     }
+    },
+    "facts": [
+     {
+      "text": "The motion passed: 236 yes, 222 no.",
+      "textDe": "Der Antrag wurde angenommen: 236 Ja, 222 Nein.",
+      "source": "rt-1930-07-18-votes"
+     },
+     {
+      "text": "The DNVP was split: 32 deputies voted yes, 25 voted no. If all 57 had voted no, the motion would have failed by 204 to 254.",
+      "textDe": "Die DNVP war gespalten: 32 Abgeordnete stimmten mit Ja, 25 mit Nein. Hätten alle 57 mit Nein gestimmt, wäre der Antrag mit 204 zu 254 gescheitert.",
+      "source": "rt-1930-07-18-votes"
+     },
+     {
+      "text": "Right after the vote Brüning read out the order that dissolved the Reichstag.",
+      "textDe": "Direkt nach der Abstimmung verlas Brüning die Verordnung, die den Reichstag auflöste.",
+      "source": "rt-1930-07-18-p6523"
+     },
+     {
+      "text": "The decrees soon came back in an even stricter form. Until the new election the government could rule by decree.",
+      "textDe": "Die Verordnungen kamen bald in noch schärferer Form zurück. Bis zur Neuwahl konnte die Regierung mit Notverordnungen regieren.",
+      "source": "bpb-1930"
+     },
+     {
+      "text": "The bpb account calls it clearly unconstitutional to turn a rejected bill into a decree. The government defended it with a financial emergency.",
+      "textDe": "Die Darstellung der bpb nennt es eindeutig verfassungswidrig, ein abgelehntes Gesetz als Verordnung zu erlassen. Die Regierung berief sich auf einen finanziellen Notstand.",
+      "source": "bpb-1930"
+     },
+     {
+      "text": "The groups had changed since the election of 1928. The DNVP group had 63 members left, the small parties had 40.",
+      "textDe": "Die Fraktionen hatten sich seit der Wahl von 1928 verändert. Die DNVP-Fraktion hatte noch 63 Mitglieder, die kleinen Parteien hatten 40.",
+      "source": "rt-1930-07-18-votes"
+     }
+    ]
+   },
+   "infoBoxes": {
+    "KPD": {
+     "voters": [
+      {
+       "text": "The party's strongholds were large cities and industrial districts in northern, western and central Germany.",
+       "textDe": "Ihre Hochburgen hatte die Partei in Großstädten und Industriegebieten in Nord-, West- und Mitteldeutschland.",
+       "source": "lemo-kpd"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The KPD wanted a revolution on the Soviet model and took its instructions from Moscow.",
+       "textDe": "Die KPD wollte eine Revolution nach sowjetischem Vorbild und bekam ihre Anweisungen aus Moskau.",
+       "source": "lemo-kpd"
+      },
+      {
+       "text": "It blamed \"finance capital\" and the government for the economic crisis.",
+       "textDe": "Sie gab dem „Finanzkapital“ und der Regierung die Schuld an der Wirtschaftskrise.",
+       "source": "lemo-kpd"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No support for Brüning. In this sitting Communists shouted \"Nieder mit dieser Hungerregierung!\" (down with this hunger government).",
+       "textDe": "Keine Unterstützung für Brüning. In dieser Sitzung riefen Kommunisten „Nieder mit dieser Hungerregierung!“.",
+       "source": "rt-1930-07-18-p6523"
+      },
+      {
+       "text": "No new taxes for working people. Koenen (KPD) called the decrees a bunch of taxes based on the \"dictatorship article\".",
+       "textDe": "Keine neuen Steuern für die arbeitende Bevölkerung. Koenen (KPD) nannte die Verordnungen einen Strauß von Steuern auf Grund des „Diktaturartikels“.",
+       "source": "rt-1930-07-18-p6509"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The order of the votes: the KPD withdrew its own motion of no confidence for the time being, because it wanted the vote on the decrees under all circumstances.",
+       "textDe": "Die Reihenfolge der Abstimmungen: Die KPD zog ihren eigenen Misstrauensantrag vorerst zurück, weil sie die Abstimmung über die Verordnungen unter allen Umständen wollte.",
+       "source": "rt-1930-07-18-p6523"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Win over workers who still followed the SPD.",
+       "textDe": "Arbeiter gewinnen, die noch der SPD folgten.",
+       "source": "rt-1928-07-04-p72"
+      },
+      {
+       "text": "End the payments of the [[Young-Plan]], which the KPD blamed for the crisis.",
+       "textDe": "Die Zahlungen des [[Young-Plan|Young-Plans]] beenden, dem die KPD die Schuld an der Krise gab.",
+       "source": "rt-1930-07-18-p6509",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "None for a government. In 1929 the party congress made the fight against the SPD's \"social fascism\" a main goal.",
+       "textDe": "Keine für eine Regierung. 1929 erklärte der Parteitag den Kampf gegen den „Sozialfaschismus“ der SPD zu einem Hauptziel.",
+       "source": "lemo-kpd"
+      }
+     ],
+     "extract": {
+      "original": "Die vorliegenden Verordnungen, die der werktätigen Bevölkerung auf Grund des Diktaturartikels einen übelduftenden Strauß von Steuern präsentieren, sind ein Beweis für die gewaltigen Erschütterungen der kapitalistischen Wirtschaft […].",
+      "translation": "These decrees, which use the dictatorship article to present working people with an evil-smelling bunch of taxes, prove how violently the capitalist economy is being shaken […].",
+      "origin": "Koenen (KPD) in the Reichstag, 18 July 1930, p. 6509. Translation made for this project.",
+      "originDe": "Koenen (KPD) im Reichstag, 18. Juli 1930, S. 6509. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-07-18-p6509"
+     }
+    },
+    "SPD": {
+     "voters": [
+      {
+       "text": "The SPD was the party of employees and had to show clearly that it stood for their interests.",
+       "textDe": "Die SPD war die Partei der Arbeitnehmer und musste klar zeigen, dass sie deren Interessen vertrat.",
+       "source": "bpb-1924"
+      }
+     ],
+     "programme": [
+      {
+       "text": "A clear commitment to the republic and to democracy.",
+       "textDe": "Ein klares Bekenntnis zur Republik und zur Demokratie.",
+       "source": "rt-1928-07-04-p55"
+      },
+      {
+       "text": "The welfare state, above all the [[Arbeitslosenversicherung]].",
+       "textDe": "Der Sozialstaat, vor allem die [[Arbeitslosenversicherung]].",
+       "source": "bpb-1930"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "A bill that the Reichstag has rejected must not become law by decree.",
+       "textDe": "Ein Gesetz, das der Reichstag abgelehnt hat, darf nicht per Verordnung in Kraft treten.",
+       "source": "rt-1930-07-18-p6502"
+      },
+      {
+       "text": "No cuts to unemployment benefits.",
+       "textDe": "Keine Kürzung der Arbeitslosenunterstützung.",
+       "source": "bpb-1930"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The timing of a motion of no confidence: in this sitting the SPD withdrew its motion and kept the right to bring it back later.",
+       "textDe": "Der Zeitpunkt eines Misstrauensantrags: In dieser Sitzung zog die SPD ihren Antrag zurück und behielt sich vor, ihn später wieder einzubringen.",
+       "source": "rt-1930-07-18-p6523"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Defend the rights of the Reichstag. Landsberg (SPD) quoted Article 1 of the constitution: all power comes from the people.",
+       "textDe": "Die Rechte des Reichstags verteidigen. Landsberg (SPD) zitierte Artikel 1 der Verfassung: Alle Staatsgewalt geht vom Volke aus.",
+       "source": "rt-1930-07-18-p6502"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum and DDP: the three parties governed Prussia together as a [[Weimarer Koalition]].",
+       "textDe": "Zentrum und DDP: Die drei Parteien regierten Preußen gemeinsam als [[Weimarer Koalition]].",
+       "source": "bpb-1930"
+      },
+      {
+       "text": "The [[Große Koalition]] broke in March 1930. DVP and SPD disagreed about unemployment insurance.",
+       "textDe": "Die [[Große Koalition]] zerbrach im März 1930. DVP und SPD stritten über die Arbeitslosenversicherung.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "[…] der Reichstag hat nach Artikel 48 das Recht, jede auf Grund dieser Verfassungsvorschrift erlassene Verordnung sofort aufzuheben! Wie kann man denn da auf den Gedanken kommen, daß die Regierung berechtigt ist, ein vom Reichstag abgelehntes Gesetz gleichwohl im Wege der Artikel-48-Verordnung zum Gesetz zu machen?",
+      "translation": "[…] under Article 48 the Reichstag has the right to lift at once every decree that is based on this article! So how can anyone think that the government is entitled to turn a bill that the Reichstag has rejected into law all the same, by a decree under Article 48?",
+      "origin": "Landsberg (SPD) in the Reichstag, 18 July 1930, p. 6502. Translation made for this project.",
+      "originDe": "Landsberg (SPD) im Reichstag, 18. Juli 1930, S. 6502. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-07-18-p6502"
+     }
+    },
+    "DDP": {
+     "voters": [
+      {
+       "text": "Educated middle class, senior employees and civil servants, industrialists (mainly chemicals and electrical goods), small business owners and liberal Jews. This describes the party when it was founded.",
+       "textDe": "Bildungsbürger, leitende Angestellte und Beamte, Industrielle (vor allem aus der Chemie- und Elektroindustrie), Mittelständler und liberale Juden. Diese Beschreibung gilt für die Gründungszeit der Partei.",
+       "source": "bpb-1918"
+      }
+     ],
+     "programme": [
+      {
+       "text": "No other party identified so fully with the parliamentary democracy of Weimar.",
+       "textDe": "Keine andere Partei stand so uneingeschränkt zur parlamentarischen Demokratie von Weimar.",
+       "source": "lemo-ddp"
+      },
+      {
+       "text": "Private enterprise, with the right of the state to step in.",
+       "textDe": "Privatwirtschaft, in die der Staat eingreifen darf.",
+       "source": "lemo-ddp"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "The standing of parliament. The group had tried for months to prevent the use of [[Artikel 48]].",
+       "textDe": "Das Ansehen des Parlaments. Die Fraktion hatte monatelang versucht, die Anwendung von [[Artikel 48]] zu verhindern.",
+       "source": "rt-1930-07-18-p6518"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Its own wishes: Meyer (DDP) said that the group had put aside urgent wishes and serious doubts.",
+       "textDe": "Eigene Wünsche: Meyer (DDP) sagte, die Fraktion habe dringende Wünsche und schwere Bedenken zurückgestellt.",
+       "source": "rt-1930-07-18-p6519"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "A budget that is paid for. Hermann Dietrich (DDP) has been finance minister since June 1930.",
+       "textDe": "Ein gedeckter Haushalt. Hermann Dietrich (DDP) ist seit Juni 1930 Finanzminister.",
+       "source": "lemo-cabinets"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum, DVP, DDP, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, DDP, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "SPD and Zentrum in Prussia.",
+       "textDe": "SPD und Zentrum in Preußen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "Wir haben abweichend von anderen Parteien niemals unsere Mitwirkung von Bedingungen abhängig gemacht, […] weil wir uns bewußt sind, daß in einer so kritischen Stunde der Staatspolitik der Vorrang vor der Parteipolitik gebührt.",
+      "translation": "Unlike other parties we have never made our cooperation depend on conditions, […] because we know that in such a critical hour the policy of the state comes before the policy of the party.",
+      "origin": "Meyer (DDP) in the Reichstag, 18 July 1930, p. 6519. Translation made for this project.",
+      "originDe": "Meyer (DDP) im Reichstag, 18. Juli 1930, S. 6519. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-07-18-p6519"
+     }
+    },
+    "Z": {
+     "voters": [
+      {
+       "text": "Catholics of all social classes, from noble landowners to members of Christian trade unions.",
+       "textDe": "Katholiken aller Schichten, vom adligen Großgrundbesitzer bis zum christlichen Gewerkschafter.",
+       "source": "bpb-1918"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The party of political Catholicism. It accepted the republic and helped to build it.",
+       "textDe": "Die Partei des politischen Katholizismus. Sie akzeptierte die Republik und half, sie aufzubauen.",
+       "source": "lemo-zentrum"
+      },
+      {
+       "text": "Its right wing had gained weight since 1924. Under Ludwig Kaas the party moved towards a conservative and authoritarian policy.",
+       "textDe": "Ihr rechter Flügel hatte seit 1924 an Gewicht gewonnen. Unter Ludwig Kaas bewegte sich die Partei zu einer konservativen und autoritären Politik.",
+       "source": "lemo-zentrum"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "The chancellor is a member of the Zentrum. The group stands behind him.",
+       "textDe": "Der Reichskanzler gehört dem Zentrum an. Die Fraktion steht hinter ihm.",
+       "source": "lemo-cabinets",
+       "inferred": true
+      },
+      {
+       "text": "The budget must be paid for. Interior minister Joseph Wirth (Zentrum) spoke of a financial emergency.",
+       "textDe": "Der Haushalt muss gedeckt sein. Innenminister Joseph Wirth (Zentrum) sprach von einem finanziellen Notstand.",
+       "source": "rt-1930-07-18-p6508"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The programme itself: it contains cuts and also higher contributions to the [[Arbeitslosenversicherung]].",
+       "textDe": "Das Programm selbst: Es enthält Kürzungen und ebenso höhere Beiträge zur [[Arbeitslosenversicherung]].",
+       "source": "bpb-1930"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Pay for the budget and keep Brüning's cabinet in office.",
+       "textDe": "Den Haushalt decken und das Kabinett Brüning im Amt halten.",
+       "source": "rt-1930-07-18-p6508",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum, DVP, DDP, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, DDP, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "SPD and DDP in Prussia.",
+       "textDe": "SPD und DDP in Preußen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "Ich sage mit Ihnen: wer den Artikel 48 anwendet, muß sich pflichtmäßig im Gewissen prüfen, ob ein Notstand vorliegt. Wir behaupten das, und ich nehme das auf mein Gewissen, aus dem finanziellen Notstand heraus.",
+      "translation": "I agree with you: anyone who uses Article 48 has the duty to ask their conscience whether there is an emergency. We say there is, and I take this on my conscience, because of the financial emergency.",
+      "origin": "Interior minister Wirth (Zentrum) in the Reichstag, 18 July 1930, p. 6508. Translation made for this project.",
+      "originDe": "Interior minister Wirth (Zentrum) im Reichstag, 18. Juli 1930, S. 6508. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-07-18-p6508"
+     }
+    },
+    "BVP": {
+     "voters": [
+      {
+       "text": "Bavaria only. The BVP was the strongest party there, with over 30% in most elections of the 1920s and over 50% in the Oberpfalz region.",
+       "textDe": "Nur in Bayern. Dort war die BVP die stärkste Partei, mit über 30 % bei den meisten Wahlen der 1920er Jahre und über 50 % in der Oberpfalz.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "programme": [
+      {
+       "text": "Conservative and Catholic, with strong rights for the German states.",
+       "textDe": "Konservativ und katholisch, mit starken Rechten für die Länder.",
+       "source": "lemo-bvp"
+      },
+      {
+       "text": "It accepted the republic in principle but preferred a loose union of states.",
+       "textDe": "Sie akzeptierte die Republik im Grundsatz, wünschte sich aber einen lockeren Bund der Länder.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No further loss of Bavarian rights to the central government.",
+       "textDe": "Kein weiterer Verlust bayerischer Rechte an die Zentralregierung.",
+       "source": "lemo-bvp",
+       "inferred": true
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Support case by case. This is how the BVP described its position in 1928.",
+       "textDe": "Unterstützung von Fall zu Fall. So beschrieb die BVP 1928 ihre Haltung.",
+       "source": "rt-1928-07-04-p82"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Keep its place in the cabinet: Georg Schätzel (BVP) is minister for the post.",
+       "textDe": "Ihren Platz im Kabinett behalten: Georg Schätzel (BVP) ist Postminister.",
+       "source": "lemo-cabinets",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum: the two parties had worked together in the Reichstag since November 1927.",
+       "textDe": "Zentrum: Die beiden Parteien arbeiteten seit November 1927 im Reichstag zusammen.",
+       "source": "lemo-bvp"
+      },
+      {
+       "text": "Zentrum, DVP, DDP, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, DDP, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      }
+     ],
+     "noExtract": {
+      "text": "The minutes print no speech by a BVP deputy in the debate before this vote.",
+      "textDe": "Im Protokoll steht zur Debatte vor dieser Abstimmung keine Rede eines BVP-Abgeordneten.",
+      "source": "rt-1930-07-18-debate"
+     }
+    },
+    "DVP": {
+     "voters": [
+      {
+       "text": "Parts of the educated middle class, of industry (above all heavy industry) and of the [[Mittelstand]] that favoured free markets and the monarchy. This describes the party when it was founded.",
+       "textDe": "Teile des Bildungsbürgertums, der Industrie (vor allem der Schwerindustrie) und des [[Mittelstand|Mittelstands]], die für freie Märkte und die Monarchie waren. Diese Beschreibung gilt für die Gründungszeit der Partei.",
+       "source": "bpb-1918"
+      }
+     ],
+     "programme": [
+      {
+       "text": "Economic liberalism and the interests of large industry.",
+       "textDe": "Wirtschaftsliberalismus und die Interessen der Großindustrie.",
+       "source": "bpb-1924"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "The finances must be put in order now. Scholz (DVP) warned that the German people could not go on living without this.",
+       "textDe": "Die Finanzen müssen jetzt in Ordnung kommen. Scholz (DVP) warnte, ohne dies könne das deutsche Volk nicht weiterleben.",
+       "source": "rt-1930-07-18-p6518"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Higher contributions of 4.5% to the [[Arbeitslosenversicherung]]: in June 1930 the DVP agreed to them.",
+       "textDe": "Höhere Beiträge von 4,5 % zur [[Arbeitslosenversicherung]]: Im Juni 1930 stimmte die DVP ihnen zu.",
+       "source": "bpb-1930"
+      },
+      {
+       "text": "Single taxes. The DVP disagreed with some measures, for example the burden on certain professions, and still supported the whole.",
+       "textDe": "Einzelne Steuern. Die DVP war mit manchen Maßnahmen nicht einverstanden, etwa mit der Belastung einzelner Berufe, und unterstützte trotzdem das Ganze.",
+       "source": "rt-1930-07-18-p6518"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Keep a government in office that suits middle-class voters.",
+       "textDe": "Eine Regierung im Amt halten, die zum Bürgertum passt.",
+       "source": "rt-1930-07-18-p6518"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum, DVP, DDP, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, DDP, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "The DNVP: Scholz asked its deputies directly to save the government.",
+       "textDe": "Die DNVP: Scholz forderte ihre Abgeordneten direkt auf, die Regierung zu retten.",
+       "source": "rt-1930-07-18-p6518"
+      }
+     ],
+     "extract": {
+      "original": "Wir stellen bewußt in diesem Augenblick stärkster Gefahr für Volk und Vaterland alles Negative zurück und vereinigen uns zu positivem Handeln mit der Regierung.",
+      "translation": "In this moment of greatest danger for people and fatherland we deliberately put aside everything negative and join the government in positive action.",
+      "origin": "Scholz (DVP) in the Reichstag, 18 July 1930, p. 6518. Translation made for this project.",
+      "originDe": "Scholz (DVP) im Reichstag, 18. Juli 1930, S. 6518. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-07-18-p6518"
+     }
+    },
+    "DNVP": {
+     "voters": [
+      {
+       "text": "Officers, civil servants, employees, academics, small business owners and farmers. Large landowners from the east and heavy industry set the tone. This describes the party when it was founded.",
+       "textDe": "Offiziere, Beamte, Angestellte, Akademiker, Mittelständler und Bauern. Ostelbische Großgrundbesitzer und die Schwerindustrie gaben den Ton an. Diese Beschreibung gilt für die Gründungszeit der Partei.",
+       "source": "bpb-1918"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The DNVP was nationalist, conservative and antisemitic. It rejected the republic and democracy.",
+       "textDe": "Die DNVP war nationalistisch, konservativ und antisemitisch. Republik und Demokratie lehnte sie ab.",
+       "source": "bpb-1918"
+      },
+      {
+       "text": "From October 1928 Alfred Hugenberg led the party into strict opposition to the republic.",
+       "textDe": "Ab Oktober 1928 führte Alfred Hugenberg die Partei in strikte Opposition zur Republik.",
+       "source": "bpb-1924"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No new taxes.",
+       "textDe": "Keine neuen Steuern.",
+       "source": "rt-1930-07-18-p6508"
+      },
+      {
+       "text": "Less influence for the SPD, which the DNVP blamed for the crisis.",
+       "textDe": "Weniger Einfluss für die SPD, der die DNVP die Schuld an der Krise gab.",
+       "source": "rt-1930-07-18-p6509"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The group is divided. Westarp and his supporters want to keep the government, because the economy cannot bear another crisis and election campaign.",
+       "textDe": "Die Fraktion ist gespalten. Westarp und seine Anhänger wollen die Regierung halten, weil die Wirtschaft keine weitere Krise und keinen Wahlkampf verträgt.",
+       "source": "rt-1930-07-18-p6517"
+      },
+      {
+       "text": "Savings in place of taxes: Oberfohren (DNVP) offered the government special powers to cut spending or sell state companies.",
+       "textDe": "Sparen statt Steuern: Oberfohren (DNVP) bot der Regierung eine Vollmacht an, Ausgaben zu kürzen oder Reichsbetriebe zu verkaufen.",
+       "source": "rt-1930-07-18-p6509"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "End the payments of the [[Young-Plan]] and protect farming.",
+       "textDe": "Die Zahlungen des [[Young-Plan|Young-Plans]] beenden und die Landwirtschaft schützen.",
+       "source": "rt-1930-07-18-p6508"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Martin Schiele (DNVP) sits in Brüning's cabinet as minister for food.",
+       "textDe": "Martin Schiele (DNVP) sitzt als Ernährungsminister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "In 1929 the DNVP campaigned with the NSDAP against the Young Plan. This helped the NSDAP to become known across the country.",
+       "textDe": "1929 warb die DNVP zusammen mit der NSDAP gegen den Young-Plan. Das half der NSDAP, im ganzen Land bekannt zu werden.",
+       "source": "bpb-1924"
+      }
+     ],
+     "extract": {
+      "original": "Die Deutschnationalen lehnen es ab, dem deutschen Volk eine untragbare und unnötige neue Steuerlast aufzubürden.",
+      "translation": "The German Nationals refuse to put an unbearable and unnecessary new tax burden on the German people.",
+      "origin": "Oberfohren (DNVP) in the Reichstag, 18 July 1930, p. 6508. Translation made for this project.",
+      "originDe": "Oberfohren (DNVP) im Reichstag, 18. Juli 1930, S. 6508. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-07-18-p6508"
+     }
+    }
+   },
+   "speechNotes": {
+    "DNVP": "Argue from the party's positions on taxes, farming, Versailles and the government. Do not write or perform antisemitic statements. Name the party's antisemitism in your evaluation instead."
+   },
+   "speechNotesDe": {
+    "DNVP": "Argumentiert mit den Positionen der Partei zu Steuern, Landwirtschaft, Versailles und Regierung. Schreibt und sprecht keine antisemitischen Aussagen. Benennt den Antisemitismus der Partei stattdessen in eurer Auswertung."
+   }
+  },
+  {
+   "id": "toleration",
+   "number": 3,
+   "election": "1930",
+   "short": "Toleration",
+   "shortDe": "Tolerierung",
+   "title": "The vote on Brüning's government",
+   "titleDe": "Die Abstimmung über die Regierung Brüning",
+   "date": "1930-10-18",
+   "partyNames": {
+    "DDP": {
+     "short": "DStP",
+     "nameDe": "Deutsche Staatspartei (früher DDP)",
+     "nameEn": "German State Party (formerly DDP)"
+    }
+   },
+   "motion": "The Reichstag takes note of the government's statement and passes over all motions of no confidence.",
+   "motionDe": "Der Reichstag nimmt die Erklärung der Regierung zur Kenntnis und geht über alle [[Misstrauensvotum|Misstrauensanträge]] zur Tagesordnung über.",
+   "motionSource": "rt-1930-10-18-votes",
+   "situation": [
+    {
+     "text": "The election of 14 September 1930 has changed the Reichstag. The NSDAP has 107 seats, before it had 12. The KPD has 77.",
+     "textDe": "Die Wahl vom 14. September 1930 hat den Reichstag verändert. Die NSDAP hat 107 Sitze, vorher waren es 12. Die KPD hat 77.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "Foreign banks fear for the stability of the republic and withdraw their loans. Unemployment rises further.",
+     "textDe": "Ausländische Banken fürchten um die Stabilität der Republik und ziehen ihre Kredite ab. Die Arbeitslosigkeit steigt weiter.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "Brüning still has no majority. He tried to win the [[Tolerierung]] of the NSDAP and failed, because Hitler wanted power for himself.",
+     "textDe": "Brüning hat weiterhin keine Mehrheit. Er wollte die [[Tolerierung]] durch die NSDAP erreichen und scheiterte, weil Hitler die Macht für sich wollte.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "The SPD faces a dilemma. If it fights Brüning, a new election could follow, and Hindenburg might make Hitler chancellor. If it accepts him, it accepts cuts and rule by decree.",
+     "textDe": "Die SPD steckt in einem Dilemma. Bekämpft sie Brüning, droht eine Neuwahl, nach der Hindenburg Hitler zum Reichskanzler ernennen könnte. Nimmt sie ihn hin, akzeptiert sie Kürzungen und Notverordnungen.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "Several parties have brought in motions of no confidence. Zentrum, DVP and BVP ask the Reichstag to pass over them.",
+     "textDe": "Mehrere Parteien haben Misstrauensanträge gestellt. Zentrum, DVP und BVP beantragen, darüber zur Tagesordnung überzugehen.",
+     "source": "rt-1930-10-18-votes"
+    }
+   ],
+   "groupSeats": {
+    "KPD": 77,
+    "SPD": 143,
+    "DDP": 20,
+    "Z": 68,
+    "BVP": 19,
+    "DVP": 30,
+    "WP": 23,
+    "DNVP": 41,
+    "NSDAP": 107,
+    "OTH": 49
+   },
+   "groupsSource": "rt-1930-10-18-votes",
+   "cabinet": [
+    "DDP",
+    "Z",
+    "BVP",
+    "DVP"
+   ],
+   "positions": {
+    "KPD": {
+     "line": "no",
+     "open": [],
+     "reason": "The KPD wants to bring the government down.",
+     "reasonDe": "Die KPD will die Regierung stürzen."
+    },
+    "SPD": {
+     "line": "yes",
+     "open": [
+      "abstain",
+      "no"
+     ],
+     "reason": "The SPD rejects Brüning's cuts and fears a new election even more.",
+     "reasonDe": "Die SPD lehnt Brünings Kürzungen ab und fürchtet eine Neuwahl noch mehr."
+    },
+    "DDP": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The Staatspartei has a minister in the cabinet.",
+     "reasonDe": "Die Staatspartei stellt einen Minister im Kabinett."
+    },
+    "Z": {
+     "line": "yes",
+     "open": [],
+     "reason": "The chancellor belongs to the Zentrum, which brought in this motion with DVP and BVP.",
+     "reasonDe": "Der Reichskanzler gehört dem Zentrum an, das diesen Antrag mit DVP und BVP gestellt hat."
+    },
+    "BVP": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The BVP is one of the parties that brought in this motion.",
+     "reasonDe": "Die BVP hat diesen Antrag mit eingebracht."
+    },
+    "DVP": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The DVP does not want to stop the government.",
+     "reasonDe": "Die DVP will der Regierung nicht in den Arm fallen."
+    },
+    "DNVP": {
+     "line": "no",
+     "open": [],
+     "reason": "The DNVP has declared its lack of confidence in Brüning.",
+     "reasonDe": "Die DNVP hat Brüning das Misstrauen ausgesprochen."
+    }
+   },
+   "_help_appVotes": "Votes of the parties that the app plays. They follow the roll call. OTH: the Landvolk (22 members) voted no except for one deputy, the other small groups (27 members) voted yes.",
+   "appVotes": {
+    "WP": {
+     "yes": 23
+    },
+    "NSDAP": {
+     "no": 107
+    },
+    "OTH": {
+     "yes": 28,
+     "no": 21
+    }
+   },
+   "speechStarters": [
+    "Ladies and gentlemen, our party ...",
+    "The government says ... We answer ...",
+    "If this motion passes ...",
+    "We ask the other parties to consider ..."
+   ],
+   "speechStartersDe": [
+    "Meine Damen und Herren, unsere Partei ...",
+    "Die Regierung sagt ... Wir antworten darauf ...",
+    "Wenn dieser Antrag angenommen wird ...",
+    "Wir bitten die anderen Parteien zu bedenken ..."
+   ],
+   "aftermath": {
+    "passes": {
+     "text": "The motions of no confidence are off the table. Brüning stays in office without a majority of his own.",
+     "textDe": "Die Misstrauensanträge sind vom Tisch. Brüning bleibt ohne eigene Mehrheit im Amt."
+    },
+    "fails": {
+     "text": "The Reichstag now has to vote on the motions of no confidence. Another dissolution is possible. Nobody can know what would have followed.",
+     "textDe": "Der Reichstag muss jetzt über die Misstrauensanträge abstimmen. Eine neue Auflösung ist möglich. Niemand kann wissen, was danach gekommen wäre."
+    }
+   },
+   "history": {
+    "source": "rt-1930-10-18-votes",
+    "totals": {
+     "yes": 317,
+     "no": 234,
+     "abstain": 1
+    },
+    "_help_votes": "Counted from the printed roll call, deputy by deputy. DDP = Deutsche Staatspartei 14 and the Volksnationale group 6, elected on the same list. OTH = Landvolk 22, group of Christlich-Sozialer Volksdienst, Konservative and Deutsch-Hannoversche 21, Bauernpartei 6.",
+    "votes": {
+     "KPD": {
+      "group": 77,
+      "yes": 0,
+      "no": 69,
+      "abstain": 0
+     },
+     "SPD": {
+      "group": 143,
+      "yes": 140,
+      "no": 0,
+      "abstain": 0
+     },
+     "DDP": {
+      "group": 20,
+      "yes": 18,
+      "no": 0,
+      "abstain": 0
+     },
+     "Z": {
+      "group": 68,
+      "yes": 67,
+      "no": 0,
+      "abstain": 0
+     },
+     "BVP": {
+      "group": 19,
+      "yes": 18,
+      "no": 0,
+      "abstain": 0
+     },
+     "DVP": {
+      "group": 30,
+      "yes": 28,
+      "no": 0,
+      "abstain": 1
+     },
+     "WP": {
+      "group": 23,
+      "yes": 18,
+      "no": 0,
+      "abstain": 0
+     },
+     "DNVP": {
+      "group": 41,
+      "yes": 0,
+      "no": 40,
+      "abstain": 0
+     },
+     "NSDAP": {
+      "group": 107,
+      "yes": 0,
+      "no": 106,
+      "abstain": 0
+     },
+     "OTH": {
+      "group": 49,
+      "yes": 28,
+      "no": 19,
+      "abstain": 0
+     }
+    },
+    "facts": [
+     {
+      "text": "The motion passed: 317 yes, 234 no, 1 abstention.",
+      "textDe": "Der Antrag wurde angenommen: 317 Ja, 234 Nein, 1 Enthaltung.",
+      "source": "rt-1930-10-18-votes"
+     },
+     {
+      "text": "The SPD decided the vote. Without its 140 votes there would have been 177 yes and 234 no.",
+      "textDe": "Die SPD gab den Ausschlag. Ohne ihre 140 Stimmen wären es 177 Ja und 234 Nein gewesen.",
+      "source": "rt-1930-10-18-votes"
+     },
+     {
+      "text": "From now on the SPD tolerated Brüning as the lesser evil. Many members and voters were unhappy with this.",
+      "textDe": "Von nun an tolerierte die SPD Brüning als kleineres Übel. Viele Mitglieder und Wähler waren damit unzufrieden.",
+      "source": "bpb-1930"
+     },
+     {
+      "text": "The government used more and more decrees and the Reichstag met less and less often.",
+      "textDe": "Die Regierung griff immer öfter zu Notverordnungen, und der Reichstag trat immer seltener zusammen.",
+      "source": "bpb-1930"
+     },
+     {
+      "text": "Six deputies elected with the Staatspartei had already formed a group of their own. The table counts them together with it.",
+      "textDe": "Sechs mit der Staatspartei gewählte Abgeordnete hatten schon eine eigene Gruppe gebildet. Die Tabelle zählt sie mit der Partei zusammen.",
+      "source": "rt-1930-10-18-votes"
+     }
+    ]
+   },
+   "infoBoxes": {
+    "KPD": {
+     "voters": [
+      {
+       "text": "The party's strongholds were large cities and industrial districts in northern, western and central Germany.",
+       "textDe": "Ihre Hochburgen hatte die Partei in Großstädten und Industriegebieten in Nord-, West- und Mitteldeutschland.",
+       "source": "lemo-kpd"
+      },
+      {
+       "text": "In September 1930 the KPD gained many votes.",
+       "textDe": "Im September 1930 gewann die KPD viele Stimmen dazu.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The KPD wanted a revolution on the Soviet model and took its instructions from Moscow.",
+       "textDe": "Die KPD wollte eine Revolution nach sowjetischem Vorbild und bekam ihre Anweisungen aus Moskau.",
+       "source": "lemo-kpd"
+      },
+      {
+       "text": "Pieck (KPD) announced the fight against capitalism and for a \"free socialist Soviet Germany\".",
+       "textDe": "Pieck (KPD) kündigte den Kampf gegen den Kapitalismus und für ein „freies sozialistisches Sowjetdeutschland“ an.",
+       "source": "rt-1930-10-17-p72"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No support for Brüning's government.",
+       "textDe": "Keine Unterstützung für die Regierung Brüning.",
+       "source": "rt-1930-10-17-p72",
+       "inferred": true
+      },
+      {
+       "text": "No defence of this parliament: Pieck said the workers would one day drive it apart.",
+       "textDe": "Keine Verteidigung dieses Parlaments: Pieck sagte, die Arbeiter würden es eines Tages auseinanderjagen.",
+       "source": "rt-1930-10-17-p72"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Single motions of its own, although Pieck expected no other party to support them.",
+       "textDe": "Einzelne eigene Anträge, obwohl Pieck von keiner anderen Partei Zustimmung erwartete.",
+       "source": "rt-1930-10-17-p72"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Stop all payments of the [[Young-Plan]] at once.",
+       "textDe": "Alle Zahlungen des [[Young-Plan|Young-Plans]] sofort einstellen.",
+       "source": "rt-1930-10-17-p72"
+      },
+      {
+       "text": "A law against tax evasion and against moving capital abroad.",
+       "textDe": "Ein Gesetz gegen Steuerhinterziehung und Kapitalflucht.",
+       "source": "rt-1930-10-17-p72"
+      }
+     ],
+     "partners": [
+      {
+       "text": "None for a government. In 1929 the party congress made the fight against the SPD's \"social fascism\" a main goal.",
+       "textDe": "Keine für eine Regierung. 1929 erklärte der Parteitag den Kampf gegen den „Sozialfaschismus“ der SPD zu einem Hauptziel.",
+       "source": "lemo-kpd"
+      }
+     ],
+     "extract": {
+      "original": "[…] es wird der Tag kommen, wo die Arbeitermassen, wo die Erwerbslosen unter Führung der Kommunistischen Partei dieses Parlament der Unternehmer und Faschisten auseinanderjagen.",
+      "translation": "[…] the day will come when the masses of workers and the unemployed, led by the Communist Party, will drive apart this parliament of employers and fascists.",
+      "origin": "Pieck (KPD) in the Reichstag, 17 October 1930, p. 72. Translation made for this project.",
+      "originDe": "Pieck (KPD) im Reichstag, 17. Oktober 1930, S. 72. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p72"
+     }
+    },
+    "SPD": {
+     "voters": [
+      {
+       "text": "The SPD was the party of employees and had to show clearly that it stood for their interests.",
+       "textDe": "Die SPD war die Partei der Arbeitnehmer und musste klar zeigen, dass sie deren Interessen vertrat.",
+       "source": "bpb-1924"
+      },
+      {
+       "text": "In September 1930 the SPD lost many votes and stayed the largest party.",
+       "textDe": "Im September 1930 verlor die SPD viele Stimmen und blieb stärkste Partei.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "A clear commitment to the republic and to democracy.",
+       "textDe": "Ein klares Bekenntnis zur Republik und zur Demokratie.",
+       "source": "rt-1928-07-04-p55"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No power for the NSDAP. Müller (SPD) promised to keep it out of the institutions of the state as far as possible.",
+       "textDe": "Keine Macht für die NSDAP. Müller (SPD) versprach, sie so weit wie möglich aus den Machtinstitutionen des Staates herauszuhalten.",
+       "source": "rt-1930-10-17-p50"
+      },
+      {
+       "text": "The new rules for health insurance in the decree. The SPD thinks they break the constitution.",
+       "textDe": "Die neuen Regeln zur Krankenversicherung in der Verordnung. Die SPD hält sie für verfassungswidrig.",
+       "source": "rt-1930-10-17-p53"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The [[Notverordnung]]: the SPD wants to change it in committee. If it were lifted at one stroke, Müller said, the [[Arbeitslosenversicherung]] would be finished.",
+       "textDe": "Die [[Notverordnung]]: Die SPD will sie im Ausschuss ändern. Würde sie auf einen Schlag aufgehoben, sagte Müller, wäre die [[Arbeitslosenversicherung]] erledigt.",
+       "source": "rt-1930-10-17-p53"
+      },
+      {
+       "text": "The attitude to Brüning: the SPD is discussing [[Tolerierung]] as the lesser evil.",
+       "textDe": "Die Haltung zu Brüning: In der SPD geht es um [[Tolerierung]] als kleineres Übel.",
+       "source": "bpb-1930"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Preserve democracy and avoid every experiment.",
+       "textDe": "Die Demokratie erhalten und jedes Experiment vermeiden.",
+       "source": "rt-1930-10-17-p55"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum and Staatspartei: they govern Prussia with the SPD.",
+       "textDe": "Zentrum und Staatspartei: Sie regieren Preußen zusammen mit der SPD.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "Wir lehnen deshalb jedes Experiment ab. Wir unterstützen jede Bestrebung, die geeignet ist, die Erhaltung und den Ausbau der Demokratie zu sichern.",
+      "translation": "We therefore reject every experiment. We support every effort that can help to preserve and develop democracy.",
+      "origin": "Müller (SPD) in the Reichstag, 17 October 1930, p. 55. Translation made for this project.",
+      "originDe": "Müller (SPD) im Reichstag, 17. Oktober 1930, S. 55. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p55"
+     }
+    },
+    "DDP": {
+     "voters": [
+      {
+       "text": "Few voters were left: 3.8% in September 1930.",
+       "textDe": "Es blieben wenige Wähler: 3,8 % im September 1930.",
+       "source": "lemo-ddp"
+      }
+     ],
+     "programme": [
+      {
+       "text": "In July 1930 most of the DDP joined with the Jungdeutscher Orden and smaller groups to form the Deutsche Staatspartei. Its manifesto had almost nothing in common with the DDP's programme.",
+       "textDe": "Im Juli 1930 schloss sich die Mehrheit der DDP mit dem Jungdeutschen Orden und kleineren Gruppen zur Deutschen Staatspartei zusammen. Deren Manifest hatte fast nichts mehr mit dem Programm der DDP gemeinsam.",
+       "source": "lemo-ddp"
+      },
+      {
+       "text": "The Jungdeutscher Orden was antisemitic.",
+       "textDe": "Der Jungdeutsche Orden war antisemitisch.",
+       "source": "bpb-1930"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "The emergency decree must not be lifted.",
+       "textDe": "Die Notverordnung darf nicht aufgehoben werden.",
+       "source": "rt-1930-10-17-p92"
+      },
+      {
+       "text": "No other state: Weber wants to move forward only on the ground of the republic.",
+       "textDe": "Kein anderer Staat: Weber will nur auf dem Boden der Republik vorankommen.",
+       "source": "rt-1930-10-17-p93"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Details of the decree: the party is ready to discuss them in committee.",
+       "textDe": "Einzelheiten der Verordnung: Die Partei ist bereit, im Ausschuss darüber zu beraten.",
+       "source": "rt-1930-10-17-p92"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "A reform of the Reich and its finances.",
+       "textDe": "Eine Reform des Reichs und seiner Finanzen.",
+       "source": "rt-1930-10-17-p93"
+      },
+      {
+       "text": "Change the treaties by negotiation with the former enemies.",
+       "textDe": "Die Verträge durch Verhandlungen mit den früheren Gegnern ändern.",
+       "source": "rt-1930-10-17-p93"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum, DVP, Staatspartei, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, Staatspartei, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "SPD and Zentrum in Prussia.",
+       "textDe": "SPD und Zentrum in Preußen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "[…] ein Mann, der der Überzeugung Ausdruck gibt, daß wir nur auf dem Boden der deutschen Republik wieder vorankommen können.",
+      "translation": "[…] a man who expresses the conviction that we can only move forward again on the ground of the German Republic.",
+      "origin": "Weber (Deutsche Staatspartei) in the Reichstag, 17 October 1930, p. 93. Translation made for this project.",
+      "originDe": "Weber (Deutsche Staatspartei) im Reichstag, 17. Oktober 1930, S. 93. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p93"
+     }
+    },
+    "Z": {
+     "voters": [
+      {
+       "text": "Catholics of all social classes, from noble landowners to members of Christian trade unions.",
+       "textDe": "Katholiken aller Schichten, vom adligen Großgrundbesitzer bis zum christlichen Gewerkschafter.",
+       "source": "bpb-1918"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The party of political Catholicism. It accepted the republic and helped to build it.",
+       "textDe": "Die Partei des politischen Katholizismus. Sie akzeptierte die Republik und half, sie aufzubauen.",
+       "source": "lemo-zentrum"
+      },
+      {
+       "text": "Its right wing had gained weight since 1924. Under Ludwig Kaas the party moved towards a conservative and authoritarian policy.",
+       "textDe": "Ihr rechter Flügel hatte seit 1924 an Gewicht gewonnen. Unter Ludwig Kaas bewegte sich die Partei zu einer konservativen und autoritären Politik.",
+       "source": "lemo-zentrum"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "Brüning's cabinet must be able to go on. The group approves his statement and his whole programme.",
+       "textDe": "Das Kabinett Brüning muss weiterarbeiten können. Die Fraktion billigt seine Erklärung und sein Gesamtprogramm.",
+       "source": "rt-1930-10-17-p72"
+      },
+      {
+       "text": "Savings come before higher spending.",
+       "textDe": "Sparen geht vor höheren Ausgaben.",
+       "source": "rt-1930-10-17-p75"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Working with Social Democrats: Joos (Zentrum) said that the parties had stood together in hard years in spite of different beliefs.",
+       "textDe": "Zusammenarbeit mit Sozialdemokraten: Joos (Zentrum) sagte, die Parteien hätten in schweren Jahren trotz verschiedener Überzeugungen zusammengestanden.",
+       "source": "rt-1930-10-17-p77"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Overcome the economic crisis.",
+       "textDe": "Die Wirtschaftskrise überwinden.",
+       "source": "rt-1930-10-17-p72"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum, DVP, Staatspartei, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, Staatspartei, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "SPD and Staatspartei in Prussia.",
+       "textDe": "SPD und Staatspartei in Preußen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "[…] wir freuen uns, daß hier eine Regierung steht und in ihrer Entschlossenheit verharrt, […] daß sie der außerordentlichen Lage mit außerordentlichen Maßnahmen zu begegnen sucht.",
+      "translation": "[…] we are glad that there is a government here that stands firm in its resolve, […] that it tries to meet the extraordinary situation with extraordinary measures.",
+      "origin": "Joos (Zentrum) in the Reichstag, 17 October 1930, p. 75. Translation made for this project.",
+      "originDe": "Joos (Zentrum) im Reichstag, 17. Oktober 1930, S. 75. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p75"
+     }
+    },
+    "BVP": {
+     "voters": [
+      {
+       "text": "Bavaria only. The BVP was the strongest party there, with over 30% in most elections of the 1920s and over 50% in the Oberpfalz region.",
+       "textDe": "Nur in Bayern. Dort war die BVP die stärkste Partei, mit über 30 % bei den meisten Wahlen der 1920er Jahre und über 50 % in der Oberpfalz.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "programme": [
+      {
+       "text": "Conservative and Catholic, with strong rights for the German states.",
+       "textDe": "Konservativ und katholisch, mit starken Rechten für die Länder.",
+       "source": "lemo-bvp"
+      },
+      {
+       "text": "It accepted the republic in principle but preferred a loose union of states.",
+       "textDe": "Sie akzeptierte die Republik im Grundsatz, wünschte sich aber einen lockeren Bund der Länder.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "The budget must be balanced and the short-term loan approved. Leicht (BVP) saw bankruptcy as the alternative.",
+       "textDe": "Der Haushalt muss ausgeglichen und der Überbrückungskredit bewilligt werden. Leicht (BVP) sah sonst den Bankrott kommen.",
+       "source": "rt-1930-10-17-p95"
+      },
+      {
+       "text": "No limits on the political work of the clergy, as the NSDAP demanded.",
+       "textDe": "Keine Einschränkung der politischen Arbeit von Geistlichen, wie die NSDAP sie forderte.",
+       "source": "rt-1930-10-17-p98"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Single rules of the decree: the BVP hopes for clauses that avoid hardship.",
+       "textDe": "Einzelne Regeln der Verordnung: Die BVP hofft auf Klauseln, die Härten vermeiden.",
+       "source": "rt-1930-10-17-p95"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "A new agreement on reparations as soon as possible.",
+       "textDe": "So bald wie möglich eine neue Regelung der Reparationen.",
+       "source": "rt-1930-10-17-p95"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum: the two parties had worked together in the Reichstag since November 1927.",
+       "textDe": "Zentrum: Die beiden Parteien arbeiteten seit November 1927 im Reichstag zusammen.",
+       "source": "lemo-bvp"
+      },
+      {
+       "text": "Zentrum, DVP, Staatspartei, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, Staatspartei, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      }
+     ],
+     "extract": {
+      "original": "Wir sind mit der Überweisung der Notverordnung an den Ausschuß einverstanden und hoffen, daß sich manche Bestimmungen vielleicht etwas ändern lassen oder daß Härteparagraphen eingeführt werden können.",
+      "translation": "We agree that the emergency decree goes to the committee, and we hope that some rules can perhaps be changed a little or that hardship clauses can be introduced.",
+      "origin": "Leicht (BVP) in the Reichstag, 17 October 1930, p. 95. Translation made for this project.",
+      "originDe": "Leicht (BVP) im Reichstag, 17. Oktober 1930, S. 95. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p95"
+     }
+    },
+    "DVP": {
+     "voters": [
+      {
+       "text": "Parts of the educated middle class, of industry (above all heavy industry) and of the [[Mittelstand]] that favoured free markets and the monarchy. This describes the party when it was founded.",
+       "textDe": "Teile des Bildungsbürgertums, der Industrie (vor allem der Schwerindustrie) und des [[Mittelstand|Mittelstands]], die für freie Märkte und die Monarchie waren. Diese Beschreibung gilt für die Gründungszeit der Partei.",
+       "source": "bpb-1918"
+      },
+      {
+       "text": "In September 1930 the DVP lost many votes.",
+       "textDe": "Im September 1930 verlor die DVP viele Stimmen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "Economic liberalism and the interests of large industry.",
+       "textDe": "Wirtschaftsliberalismus und die Interessen der Großindustrie.",
+       "source": "bpb-1924"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No shorter working week as a cure for unemployment. Dingeldey (DVP) called this idea disproved.",
+       "textDe": "Keine Arbeitszeitverkürzung als Mittel gegen Arbeitslosigkeit. Dingeldey (DVP) nannte diese Idee widerlegt.",
+       "source": "rt-1930-10-17-p83"
+      },
+      {
+       "text": "Lower state spending.",
+       "textDe": "Niedrigere Staatsausgaben.",
+       "source": "rt-1930-10-17-p83"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "How close the party stands to the cabinet: the DVP does not want to stop it, and leaves it the responsibility.",
+       "textDe": "Die Nähe zum Kabinett: Die DVP will ihm nicht in den Arm fallen und überlässt ihm die Verantwortung.",
+       "source": "rt-1930-10-17-p87"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Make German companies competitive again by lowering their costs.",
+       "textDe": "Deutsche Unternehmen durch niedrigere Kosten wieder wettbewerbsfähig machen.",
+       "source": "rt-1930-10-17-p83"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum, DVP, Staatspartei, BVP and Wirtschaftspartei: each has at least one minister in Brüning's cabinet.",
+       "textDe": "Zentrum, DVP, Staatspartei, BVP und Wirtschaftspartei: Jede stellt mindestens einen Minister im Kabinett Brüning.",
+       "source": "lemo-cabinets"
+      },
+      {
+       "text": "Against the SPD in economic policy: Dingeldey attacked Müller's ideas directly.",
+       "textDe": "In der Wirtschaftspolitik gegen die SPD: Dingeldey griff Müllers Vorstellungen direkt an.",
+       "source": "rt-1930-10-17-p83"
+      }
+     ],
+     "extract": {
+      "original": "[…] so wollen wir gewiß in einer Zeit, in der jede weitere Erschütterung unabsehbare Folgen für Volk und Wirtschaft haben muß, ihr nicht in den Arm fallen.",
+      "translation": "[…] at a time when every further shock must have unforeseeable consequences for the people and the economy, we certainly do not want to stop the government.",
+      "origin": "Dingeldey (DVP) in the Reichstag, 17 October 1930, p. 87. Translation made for this project.",
+      "originDe": "Dingeldey (DVP) im Reichstag, 17. Oktober 1930, S. 87. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p87"
+     }
+    },
+    "DNVP": {
+     "voters": [
+      {
+       "text": "Officers, civil servants, employees, academics, small business owners and farmers. Large landowners from the east and heavy industry set the tone. This describes the party when it was founded.",
+       "textDe": "Offiziere, Beamte, Angestellte, Akademiker, Mittelständler und Bauern. Ostelbische Großgrundbesitzer und die Schwerindustrie gaben den Ton an. Diese Beschreibung gilt für die Gründungszeit der Partei.",
+       "source": "bpb-1918"
+      },
+      {
+       "text": "In September 1930 its share of the vote was halved. Opponents of Hugenberg had left the party.",
+       "textDe": "Im September 1930 halbierte sich ihr Stimmenanteil. Gegner Hugenbergs hatten die Partei verlassen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The DNVP was nationalist, conservative and antisemitic. It rejected the republic and democracy.",
+       "textDe": "Die DNVP war nationalistisch, konservativ und antisemitisch. Republik und Demokratie lehnte sie ab.",
+       "source": "bpb-1918"
+      },
+      {
+       "text": "From October 1928 Alfred Hugenberg led the party into strict opposition to the republic.",
+       "textDe": "Ab Oktober 1928 führte Alfred Hugenberg die Partei in strikte Opposition zur Republik.",
+       "source": "bpb-1924"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No trust in Brüning as long as he leans on the SPD.",
+       "textDe": "Kein Vertrauen zu Brüning, solange er sich an die SPD anlehnt.",
+       "source": "rt-1930-10-17-p81"
+      },
+      {
+       "text": "No acceptance of the [[Young-Plan]].",
+       "textDe": "Keine Anerkennung des [[Young-Plan|Young-Plans]].",
+       "source": "rt-1930-10-17-p80"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Which government comes next. Oberfohren (DNVP) demanded one that follows the result of the election.",
+       "textDe": "Welche Regierung danach kommt. Oberfohren (DNVP) forderte eine, die dem Wahlergebnis folgt.",
+       "source": "rt-1930-10-17-p81"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Import bans and quotas to protect farming.",
+       "textDe": "Einfuhrverbote und Einfuhrkontingente zum Schutz der Landwirtschaft.",
+       "source": "rt-1930-10-17-p81"
+      },
+      {
+       "text": "A charge on imports to shift the reparations to other countries.",
+       "textDe": "Eine Abgabe auf Importe, um die Reparationen auf das Ausland abzuwälzen.",
+       "source": "rt-1930-10-17-p80"
+      }
+     ],
+     "partners": [
+      {
+       "text": "In 1929 the DNVP campaigned with the NSDAP against the Young Plan. This helped the NSDAP to become known across the country.",
+       "textDe": "1929 warb die DNVP zusammen mit der NSDAP gegen den Young-Plan. Das half der NSDAP, im ganzen Land bekannt zu werden.",
+       "source": "bpb-1924"
+      },
+      {
+       "text": "The parties of the centre must choose between right and left, the DNVP said.",
+       "textDe": "Die Parteien der Mitte müssten sich zwischen rechts und links entscheiden, sagte die DNVP.",
+       "source": "rt-1930-10-17-p80"
+      }
+     ],
+     "extract": {
+      "original": "Wir fordern mit aller Entschiedenheit eine Regierungsbildung, die dem Votum des deutschen Volkes Geltung verschafft, und sprechen deshalb der Regierung Brüning das Mißtrauen aus.",
+      "translation": "We firmly demand a government that gives effect to the vote of the German people, and we therefore declare that we have no confidence in the Brüning government.",
+      "origin": "Oberfohren (DNVP) in the Reichstag, 17 October 1930, p. 81. Translation made for this project.",
+      "originDe": "Oberfohren (DNVP) im Reichstag, 17. Oktober 1930, S. 81. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1930-10-17-p81"
+     }
+    }
+   },
+   "speechNotes": {
+    "DNVP": "Argue from the party's positions on taxes, farming, Versailles and the government. Do not write or perform antisemitic statements. Name the party's antisemitism in your evaluation instead."
+   },
+   "speechNotesDe": {
+    "DNVP": "Argumentiert mit den Positionen der Partei zu Steuern, Landwirtschaft, Versailles und Regierung. Schreibt und sprecht keine antisemitischen Aussagen. Benennt den Antisemitismus der Partei stattdessen in eurer Auswertung."
+   }
+  }
+ ]
+}

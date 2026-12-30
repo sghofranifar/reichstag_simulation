@@ -1,0 +1,663 @@
+{
+ "_help": "Scenario for session 1. 'source' points to an id in data/sources.json. 'inferred': true means: our interpretation of that source, because no source states the point in this form. Every text has a German twin: 'text' and 'textDe'. Please change both.",
+ "id": "session3",
+ "title": "The end of the republic",
+ "titleDe": "Das Ende der Republik",
+ "period": "July 1932 to January 1933",
+ "periodDe": "Juli 1932 bis Januar 1933",
+ "events": [
+  {
+   "text": "Papen removes the Prussian government ([[Preußenschlag]]).",
+   "textDe": "Papen setzt die preußische Regierung ab ([[Preußenschlag]]).",
+   "source": "bpb-1930",
+   "date": "1932-07-20"
+  },
+  {
+   "text": "Reichstag election. The NSDAP wins 230 seats.",
+   "textDe": "Reichstagswahl. Die NSDAP gewinnt 230 Sitze.",
+   "source": "bpb-1930",
+   "date": "1932-07-31"
+  },
+  {
+   "text": "Hitler demands full control of the government. Hindenburg refuses.",
+   "textDe": "Hitler verlangt die volle Führung der Regierung. Hindenburg lehnt ab.",
+   "source": "bpb-1930",
+   "date": "1932-08-13"
+  },
+  {
+   "text": "The Reichstag votes against Papen by 512 to 42 and is dissolved.",
+   "textDe": "Der Reichstag stimmt mit 512 zu 42 gegen Papen und wird aufgelöst.",
+   "source": "rt-1932-09-12-votes",
+   "date": "1932-09-12"
+  },
+  {
+   "text": "Reichstag election. The NSDAP loses 34 seats and stays the largest party.",
+   "textDe": "Reichstagswahl. Die NSDAP verliert 34 Sitze und bleibt stärkste Partei.",
+   "source": "bpb-1930",
+   "date": "1932-11-06"
+  },
+  {
+   "text": "Kurt von Schleicher becomes chancellor.",
+   "textDe": "Kurt von Schleicher wird Reichskanzler.",
+   "source": "lemo-cabinets",
+   "date": "1932-12-03"
+  },
+  {
+   "text": "Hindenburg makes Hitler chancellor. Papen becomes vice-chancellor and Hugenberg (DNVP) a minister.",
+   "textDe": "Hindenburg ernennt Hitler zum Reichskanzler. Papen wird Vizekanzler, Hugenberg (DNVP) Minister.",
+   "source": "lemo-cabinets",
+   "date": "1933-01-30"
+  }
+ ],
+ "rounds": [
+  {
+   "id": "papen",
+   "number": 4,
+   "election": "1932-07",
+   "short": "Vote of no confidence",
+   "shortDe": "Misstrauensvotum",
+   "title": "The vote against Papen",
+   "titleDe": "Die Abstimmung gegen Papen",
+   "date": "1932-09-12",
+   "partyNames": {
+    "DDP": {
+     "short": "DStP",
+     "nameDe": "Deutsche Staatspartei (früher DDP)",
+     "nameEn": "German State Party (formerly DDP)",
+     "note": "The app plays the Staatspartei in this sitting. None of its four deputies took part in the real vote.",
+     "noteDe": "In dieser Sitzung spielt die App die Staatspartei. An der echten Abstimmung nahm keiner ihrer vier Abgeordneten teil."
+    }
+   },
+   "motion": "The Reichstag lifts the emergency decrees of 4 and 5 September 1932 and withdraws its confidence from the Papen government.",
+   "motionDe": "Der Reichstag hebt die [[Notverordnung|Notverordnungen]] vom 4. und 5. September 1932 auf und spricht der Regierung Papen das [[Misstrauensvotum|Misstrauen]] aus.",
+   "motionSource": "rt-1932-09-12-p15",
+   "situation": [
+    {
+     "text": "Since June 1932 Franz von Papen has been chancellor of a [[Präsidialkabinett]]. In the Reichstag only DNVP and DVP support him.",
+     "textDe": "Seit Juni 1932 ist Franz von Papen Kanzler eines [[Präsidialkabinett|Präsidialkabinetts]]. Im Reichstag unterstützen ihn nur DNVP und DVP.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "On 20 July Papen removed the government of Prussia, which was led by the SPD ([[Preußenschlag]]). About 300 people died in the violence of the summer campaign.",
+     "textDe": "Am 20. Juli setzte Papen die SPD-geführte Regierung Preußens ab ([[Preußenschlag]]). In der Gewalt des Sommerwahlkampfs starben etwa 300 Menschen.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "In the election of 31 July the NSDAP won 230 seats. NSDAP and KPD together hold more than half of the seats, a [[negative Mehrheit]].",
+     "textDe": "Bei der Wahl vom 31. Juli gewann die NSDAP 230 Sitze. NSDAP und KPD haben zusammen mehr als die Hälfte der Sitze, eine [[negative Mehrheit]].",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "A new decree of 4 September gives companies tax vouchers. Those that hire unemployed people may pay up to 20% less than the agreed wages in part. Industry approves, trade unions protest.",
+     "textDe": "Eine neue Verordnung vom 4. September gibt Unternehmen Steuergutscheine. Wer Arbeitslose einstellt, darf die Tariflöhne teilweise um bis zu 20 % unterschreiten. Die Industrie stimmt zu, die Gewerkschaften protestieren.",
+     "source": "bpb-1930"
+    },
+    {
+     "text": "Papen wants to speak first. The KPD asks for an immediate vote, and no deputy objects. The President of the Reichstag, Hermann Göring (NSDAP), opens the vote.",
+     "textDe": "Papen will zuerst sprechen. Die KPD beantragt die sofortige Abstimmung, und kein Abgeordneter widerspricht. Reichstagspräsident Hermann Göring (NSDAP) eröffnet die Abstimmung.",
+     "source": "rt-1932-09-12-p15"
+    }
+   ],
+   "groupSeats": {
+    "KPD": 89,
+    "SPD": 133,
+    "DDP": 4,
+    "Z": 75,
+    "BVP": 22,
+    "DVP": 7,
+    "DNVP": 40,
+    "NSDAP": 230,
+    "OTH": 8
+   },
+   "groupsSource": "rt-1932-09-12-votes",
+   "cabinet": [
+    "DVP",
+    "DNVP"
+   ],
+   "positions": {
+    "KPD": {
+     "line": "yes",
+     "open": [],
+     "reason": "The KPD has brought in this motion.",
+     "reasonDe": "Die KPD hat diesen Antrag gestellt."
+    },
+    "SPD": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The SPD has asked for the same and does not want to stand beside the NSDAP.",
+     "reasonDe": "Die SPD hat dasselbe beantragt und will nicht neben der NSDAP stehen."
+    },
+    "Z": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The Zentrum sees Papen as the man who took Brüning's place.",
+     "reasonDe": "Für das Zentrum ist Papen der Mann, der Brünings Platz eingenommen hat."
+    },
+    "BVP": {
+     "line": "yes",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The BVP defends the rights of the states against Papen.",
+     "reasonDe": "Die BVP verteidigt die Rechte der Länder gegen Papen."
+    },
+    "DVP": {
+     "line": "no",
+     "open": [
+      "abstain"
+     ],
+     "reason": "The DVP supports the cabinet.",
+     "reasonDe": "Die DVP stützt das Kabinett."
+    },
+    "DNVP": {
+     "line": "no",
+     "open": [],
+     "reason": "DNVP ministers sit in the cabinet.",
+     "reasonDe": "Im Kabinett sitzen Minister der DNVP."
+    }
+   },
+   "_help_appVotes": "Votes of the parties that the app plays. They follow the roll call. The four deputies of the Staatspartei and four deputies of the small parties did not take part, so these votes are fewer than the seats.",
+   "appVotes": {
+    "DDP": {},
+    "NSDAP": {
+     "yes": 230
+    },
+    "OTH": {
+     "abstain": 4
+    }
+   },
+   "speechStarters": [
+    "Ladies and gentlemen, our party ...",
+    "The government says ... We answer ...",
+    "If this motion passes ...",
+    "We ask the other parties to consider ..."
+   ],
+   "speechStartersDe": [
+    "Meine Damen und Herren, unsere Partei ...",
+    "Die Regierung sagt ... Wir antworten darauf ...",
+    "Wenn dieser Antrag angenommen wird ...",
+    "Wir bitten die anderen Parteien zu bedenken ..."
+   ],
+   "aftermath": {
+    "passes": {
+     "text": "A paper has been lying on the president's desk since the vote began: the order that dissolves the Reichstag. This also happened in September 1932.",
+     "textDe": "Seit Beginn der Abstimmung liegt ein Schriftstück auf dem Präsidententisch: die Verordnung, die den Reichstag auflöst. So geschah es auch im September 1932.",
+     "source": "rt-1932-09-12-p15"
+    },
+    "fails": {
+     "text": "Papen stays in office.",
+     "textDe": "Papen bleibt im Amt."
+    }
+   },
+   "history": {
+    "source": "rt-1932-09-12-votes",
+    "totals": {
+     "yes": 512,
+     "no": 42,
+     "abstain": 5
+    },
+    "_help_votes": "Counted from the printed roll call, deputy by deputy. OTH = Christlich-Sozialer Volksdienst 3, Bauernpartei 2, Wirtschaftspartei 2, Volksrechtpartei 1.",
+    "votes": {
+     "KPD": {
+      "group": 89,
+      "yes": 75,
+      "no": 0,
+      "abstain": 0
+     },
+     "SPD": {
+      "group": 133,
+      "yes": 126,
+      "no": 0,
+      "abstain": 0
+     },
+     "DDP": {
+      "group": 4,
+      "yes": 0,
+      "no": 0,
+      "abstain": 0
+     },
+     "Z": {
+      "group": 75,
+      "yes": 62,
+      "no": 0,
+      "abstain": 0
+     },
+     "BVP": {
+      "group": 22,
+      "yes": 21,
+      "no": 0,
+      "abstain": 0
+     },
+     "DVP": {
+      "group": 7,
+      "yes": 0,
+      "no": 7,
+      "abstain": 0
+     },
+     "DNVP": {
+      "group": 40,
+      "yes": 0,
+      "no": 35,
+      "abstain": 1
+     },
+     "NSDAP": {
+      "group": 230,
+      "yes": 228,
+      "no": 0,
+      "abstain": 0
+     },
+     "OTH": {
+      "group": 8,
+      "yes": 0,
+      "no": 0,
+      "abstain": 4
+     }
+    },
+    "facts": [
+     {
+      "text": "The motion passed: 512 yes, 42 no, 5 abstentions.",
+      "textDe": "Der Antrag wurde angenommen: 512 Ja, 42 Nein, 5 Enthaltungen.",
+      "source": "rt-1932-09-12-votes"
+     },
+     {
+      "text": "No choice of the groups in class could have changed the result. NSDAP and KPD had 319 of 608 seats together.",
+      "textDe": "Keine Entscheidung der Gruppen im Kurs hätte das Ergebnis ändern können. NSDAP und KPD hatten zusammen 319 von 608 Sitzen.",
+      "source": "bundestag-elections-text"
+     },
+     {
+      "text": "During the vote Papen put the order for the dissolution on the president's desk and left the chamber with his ministers. Göring let the vote go on.",
+      "textDe": "Während der Abstimmung legte Papen die Auflösungsverordnung auf den Präsidententisch und verließ mit seinen Ministern den Saal. Göring ließ weiter abstimmen.",
+      "source": "rt-1932-09-12-p15"
+     },
+     {
+      "text": "The majority agreed only in its no. NSDAP, KPD, SPD and Zentrum had no common government to offer.",
+      "textDe": "Die Mehrheit war sich nur im Nein einig. NSDAP, KPD, SPD und Zentrum hatten keine gemeinsame Regierung anzubieten.",
+      "source": "bpb-1930",
+      "inferred": true
+     },
+     {
+      "text": "The Reichstag was dissolved. The next election took place on 6 November 1932.",
+      "textDe": "Der Reichstag wurde aufgelöst. Die nächste Wahl fand am 6. November 1932 statt.",
+      "source": "bpb-1930"
+     },
+     {
+      "text": "The DNVP group had 40 members on this day, the election table gives the party 37 seats.",
+      "textDe": "Die DNVP-Fraktion hatte an diesem Tag 40 Mitglieder, die Wahltabelle nennt 37 Sitze.",
+      "source": "rt-1932-09-12-votes"
+     }
+    ]
+   },
+   "infoBoxes": {
+    "KPD": {
+     "voters": [
+      {
+       "text": "Many people without work placed their last hope in the KPD.",
+       "textDe": "Viele Menschen ohne Arbeit setzten ihre letzte Hoffnung auf die KPD.",
+       "source": "lemo-kpd"
+      },
+      {
+       "text": "In July 1932 it won votes from the SPD.",
+       "textDe": "Im Juli 1932 gewann sie Stimmen von der SPD.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The KPD wanted a revolution on the Soviet model and took its instructions from Moscow.",
+       "textDe": "Die KPD wollte eine Revolution nach sowjetischem Vorbild und bekam ihre Anweisungen aus Moskau.",
+       "source": "lemo-kpd"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No support for Papen, whom Torgler (KPD) accused of hunger policies.",
+       "textDe": "Keine Unterstützung für Papen, dem Torgler (KPD) eine Hungerpolitik vorwarf.",
+       "source": "rt-1932-09-12-p14"
+      },
+      {
+       "text": "Not one more day without a vote on the decree.",
+       "textDe": "Kein weiterer Tag ohne Abstimmung über die Verordnung.",
+       "source": "rt-1932-09-12-p14"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Voting on the same side as political enemies: in 1931 the KPD supported a [[Volksbegehren]] against the Prussian government together with DNVP and NSDAP.",
+       "textDe": "Abstimmen auf derselben Seite wie politische Gegner: 1931 unterstützte die KPD zusammen mit DNVP und NSDAP ein [[Volksbegehren]] gegen die preußische Regierung.",
+       "source": "bpb-1930"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Lift the decree, which Torgler called a gift for the rich and a burden for workers.",
+       "textDe": "Die Verordnung aufheben, die Torgler ein Geschenk für die Besitzenden und eine Last für die Arbeiter nannte.",
+       "source": "rt-1932-09-12-p14"
+      }
+     ],
+     "partners": [
+      {
+       "text": "None for a government. A common front with the SPD against the NSDAP failed because both sides distrusted each other.",
+       "textDe": "Keine für eine Regierung. Eine gemeinsame Front mit der SPD gegen die NSDAP scheiterte am Misstrauen auf beiden Seiten.",
+       "source": "lemo-kpd"
+      }
+     ],
+     "extract": {
+      "original": "Für uns und für die Arbeiterklasse lautet die Losung: Hinweg mit dieser Papen-Regierung! Hinweg mit ihren Hungernotverordnungen!",
+      "translation": "For us and for the working class the watchword is: away with this Papen government! Away with its hunger decrees!",
+      "origin": "Torgler (KPD) in the Reichstag, 12 September 1932, p. 14. Translation made for this project.",
+      "originDe": "Torgler (KPD) im Reichstag, 12. September 1932, S. 14. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1932-09-12-p14"
+     }
+    },
+    "SPD": {
+     "voters": [
+      {
+       "text": "In July 1932 the SPD lost votes to the KPD again. Two years of [[Tolerierung]] had disappointed part of its voters.",
+       "textDe": "Im Juli 1932 verlor die SPD wieder Stimmen an die KPD. Zwei Jahre [[Tolerierung]] hatten einen Teil ihrer Wähler enttäuscht.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "A clear commitment to the republic and to democracy.",
+       "textDe": "Ein klares Bekenntnis zur Republik und zur Demokratie.",
+       "source": "rt-1928-07-04-p55"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No [[Tolerierung]] for Papen. The SPD ended this policy as soon as he took office.",
+       "textDe": "Keine [[Tolerierung]] für Papen. Die SPD beendete diese Politik sofort nach seinem Amtsantritt.",
+       "source": "bpb-1930"
+      },
+      {
+       "text": "No wages below the agreed rates. Trade unions protested against this part of the decree.",
+       "textDe": "Keine Löhne unter Tarif. Die Gewerkschaften protestierten gegen diesen Teil der Verordnung.",
+       "source": "bpb-1930",
+       "inferred": true
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The way to stop the decree: Löbe (SPD) suggested a second motion in case somebody objected to the early vote.",
+       "textDe": "Der Weg, die Verordnung zu stoppen: Löbe (SPD) schlug einen zweiten Antrag vor, falls jemand der frühen Abstimmung widersprach.",
+       "source": "rt-1932-09-12-p14"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Lift the decree as early as possible.",
+       "textDe": "Die Verordnung so früh wie möglich aufheben.",
+       "source": "rt-1932-09-12-p14"
+      },
+      {
+       "text": "Defend the republic. In July Papen had removed the Prussian government led by the SPD ([[Preußenschlag]]).",
+       "textDe": "Die Republik verteidigen. Im Juli hatte Papen die SPD-geführte Regierung Preußens abgesetzt ([[Preußenschlag]]).",
+       "source": "bpb-1930"
+      }
+     ],
+     "partners": [
+      {
+       "text": "Trade unions and the Reichsbanner: together they had founded the Eiserne Front in December 1931.",
+       "textDe": "Gewerkschaften und Reichsbanner: Gemeinsam hatten sie im Dezember 1931 die Eiserne Front gegründet.",
+       "source": "bpb-1930"
+      }
+     ],
+     "extract": {
+      "original": "Wir werden in erster Linie für die frühe Abstimmung über die Aufhebungsanträge stimmen, bitten aber, falls sie nicht zum Ziele führt, wenigstens die weittragenden und verheerenden Bestimmungen dieser Notverordnungen hinauszuschieben […].",
+      "translation": "Our first choice is to vote for an early decision on the motions to lift the decrees. If this does not work, we ask you at least to postpone the far-reaching and disastrous rules of these emergency decrees […].",
+      "origin": "Löbe (SPD) in the Reichstag, 12 September 1932, p. 14. Translation made for this project.",
+      "originDe": "Löbe (SPD) im Reichstag, 12. September 1932, S. 14. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
+      "source": "rt-1932-09-12-p14"
+     }
+    },
+    "Z": {
+     "voters": [
+      {
+       "text": "Catholics of all social classes, from noble landowners to members of Christian trade unions.",
+       "textDe": "Katholiken aller Schichten, vom adligen Großgrundbesitzer bis zum christlichen Gewerkschafter.",
+       "source": "bpb-1918"
+      },
+      {
+       "text": "Unlike the other parties of the centre, it kept its voters in 1932.",
+       "textDe": "Anders als die übrigen Parteien der Mitte behielt sie 1932 ihre Wähler.",
+       "source": "bpb-1930"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The party of political Catholicism. It accepted the republic and helped to build it.",
+       "textDe": "Die Partei des politischen Katholizismus. Sie akzeptierte die Republik und half, sie aufzubauen.",
+       "source": "lemo-zentrum"
+      },
+      {
+       "text": "Its right wing had gained weight since 1924. Under Ludwig Kaas the party moved towards a conservative and authoritarian policy.",
+       "textDe": "Ihr rechter Flügel hatte seit 1924 an Gewicht gewonnen. Unter Ludwig Kaas bewegte sich die Partei zu einer konservativen und autoritären Politik.",
+       "source": "lemo-zentrum"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No support for Papen. He became chancellor against the will of the party leadership and had to leave the Zentrum.",
+       "textDe": "Keine Unterstützung für Papen. Er wurde gegen den Willen der Parteiführung Reichskanzler und musste das Zentrum verlassen.",
+       "source": "bpb-1930"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "A coalition with the NSDAP: in 1931 Brüning wanted to keep this way open. In Prussia no such coalition came about in 1932.",
+       "textDe": "Eine Koalition mit der NSDAP: 1931 wollte sich Brüning diesen Weg offenhalten. In Preußen kam 1932 keine solche Koalition zustande.",
+       "source": "bpb-1930"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "End the Papen government.",
+       "textDe": "Die Regierung Papen beenden.",
+       "source": "bpb-1930",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "BVP: the two Catholic parties had worked together in the Reichstag since 1927.",
+       "textDe": "BVP: Die beiden katholischen Parteien arbeiteten seit 1927 im Reichstag zusammen.",
+       "source": "lemo-bvp"
+      },
+      {
+       "text": "SPD and Staatspartei in Prussia, until Papen removed the government there.",
+       "textDe": "SPD und Staatspartei in Preußen, bis Papen die dortige Regierung absetzte.",
+       "source": "bpb-1930"
+      }
+     ],
+     "noExtract": {
+      "text": "The minutes print no speech by a Zentrum deputy before this vote.",
+      "textDe": "Im Protokoll steht vor dieser Abstimmung keine Rede eines Zentrum-Abgeordneten.",
+      "source": "rt-1932-09-12-debate"
+     }
+    },
+    "BVP": {
+     "voters": [
+      {
+       "text": "Bavaria only. The BVP was the strongest party there, with over 30% in most elections of the 1920s and over 50% in the Oberpfalz region.",
+       "textDe": "Nur in Bayern. Dort war die BVP die stärkste Partei, mit über 30 % bei den meisten Wahlen der 1920er Jahre und über 50 % in der Oberpfalz.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "programme": [
+      {
+       "text": "Conservative and Catholic, with strong rights for the German states.",
+       "textDe": "Konservativ und katholisch, mit starken Rechten für die Länder.",
+       "source": "lemo-bvp"
+      },
+      {
+       "text": "It accepted the republic in principle but preferred a loose union of states.",
+       "textDe": "Sie akzeptierte die Republik im Grundsatz, wünschte sich aber einen lockeren Bund der Länder.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No attack on the rights of the states. The southern German states supported Prussia's case in court against the [[Preußenschlag]].",
+       "textDe": "Kein Angriff auf die Rechte der Länder. Die süddeutschen Länder unterstützten Preußens Klage gegen den [[Preußenschlag]].",
+       "source": "bpb-1930"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The NSDAP in government: from 1932 the BVP was in favour of this, although it criticised the party's wish for a strong central state.",
+       "textDe": "Die NSDAP in der Regierung: Ab 1932 war die BVP dafür, obwohl sie deren Wunsch nach einem starken Zentralstaat kritisierte.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Protect the independence of Bavaria, where the BVP led the government.",
+       "textDe": "Die Eigenständigkeit Bayerns schützen, wo die BVP die Regierung führte.",
+       "source": "lemo-bvp",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "Zentrum: the two Catholic parties had worked together in the Reichstag since 1927.",
+       "textDe": "Zentrum: Die beiden katholischen Parteien arbeiteten seit 1927 im Reichstag zusammen.",
+       "source": "lemo-bvp"
+      }
+     ],
+     "noExtract": {
+      "text": "The minutes print no speech by a BVP deputy before this vote.",
+      "textDe": "Im Protokoll steht vor dieser Abstimmung keine Rede eines BVP-Abgeordneten.",
+      "source": "rt-1932-09-12-debate"
+     }
+    },
+    "DVP": {
+     "voters": [
+      {
+       "text": "Few voters were left: 1.2% in July 1932.",
+       "textDe": "Es blieben wenige Wähler: 1,2 % im Juli 1932.",
+       "source": "lemo-dvp"
+      }
+     ],
+     "programme": [
+      {
+       "text": "Economic liberalism and the interests of large industry.",
+       "textDe": "Wirtschaftsliberalismus und die Interessen der Großindustrie.",
+       "source": "bpb-1924"
+      },
+      {
+       "text": "In the crisis the DVP moved closer to the nationalist right.",
+       "textDe": "In der Krise näherte sich die DVP der nationalistischen Rechten an.",
+       "source": "lemo-dvp"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "Support for Papen: besides the DNVP, the DVP was the only party that stood behind him.",
+       "textDe": "Unterstützung für Papen: Neben der DNVP stand nur die DVP hinter ihm.",
+       "source": "bpb-1930"
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "Loyalty to a chancellor has limits: in November 1931 the DVP had voted against Brüning.",
+       "textDe": "Die Treue zu einem Kanzler hat Grenzen: Im November 1931 hatte die DVP gegen Brüning gestimmt.",
+       "source": "bpb-1930"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Relief for companies. The decree offers them tax vouchers, and industry welcomed it.",
+       "textDe": "Entlastung für Unternehmen. Die Verordnung bietet ihnen Steuergutscheine, und die Industrie begrüßte sie.",
+       "source": "bpb-1930",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "DNVP: both parties supported the cabinet.",
+       "textDe": "DNVP: Beide Parteien stützten das Kabinett.",
+       "source": "bpb-1930"
+      }
+     ],
+     "noExtract": {
+      "text": "The minutes print no speech by a DVP deputy before this vote.",
+      "textDe": "Im Protokoll steht vor dieser Abstimmung keine Rede eines DVP-Abgeordneten.",
+      "source": "rt-1932-09-12-debate"
+     }
+    },
+    "DNVP": {
+     "voters": [
+      {
+       "text": "Officers, civil servants, employees, academics, small business owners and farmers. Large landowners from the east and heavy industry set the tone. This describes the party when it was founded.",
+       "textDe": "Offiziere, Beamte, Angestellte, Akademiker, Mittelständler und Bauern. Ostelbische Großgrundbesitzer und die Schwerindustrie gaben den Ton an. Diese Beschreibung gilt für die Gründungszeit der Partei.",
+       "source": "bpb-1918"
+      }
+     ],
+     "programme": [
+      {
+       "text": "The DNVP was nationalist, conservative and antisemitic. It rejected the republic and democracy.",
+       "textDe": "Die DNVP war nationalistisch, konservativ und antisemitisch. Republik und Demokratie lehnte sie ab.",
+       "source": "bpb-1918"
+      },
+      {
+       "text": "From October 1928 Alfred Hugenberg led the party into strict opposition to the republic.",
+       "textDe": "Ab Oktober 1928 führte Alfred Hugenberg die Partei in strikte Opposition zur Republik.",
+       "source": "bpb-1924"
+      }
+     ],
+     "redLines": [
+      {
+       "text": "No vote against the cabinet: the ministers Gayl, Gürtner and Magnus von Braun belong to the DNVP.",
+       "textDe": "Keine Stimme gegen das Kabinett: Die Minister Gayl, Gürtner und Magnus von Braun gehören zur DNVP.",
+       "source": "lemo-cabinets",
+       "inferred": true
+      }
+     ],
+     "negotiable": [
+      {
+       "text": "The date of the vote. The SPD expected Oberfohren (DNVP) to object to the early vote. The minutes print no objection.",
+       "textDe": "Der Zeitpunkt der Abstimmung. Die SPD erwartete, dass Oberfohren (DNVP) der frühen Abstimmung widerspricht. Im Protokoll steht kein Widerspruch.",
+       "source": "rt-1932-09-12-debate"
+      }
+     ],
+     "priorities": [
+      {
+       "text": "Keep a government that does not depend on the Reichstag. The party rejected parliamentary democracy.",
+       "textDe": "Eine Regierung erhalten, die nicht vom Reichstag abhängt. Die Partei lehnte die parlamentarische Demokratie ab.",
+       "source": "bpb-1918",
+       "inferred": true
+      }
+     ],
+     "partners": [
+      {
+       "text": "DVP: both parties supported the cabinet.",
+       "textDe": "DVP: Beide Parteien stützten das Kabinett.",
+       "source": "bpb-1930"
+      },
+      {
+       "text": "NSDAP: in October 1931 both took part in the [[Harzburger Front]]. In this vote they stand on different sides.",
+       "textDe": "NSDAP: Im Oktober 1931 traten beide in der [[Harzburger Front]] auf. In dieser Abstimmung stehen sie auf verschiedenen Seiten.",
+       "source": "bpb-1930"
+      }
+     ],
+     "noExtract": {
+      "text": "The minutes print no speech by a DNVP deputy before this vote.",
+      "textDe": "Im Protokoll steht vor dieser Abstimmung keine Rede eines DNVP-Abgeordneten.",
+      "source": "rt-1932-09-12-debate"
+     }
+    }
+   },
+   "speechNotes": {
+    "DNVP": "Argue from the party's positions on taxes, farming, Versailles and the government. Do not write or perform antisemitic statements. Name the party's antisemitism in your evaluation instead."
+   },
+   "speechNotesDe": {
+    "DNVP": "Argumentiert mit den Positionen der Partei zu Steuern, Landwirtschaft, Versailles und Regierung. Schreibt und sprecht keine antisemitischen Aussagen. Benennt den Antisemitismus der Partei stattdessen in eurer Auswertung."
+   }
+  }
+ ]
+}

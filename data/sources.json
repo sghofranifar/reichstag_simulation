@@ -198,6 +198,204 @@
       "titleDe": "Reichstagsprotokolle, 140. Sitzung, 12. März 1930, namentliche Abstimmungen, S. 4402-4412",
       "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000111_00258.html",
       "consulted": true
+    },
+    "bundestag-elections-text": {
+      "title": "German Bundestag: Wahlen in der Weimarer Republik (2006)",
+      "titleDe": "Deutscher Bundestag: Wahlen in der Weimarer Republik (2006)",
+      "url": "https://www.bundestag.de/resource/blob/190462/57944f73f085f3f3b5bbfc561ac40866/wahlen_weimarer_republik-data.pdf",
+      "consulted": true
+    },
+    "bundestag-1920": {
+      "title": "German Bundestag: article on the election of 6 June 1920",
+      "titleDe": "Deutscher Bundestag: Artikel zur Wahl vom 6. Juni 1920",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/1920-06-06-weimarer-republik-698558",
+      "consulted": true
+    },
+    "lemo-1920": {
+      "title": "LeMO, German Historical Museum: Reichstagswahl 6. Juni 1920",
+      "titleDe": "LeMO, Deutsches Historisches Museum: Reichstagswahl 6. Juni 1920",
+      "url": "https://www.dhm.de/lemo/bestand/objekt/reichstagswahl-6-juni-1920",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6502": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6502",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6502",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01288.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6508": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6508",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6508",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01294.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6509": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6509",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6509",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01295.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6517": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6517",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6517",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01303.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6518": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6518",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6518",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01304.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6519": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6519",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6519",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01305.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-p6523": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, p. 6523",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6523",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01309.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-debate": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, pp. 6501-6523",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, S. 6501-6523",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01287.html",
+      "consulted": true
+    },
+    "rt-1930-07-18-votes": {
+      "title": "Reichstag minutes, 204th sitting, 18 July 1930, roll-call vote, pp. 6524-6527",
+      "titleDe": "Reichstagsprotokolle, 204. Sitzung, 18. Juli 1930, namentliche Abstimmung, S. 6524-6527",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w4_bsb00000112_01310.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p53": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 53",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 53",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00061.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p55": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 55",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 55",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00063.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p72": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 72",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 72",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00080.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p75": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 75",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 75",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00083.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p81": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 81",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 81",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00089.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p87": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 87",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 87",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00095.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p92": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 92",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 92",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00100.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p93": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 93",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 93",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00101.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p95": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 95",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 95",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00103.html",
+      "consulted": true
+    },
+    "rt-1930-10-18-votes": {
+      "title": "Reichstag minutes, 5th sitting, 18 October 1930, roll-call vote, pp. 202-213",
+      "titleDe": "Reichstagsprotokolle, 5. Sitzung, 18. Oktober 1930, namentliche Abstimmung, S. 202-213",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00210.html",
+      "consulted": true
+    },
+    "rt-1932-09-12-p13": {
+      "title": "Reichstag minutes, 2nd sitting, 12 September 1932, p. 13",
+      "titleDe": "Reichstagsprotokolle, 2. Sitzung, 12. September 1932, S. 13",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w6_bsb00000138_00045.html",
+      "consulted": true
+    },
+    "rt-1932-09-12-p14": {
+      "title": "Reichstag minutes, 2nd sitting, 12 September 1932, p. 14",
+      "titleDe": "Reichstagsprotokolle, 2. Sitzung, 12. September 1932, S. 14",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w6_bsb00000138_00046.html",
+      "consulted": true
+    },
+    "rt-1932-09-12-p16": {
+      "title": "Reichstag minutes, 2nd sitting, 12 September 1932, p. 16",
+      "titleDe": "Reichstagsprotokolle, 2. Sitzung, 12. September 1932, S. 16",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w6_bsb00000138_00048.html",
+      "consulted": true
+    },
+    "rt-1932-09-12-debate": {
+      "title": "Reichstag minutes, 2nd sitting, 12 September 1932, pp. 13-16",
+      "titleDe": "Reichstagsprotokolle, 2. Sitzung, 12. September 1932, S. 13-16",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w6_bsb00000138_00045.html",
+      "consulted": true
+    },
+    "rt-1932-09-12-votes": {
+      "title": "Reichstag minutes, 2nd sitting, 12 September 1932, roll-call vote, pp. 17-21",
+      "titleDe": "Reichstagsprotokolle, 2. Sitzung, 12. September 1932, namentliche Abstimmung, S. 17-21",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w6_bsb00000138_00049.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p50": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 50",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 50",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00058.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p77": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 77",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 77",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00085.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p80": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 80",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 80",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00088.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p83": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 83",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 83",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00091.html",
+      "consulted": true
+    },
+    "rt-1930-10-17-p98": {
+      "title": "Reichstag minutes, 4th sitting, 17 October 1930, p. 98",
+      "titleDe": "Reichstagsprotokolle, 4. Sitzung, 17. Oktober 1930, S. 98",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w5_bsb00000128_00106.html",
+      "consulted": true
+    },
+    "rt-1932-09-12-p15": {
+      "title": "Reichstag minutes, 2nd sitting, 12 September 1932, p. 15",
+      "titleDe": "Reichstagsprotokolle, 2. Sitzung, 12. September 1932, S. 15",
+      "url": "https://www.reichstagsprotokolle.de/Blatt2_w6_bsb00000138_00047.html",
+      "consulted": true
     }
   }
 }

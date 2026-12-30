@@ -4,14 +4,37 @@ const load = async (path) => {
   if (!answer.ok) throw new Error(`Could not load ${path}`);
   return answer.json();
 };
-const [p, e, s, g, session, rules, ui, guide] = await Promise.all(
-  ["parties", "elections", "sources", "glossary", "sessions/session1", "rules", "ui", "guide"].map((f) => load(`data/${f}.json`)));
+const [p, e, s, g, rules, ui, guide, ...sessions] = await Promise.all(
+  ["parties", "elections", "sources", "glossary", "rules", "ui", "guide", "sessions/session1", "sessions/session2", "sessions/session3"].map((f) => load(`data/${f}.json`)));
 
-export { session, rules, guide };
+// ---- Which sitting? The address can set it (?round=decree), otherwise the last choice on this iPad counts. ----
+export const rounds = sessions.flatMap((x) => x.rounds);
+const ROUND_KEY = "reichstag-round";
+const lastRound = () => { try { return localStorage.getItem(ROUND_KEY); } catch { return null; } };
+const asked = new URLSearchParams(location.search).get("round") ?? lastRound();
+export const round = rounds.find((x) => x.id === asked) ?? rounds[0];
+export const session = sessions.find((x) => x.rounds.includes(round));
+export const infoBoxes = round.infoBoxes ?? session.infoBoxes;
+// Another sitting needs another chamber, so the page loads again. Nothing is lost: every sitting is saved on its own.
+export function openRound(id) {
+  try { localStorage.setItem(ROUND_KEY, id); } catch { /* storage is switched off, then the address has to do it */ }
+  const url = new URL(location.href);
+  if (self !== top && !url.searchParams.has("round")) return location.reload(); // inside another page the address may be fixed
+  url.searchParams.set("round", id);
+  location.assign(url);
+}
+
+export { rules, guide };
 export const parties = p.parties, sources = s.sources, terms = g.terms;
 export const party = Object.fromEntries(parties.map((x) => [x.id, x]));
-export const election = e.elections.find((x) => x.id === session.election);
+export const elections = e.elections;
+export const election = elections.find((x) => x.id === round.election);
 export const result = Object.fromEntries(election.results.map((r) => [r.party, r]));
+// Seats on the day of the vote. Groups could change between elections, then the round has numbers of its own.
+export const seats = round.groupSeats ?? Object.fromEntries(election.results.filter((r) => r.seats).map((r) => [r.party, r.seats]));
+export const totalSeats = Object.values(seats).reduce((a, b) => a + b, 0);
+// The Deutsche Staatspartei was the DDP until July 1930, so a round can give a party another name.
+export const partyIn = (id, r = round) => ({ ...party[id], ...r?.partyNames?.[id] });
 export const VOTE_SIGNS = { yes: "✓", no: "✕", abstain: "–" };
 
 // ---- Language. The address can set it (?lang=de), otherwise the last choice on this iPad counts. ----
@@ -30,7 +53,7 @@ export function setLang(next) {
 export const t = (key, fill = {}) => ui.texts[key][lang].replace(/\{(\w+)\}/g, (all, name) => fill[name] ?? all);
 // tr(fact) takes a text from the data: "text" in English, "textDe" in German
 export const tr = (entry, field = "text") => (lang === "de" ? entry[`${field}De`] ?? entry[field] : entry[field]);
-export const shortName = (id) => (party[id] ? tr(party[id], "short") : String(id));
+export const shortName = (id, r = round) => (party[id] ? tr(partyIn(id, r), "short") : String(id));
 export const longDate = (iso) => new Date(iso.length === 10 ? `${iso}T12:00` : iso)
   .toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -43,7 +66,7 @@ export const rich = (text) => safe(text)
   .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, term, form) => `<button class="term" data-term="${term}">${form ?? term}</button>`)
   .replace(/\[(Fact missing|Fakt fehlt)\]/g, missing);
 export const value = (n) => (n === null ? missing() : String(n));
-export const percent = (n) => (n === null ? missing() : lang === "de" ? `${String(n).replace(".", ",")} %` : `${n}%`);
+export const percent = (n) => (n === null ? missing() : lang === "de" ? `${n.toFixed(1).replace(".", ",")} %` : `${n.toFixed(1)}%`);
 
 // Sources are small numbers. Every panel starts a new list with footnotes().
 export function footnotes() {

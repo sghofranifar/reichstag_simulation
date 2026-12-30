@@ -1,6 +1,302 @@
 {
-  "_help": "Historical results. Student actions never change these numbers. null = not yet sourced; the app shows it as [Fact missing].",
+  "_help": "Historical results of all elections from 1919 to 1933. Student actions never change these numbers. null = the source gives no separate figure. 'runAs' = the name on the ballot in that year. 'seatSum' = the sum of the seats where the source contradicts itself. 'smallPartiesPercent' = share of the Wirtschaftspartei and all other small parties together.",
   "elections": [
+    {
+      "id": "1919",
+      "date": "1919-01-19",
+      "totalSeats": 423,
+      "turnoutPercent": 83.0,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "USPD",
+          "seats": 22,
+          "votePercent": 7.6
+        },
+        {
+          "party": "SPD",
+          "seats": 165,
+          "votePercent": 37.9
+        },
+        {
+          "party": "DDP",
+          "seats": 75,
+          "votePercent": 18.6
+        },
+        {
+          "party": "Z",
+          "seats": 91,
+          "votePercent": 15.9
+        },
+        {
+          "party": "BVP",
+          "seats": null,
+          "votePercent": 3.8
+        },
+        {
+          "party": "DVP",
+          "seats": 19,
+          "votePercent": 4.4
+        },
+        {
+          "party": "DNVP",
+          "seats": 44,
+          "votePercent": 10.3
+        },
+        {
+          "party": "OTH",
+          "seats": 7,
+          "votePercent": 1.6
+        }
+      ],
+      "title": "National Assembly",
+      "titleDe": "Nationalversammlung",
+      "facts": [
+        {
+          "text": "First free election after the fall of the monarchy. Women vote and stand for election for the first time.",
+          "textDe": "Erste freie Wahl nach dem Sturz der Monarchie. Frauen wählen zum ersten Mal und können gewählt werden.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "SPD, Zentrum and DDP hold an absolute majority together and form the [[Weimarer Koalition]] under Philipp Scheidemann.",
+          "textDe": "SPD, Zentrum und DDP haben zusammen die absolute Mehrheit und bilden die [[Weimarer Koalition]] unter Philipp Scheidemann.",
+          "source": "bundestag-elections-text"
+        }
+      ],
+      "note": "The table gives no seat number for the BVP. All seats add up to 423 without one, so its deputies are probably counted under Zentrum.",
+      "noteDe": "Die Tabelle nennt für die BVP keine Sitzzahl. Alle Sitze ergeben auch ohne sie 423. Ihre Abgeordneten sind also vermutlich beim Zentrum mitgezählt."
+    },
+    {
+      "id": "1920",
+      "date": "1920-06-06",
+      "totalSeats": 459,
+      "turnoutPercent": 79.2,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 4,
+          "votePercent": 2.1
+        },
+        {
+          "party": "USPD",
+          "seats": 83,
+          "votePercent": 17.6
+        },
+        {
+          "party": "SPD",
+          "seats": 103,
+          "votePercent": 21.9
+        },
+        {
+          "party": "DDP",
+          "seats": 39,
+          "votePercent": 8.3
+        },
+        {
+          "party": "Z",
+          "seats": 64,
+          "votePercent": 13.6
+        },
+        {
+          "party": "BVP",
+          "seats": 21,
+          "votePercent": 4.4
+        },
+        {
+          "party": "DVP",
+          "seats": 65,
+          "votePercent": 13.9
+        },
+        {
+          "party": "DNVP",
+          "seats": 71,
+          "votePercent": 15.1
+        },
+        {
+          "party": "OTH",
+          "seats": 10,
+          "votePercent": 3.3
+        }
+      ],
+      "seatSum": 460,
+      "title": "First Reichstag",
+      "titleDe": "Erster Reichstag",
+      "facts": [
+        {
+          "text": "The Weimarer Koalition loses its majority. Konstantin Fehrenbach (Zentrum) forms a minority cabinet, which the SPD tolerates.",
+          "textDe": "Die Weimarer Koalition verliert ihre Mehrheit. Konstantin Fehrenbach (Zentrum) bildet ein Minderheitskabinett, das die SPD toleriert.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "The USPD gains most and becomes the second largest group.",
+          "textDe": "Die USPD gewinnt am meisten und wird zweitstärkste Fraktion.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "The sources disagree. The Bundestag article on this election gives the SPD 102 and the USPD 84 seats.",
+          "textDe": "Die Quellen widersprechen sich. Der Artikel des Bundestags zu dieser Wahl nennt für die SPD 102 und für die USPD 84 Sitze.",
+          "source": "bundestag-1920"
+        },
+        {
+          "text": "LeMO gives 21.7% for the SPD and 17.9% for the USPD.",
+          "textDe": "LeMO nennt 21,7 % für die SPD und 17,9 % für die USPD.",
+          "source": "lemo-1920"
+        }
+      ],
+      "note": "The seats in this table add up to 460, although the table itself gives a total of 459.",
+      "noteDe": "Die Sitze in dieser Tabelle ergeben 460, obwohl die Tabelle selbst insgesamt 459 angibt."
+    },
+    {
+      "id": "1924-05",
+      "date": "1924-05-04",
+      "totalSeats": 472,
+      "turnoutPercent": 77.4,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 62,
+          "votePercent": 12.6
+        },
+        {
+          "party": "USPD",
+          "seats": 0,
+          "votePercent": 0.8
+        },
+        {
+          "party": "SPD",
+          "seats": 100,
+          "votePercent": 20.5
+        },
+        {
+          "party": "DDP",
+          "seats": 28,
+          "votePercent": 5.7
+        },
+        {
+          "party": "Z",
+          "seats": 65,
+          "votePercent": 13.4
+        },
+        {
+          "party": "BVP",
+          "seats": 16,
+          "votePercent": 3.2
+        },
+        {
+          "party": "DVP",
+          "seats": 45,
+          "votePercent": 9.2
+        },
+        {
+          "party": "DNVP",
+          "seats": 95,
+          "votePercent": 19.5
+        },
+        {
+          "party": "NSDAP",
+          "seats": 32,
+          "votePercent": 6.5,
+          "runAs": "joint list of Deutschvölkische Freiheitspartei and NSDAP",
+          "runAsDe": "gemeinsame Liste von Deutschvölkischer Freiheitspartei und NSDAP"
+        },
+        {
+          "party": "OTH",
+          "seats": 29,
+          "votePercent": 8.6
+        }
+      ],
+      "title": "Inflation election",
+      "titleDe": "Inflationswahl",
+      "facts": [
+        {
+          "text": "The economic crisis helps the enemies of the republic: KPD, DNVP and the völkisch list gain.",
+          "textDe": "Die schlechte Wirtschaftslage hilft den Gegnern der Republik: KPD, DNVP und die völkische Liste gewinnen.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "The parties of the right campaign against the occupation of the Ruhr and the Dawes Plan.",
+          "textDe": "Die Rechtsparteien werben mit dem Protest gegen die Ruhrbesetzung und den Dawes-Plan.",
+          "source": "bundestag-elections-text"
+        }
+      ]
+    },
+    {
+      "id": "1924-12",
+      "date": "1924-12-07",
+      "totalSeats": 493,
+      "turnoutPercent": 78.8,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 45,
+          "votePercent": 8.9
+        },
+        {
+          "party": "USPD",
+          "seats": 0,
+          "votePercent": 0.3
+        },
+        {
+          "party": "SPD",
+          "seats": 131,
+          "votePercent": 26.0
+        },
+        {
+          "party": "DDP",
+          "seats": 32,
+          "votePercent": 6.3
+        },
+        {
+          "party": "Z",
+          "seats": 69,
+          "votePercent": 13.6
+        },
+        {
+          "party": "BVP",
+          "seats": 19,
+          "votePercent": 3.7
+        },
+        {
+          "party": "DVP",
+          "seats": 51,
+          "votePercent": 10.1
+        },
+        {
+          "party": "DNVP",
+          "seats": 103,
+          "votePercent": 20.5
+        },
+        {
+          "party": "NSDAP",
+          "seats": 14,
+          "votePercent": 3.0,
+          "runAs": "Nationalsozialistische Freiheitsbewegung",
+          "runAsDe": "Nationalsozialistische Freiheitsbewegung"
+        },
+        {
+          "party": "OTH",
+          "seats": 29,
+          "votePercent": 7.5
+        }
+      ],
+      "title": "Second election of 1924",
+      "titleDe": "Zweite Wahl 1924",
+      "facts": [
+        {
+          "text": "The economy recovers. The SPD gains strongly, KPD and the völkisch list lose.",
+          "textDe": "Die Wirtschaft erholt sich. Die SPD gewinnt stark, KPD und völkische Liste verlieren.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "The DNVP grows again. The middle-class parties cannot form a majority without it.",
+          "textDe": "Die DNVP wächst noch einmal. Die bürgerlichen Parteien können ohne sie keine Mehrheit bilden.",
+          "source": "bundestag-elections-text"
+        }
+      ]
+    },
     {
       "id": "1928",
       "date": "1928-05-20",
@@ -12,6 +308,11 @@
           "party": "KPD",
           "seats": 54,
           "votePercent": 10.6
+        },
+        {
+          "party": "USPD",
+          "seats": 0,
+          "votePercent": 0.1
         },
         {
           "party": "SPD",
@@ -60,7 +361,23 @@
           "votePercent": null
         }
       ],
-      "note": "The Wirtschaftspartei and the other small parties won 13.9% together. The source gives no separate share. The USPD won 0.1% and no seat."
+      "note": "The Bundestag table counts the Wirtschaftspartei (23 seats) with the other small parties.",
+      "title": "Recovery",
+      "titleDe": "Erholung",
+      "smallPartiesPercent": 13.9,
+      "noteDe": "Die Tabelle des Bundestags zählt die Wirtschaftspartei (23 Sitze) bei den Sonstigen mit.",
+      "facts": [
+        {
+          "text": "The economy has recovered. The SPD wins clearly and forms the [[Große Koalition]] under Hermann Müller.",
+          "textDe": "Die Wirtschaft hat sich erholt. Die SPD gewinnt klar und bildet die [[Große Koalition]] unter Hermann Müller.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "Many votes go to small parties.",
+          "textDe": "Viele Stimmen gehen an kleine Parteien.",
+          "source": "bundestag-elections-text"
+        }
+      ]
     },
     {
       "id": "1930",
@@ -82,7 +399,9 @@
         {
           "party": "DDP",
           "seats": 20,
-          "votePercent": 3.8
+          "votePercent": 3.8,
+          "runAs": "Deutsche Staatspartei",
+          "runAsDe": "Deutsche Staatspartei"
         },
         {
           "party": "Z",
@@ -121,7 +440,23 @@
           "votePercent": null
         }
       ],
-      "note": "The Wirtschaftspartei and the other small parties won 13.8% together. The source gives no separate share. The DDP ran as Deutsche Staatspartei."
+      "note": "The Bundestag table counts the Wirtschaftspartei (23 seats) with the other small parties.",
+      "title": "Economic crisis",
+      "titleDe": "Weltwirtschaftskrise",
+      "smallPartiesPercent": 13.8,
+      "noteDe": "Die Tabelle des Bundestags zählt die Wirtschaftspartei (23 Sitze) bei den Sonstigen mit.",
+      "facts": [
+        {
+          "text": "The NSDAP grows from 2.6% to 18.3%. KPD and NSDAP hold 184 seats together, 32% of the house.",
+          "textDe": "Die NSDAP wächst von 2,6 % auf 18,3 %. KPD und NSDAP haben zusammen 184 Sitze, 32 % des Hauses.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "Brüning had hoped for a stronger position in parliament. He still has no majority.",
+          "textDe": "Brüning hatte auf eine stärkere Stellung im Parlament gehofft. Er hat weiterhin keine Mehrheit.",
+          "source": "bundestag-elections-text"
+        }
+      ]
     },
     {
       "id": "1932-07",
@@ -143,7 +478,9 @@
         {
           "party": "DDP",
           "seats": 4,
-          "votePercent": 1
+          "votePercent": 1,
+          "runAs": "Deutsche Staatspartei",
+          "runAsDe": "Deutsche Staatspartei"
         },
         {
           "party": "Z",
@@ -176,7 +513,22 @@
           "votePercent": 2
         }
       ],
-      "note": "The Wirtschaftspartei is counted under Others. The DDP ran as Deutsche Staatspartei."
+      "note": "The Wirtschaftspartei is counted under Others. The percentages in this table add up to 99.4 only. The Bundestag's own text gives slightly different figures, for example 6.2% for the DNVP.",
+      "title": "Negative majority",
+      "titleDe": "Negative Mehrheit",
+      "noteDe": "Die Wirtschaftspartei zählt bei den Sonstigen mit. Die Prozentzahlen dieser Tabelle ergeben nur 99,4. Der Begleittext des Bundestags nennt leicht andere Werte, zum Beispiel 6,2 % für die DNVP.",
+      "facts": [
+        {
+          "text": "The NSDAP more than doubles its votes. KPD and NSDAP hold 319 of 608 seats and can block every government.",
+          "textDe": "Die NSDAP kann ihre Stimmenzahl mehr als verdoppeln. KPD und NSDAP haben 319 von 608 Sitzen und können jede Regierung blockieren.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "The two liberal parties almost disappear.",
+          "textDe": "Die beiden liberalen Parteien verschwinden fast.",
+          "source": "bundestag-elections-text"
+        }
+      ]
     },
     {
       "id": "1932-11",
@@ -198,7 +550,9 @@
         {
           "party": "DDP",
           "seats": 2,
-          "votePercent": 1
+          "votePercent": 1,
+          "runAs": "Deutsche Staatspartei",
+          "runAsDe": "Deutsche Staatspartei"
         },
         {
           "party": "Z",
@@ -231,7 +585,95 @@
           "votePercent": 2.6
         }
       ],
-      "note": "The Wirtschaftspartei is counted under Others. The DDP ran as Deutsche Staatspartei."
+      "note": "The Wirtschaftspartei is counted under Others.",
+      "title": "Last democratic election",
+      "titleDe": "Letzte demokratische Wahl",
+      "noteDe": "Die Wirtschaftspartei zählt bei den Sonstigen mit.",
+      "facts": [
+        {
+          "text": "The NSDAP loses votes and stays the largest party. KPD and NSDAP still hold 296 of 584 seats.",
+          "textDe": "Die NSDAP verliert Stimmen und bleibt stärkste Partei. KPD und NSDAP haben weiterhin 296 von 584 Sitzen.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "This was the last democratic election at Reich level.",
+          "textDe": "Das war die letzte demokratische Wahl auf Reichsebene.",
+          "source": "bundestag-elections-text"
+        }
+      ]
+    },
+    {
+      "id": "1933",
+      "date": "1933-03-05",
+      "totalSeats": 647,
+      "turnoutPercent": 88.7,
+      "source": "bundestag-results",
+      "results": [
+        {
+          "party": "KPD",
+          "seats": 81,
+          "votePercent": 12.3
+        },
+        {
+          "party": "SPD",
+          "seats": 120,
+          "votePercent": 18.3
+        },
+        {
+          "party": "DDP",
+          "seats": 5,
+          "votePercent": 0.9,
+          "runAs": "Deutsche Staatspartei",
+          "runAsDe": "Deutsche Staatspartei"
+        },
+        {
+          "party": "Z",
+          "seats": 74,
+          "votePercent": 11.3
+        },
+        {
+          "party": "BVP",
+          "seats": 18,
+          "votePercent": 2.7
+        },
+        {
+          "party": "DVP",
+          "seats": 2,
+          "votePercent": 1.1
+        },
+        {
+          "party": "DNVP",
+          "seats": 52,
+          "votePercent": 8.0,
+          "runAs": "Kampffront Schwarz-Weiß-Rot",
+          "runAsDe": "Kampffront Schwarz-Weiß-Rot",
+          "runAsSource": "lemo-dnvp"
+        },
+        {
+          "party": "NSDAP",
+          "seats": 288,
+          "votePercent": 43.9
+        },
+        {
+          "party": "OTH",
+          "seats": 7,
+          "votePercent": 1.6
+        }
+      ],
+      "title": "Election under terror",
+      "titleDe": "Wahl unter Terror",
+      "facts": [
+        {
+          "text": "Hitler is already chancellor. Nazi repression and intimidation shape the campaign, so this election counts as democratic only to a limited degree.",
+          "textDe": "Hitler ist bereits Reichskanzler. Repression und Einschüchterung durch die Nationalsozialisten prägen den Wahlkampf. Die Wahl gilt deshalb nur als bedingt demokratisch.",
+          "source": "bundestag-elections-text"
+        },
+        {
+          "text": "Even so, the NSDAP misses an absolute majority. It governs together with the DNVP.",
+          "textDe": "Trotzdem verfehlt die NSDAP die absolute Mehrheit. Sie regiert zusammen mit der DNVP.",
+          "source": "lemo-dnvp"
+        }
+      ]
     }
   ]
 }

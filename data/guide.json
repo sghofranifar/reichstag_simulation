@@ -3,11 +3,13 @@
   "title": "How to play",
   "titleDe": "Spielanleitung",
   "intro": [
-    "You are the deputies of one party in the Reichstag of 1928. Your group shares one iPad and speaks for this party during the whole round.",
+    "You are the deputies of one party in the Weimar Reichstag. Your group shares one iPad and speaks for this party during the whole round.",
+    "There are four rounds: November 1928, July 1930, October 1930 and September 1932. Choose one on the start page or in the options.",
     "One round deals with one real vote. You negotiate, speak and vote, and then you compare your result with what really happened. There is no score and no winner. At the end you judge how much a simulation like this can explain."
   ],
   "introDe": [
-    "Ihr seid die Abgeordneten einer Partei im Reichstag von 1928. Eure Gruppe teilt sich ein iPad und spricht die ganze Runde lang für diese Partei.",
+    "Ihr seid die Abgeordneten einer Partei im Weimarer Reichstag. Eure Gruppe teilt sich ein iPad und spricht die ganze Runde lang für diese Partei.",
+    "Es gibt vier Runden: November 1928, Juli 1930, Oktober 1930 und September 1932. Wählt eine auf der Startseite oder in den Optionen.",
     "In jeder Runde geht es um eine echte Abstimmung. Ihr verhandelt, redet und stimmt ab. Danach vergleicht ihr euer Ergebnis mit dem, was wirklich geschah. Es gibt keine Punkte und keinen Sieger. Am Ende beurteilt ihr, wie viel eine solche Simulation erklären kann."
   ],
   "stepsTitle": "The eight steps of a round",
@@ -63,9 +65,21 @@
     },
     {
       "question": "Can we change history?",
-      "answer": "You can reach a different result in this vote. The seats stay as the voters decided in 1928, whatever you do.",
+      "answer": "You can reach a different result in this vote, except in September 1932: there NSDAP and KPD had more than half of the seats together. The seats stay as the voters decided, whatever you do.",
       "questionDe": "Können wir die Geschichte ändern?",
-      "answerDe": "Ihr könnt in dieser Abstimmung ein anderes Ergebnis erreichen. Die Sitze bleiben so, wie die Wähler 1928 entschieden haben, egal was ihr tut."
+      "answerDe": "Ihr könnt in dieser Abstimmung ein anderes Ergebnis erreichen, außer im September 1932: Dort hatten NSDAP und KPD zusammen mehr als die Hälfte der Sitze. Die Sitze bleiben so, wie die Wähler entschieden haben, egal was ihr tut."
+    },
+    {
+      "question": "Where are the real election results?",
+      "answer": "Tap \"Elections\" at the top. You find votes and seats of all nine elections from 1919 to 1933.",
+      "questionDe": "Wo stehen die echten Wahlergebnisse?",
+      "answerDe": "Tippt oben auf „Wahlen“. Dort findet ihr Stimmen und Sitze aller neun Wahlen von 1919 bis 1933."
+    },
+    {
+      "question": "Why do the seats in a round differ from the election result?",
+      "answer": "Deputies could change their group between two elections. The chamber shows the groups on the day of the vote, counted from the printed roll call.",
+      "questionDe": "Warum weichen die Sitze in einer Runde vom Wahlergebnis ab?",
+      "answerDe": "Abgeordnete konnten zwischen zwei Wahlen die Fraktion wechseln. Der Saal zeigt die Fraktionen am Tag der Abstimmung, gezählt nach der gedruckten Abstimmungsliste."
     },
     {
       "question": "How do we win?",

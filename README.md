@@ -2,15 +2,24 @@
 
 A classroom simulation for a bilingual Grade 11 History course. Guiding question: Could a 5% hurdle have saved Weimar?
 
-Done so far: data files and info boxes for session 1, the 3D chamber, round 1 (the cruiser vote) with consequence bars and evaluation, a German and English switch, minutes of every round and a guide with questions and answers.
+Done so far: the 3D chamber and four rounds with info boxes, consequence bars, a comparison with the real roll call and an evaluation. A window shows the results of all nine elections from 1919 to 1933. There is a German and English switch, minutes of every round and a guide with questions and answers.
 
-The teacher view, save codes and secret agreements do not exist yet. Answers and minutes stay on the iPad on which they were written, unless a group saves them as a file.
+The four rounds:
+
+1. `cruiser`, 16 November 1928: stop building Panzerkreuzer A?
+2. `decree`, 18 July 1930: lift the emergency decrees?
+3. `toleration`, 18 October 1930: pass over the motions of no confidence against Brüning?
+4. `papen`, 12 September 1932: lift the decrees and withdraw confidence from Papen?
+
+Add `?round=decree` to the address to open one round directly.
+
+The teacher view, save codes, secret agreements and the rule lab do not exist yet. Answers and minutes stay on the iPad on which they were written, unless a group saves them as a file.
 
 ## Which file does what
 
-- `data/elections.json`: seats and votes, 1928 to November 1932
+- `data/elections.json`: seats, votes and turnout of all elections, 1919 to 1933
 - `data/parties.json`: names, colours, and whether students or the app play a party
-- `data/sessions/session1.json`: info boxes and events for session 1
+- `data/sessions/session1.json`, `session2.json`, `session3.json`: rounds, info boxes and events of the three sessions
 - `data/guide.json`: the guide behind the button "How to play", with the questions and answers
 - `data/ui.json`: all buttons and headings
 - `data/glossary.json`: German terms that students can tap
@@ -23,6 +32,7 @@ The teacher view, save codes and secret agreements do not exist yet. Answers and
 - `index.html`, `css/style.css`: the page and its look
 - `js/app.js`: the course of a round, all buttons and panels
 - `js/minutes.js`: the minutes (German: Protokoll), their list, files and printed version
+- `js/results.js`: the window with the election results
 - `js/rules.js`: counts votes and applies the consequence rules
 - `js/seats.js`: works out where each deputy sits
 - `js/chamber3d.js`: the 3D chamber (three.js)
