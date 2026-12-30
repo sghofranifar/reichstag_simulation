@@ -2,7 +2,7 @@
 // The parties sit from left to right as seen from the president. The exact places inside a block are simplified.
 
 export const ORDER = ["KPD", "SPD", "DDP", "Z", "BVP", "OTH", "WP", "DVP", "DNVP", "NSDAP"];
-export const ROOM = { rows: 12, first: 6.4, depth: 0.95, rise: 0.36, gap: 0.028 };
+export const ROOM = { rows: 12, first: 6.4, depth: 0.95, rise: 0.36, gap: 0.05 };
 export const rowRadius = (row) => ROOM.first + row * ROOM.depth;
 
 export function layoutSeats(results) {

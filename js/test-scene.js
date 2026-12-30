@@ -1,7 +1,7 @@
 // Test scene for look and speed: one block of benches, 600 people, soft shadows, one camera move.
 // Nothing here is a historical claim: seats, colours and people are only filling material for the test.
 import * as T from "../lib/three.js";
-import { person, rounded, sweep, PART } from "./test-models.js";
+import { person, rounded, sweep, PART } from "./models.js";
 
 const { Fn, float, vec2, vec3, vec4, mix, sin, cos, abs, fract, floor, pow, clamp, smoothstep, step, length, atan, hash, attribute, instancedBufferAttribute,
   uv, texture, time, positionGeometry, normalGeometry, normalLocal, positionWorld, normalView, positionViewDirection, vertexStage, varying, select, uniform,
@@ -140,7 +140,7 @@ seats.forEach((s, i) => {
 const turnY = Fn(([p, a]) => { const c = cos(a), s = sin(a); return vec3(p.x.mul(c).add(p.z.mul(s)), p.y, p.z.mul(c).sub(p.x.mul(s))); });
 const alive = uniform(1);
 function crowd(list, folded) {
-  const where = place(list), cloth = data(list, 4, (s) => s.cloth), looks = data(list, 4, (s) => s.looks), kind = attribute("kind", "vec2");
+  const where = place(list), cloth = data(list, 4, (s) => s.cloth), looks = data(list, 4, (s) => s.looks), kind = attribute("kind", "vec2"), headPart = T.max(kind.y, 0);
   const is = (n) => step(abs(kind.x.sub(n)), 0.5);
   const woman = step(looks.x, 0.09), bald = step(0.87, looks.x), beard = step(looks.y, 0.38).mul(woman.oneMinus());
   const m = new T.MeshStandardNodeMaterial();
@@ -152,7 +152,7 @@ function crowd(list, folded) {
     const t = time.mul(alive).mul(0.32).add(looks.z.mul(40)), look = sin(t).add(sin(t.mul(2.3).add(looks.w.mul(9))).mul(0.5)).mul(0.26).add(looks.w.sub(0.5).mul(0.7));
     const nod = sin(t.mul(1.7)).mul(0.05).add(looks.y.sub(0.5).mul(0.2)), neck = vec3(0, 1.1, 0);
     const h = p.sub(neck), tip = (v) => vec3(v.x, v.y.mul(cos(nod)).sub(v.z.mul(sin(nod))), v.y.mul(sin(nod)).add(v.z.mul(cos(nod))));
-    p.assign(mix(p, turnY(tip(h), look).add(neck), kind.y)); n.assign(mix(n, turnY(tip(n), look), kind.y));
+    p.assign(mix(p, turnY(tip(h), look).add(neck), headPart)); n.assign(mix(n, turnY(tip(n), look), headPart));
     const lean = look.mul(0.22).mul(smoothstep(0.75, 1.0, p.y));
     p.assign(turnY(p, lean)); n.assign(turnY(n, lean));
     p.mulAssign(vec3(cloth.w.mul(0.2).add(0.92).sub(woman.mul(0.08)), looks.w.mul(0.05).add(0.98).sub(woman.mul(0.035)), 1));

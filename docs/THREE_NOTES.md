@@ -14,7 +14,7 @@ Source: [Migration Guide](https://github.com/mrdoob/three.js/wiki/Migration-Guid
 
 ## How the test scene is built (`test.html`)
 
-- `js/test-models.js`: shapes of the people and benches. `js/test-scene.js`: light, materials, camera move and measuring.
+- `js/models.js`: shapes of the people and benches, shared with the chamber. `js/test-scene.js`: light, materials, camera move and measuring.
 - One bench for 600 people would be more than 300 metres long. The scene therefore shows 12 short rows.
 - 600 people in two draw calls. Place, clothes, hair and head movement are worked out in a TSL shader, so the processor does not move single figures.
 - The wood grain is painted once by a TSL shader into a picture.
@@ -28,3 +28,11 @@ Source: [Migration Guide](https://github.com/mrdoob/three.js/wiki/Migration-Guid
 | School iPad | to be measured | | | | | |
 
 The build computer has no graphics chip, so its speed says nothing about an iPad.
+
+## The chamber (`js/chamber3d.js`, `js/materials.js`)
+
+- The look of the test scene, now with the real seat plan of `js/seats.js`. Every party has its own benches.
+- During a vote everybody raises an arm with a card (tick, cross or dash). Those who vote yes also stand up. The processor sends four numbers per person, the graphics chip moves the arm.
+- Two versions of each figure: a detailed one close up and one with fewer triangles from far away.
+- The figures show no real people. Hair and age are random. The group of the NSDAP has no women, because the party put up no women as candidates on principle ([bpb](https://www.bpb.de/themen/zeit-kulturgeschichte/frauenwahlrecht/279340/die-auswirkungen-des-frauenwahlrechts-in-der-weimarer-republik/)). For the other parties we have no numbers for each year yet: [Fact missing].
+- Trap in r188: several `assign` calls to a TSL variable that starts from `normalGeometry` disappear from the finished shader. The surface directions are therefore worked out in new constants (`n1`, `n2`, `n3`).

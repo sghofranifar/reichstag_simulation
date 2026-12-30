@@ -16,7 +16,7 @@ The teacher view, save codes and secret agreements do not exist yet. Answers and
 - `data/glossary.json`: German terms that students can tap
 - `data/sources.json`: all sources with links
 - `docs/CLAIMS_TO_CHECK.md`: every historical claim, for checking before class use
-- `test.html`, `js/test-scene.js`, `js/test-models.js`: test scene for the look and speed of the next chamber, not part of the app
+- `test.html`, `js/test-scene.js`: test scene for look and speed, not part of the app
 - `docs/THREE_NOTES.md`: notes on three.js 0.188.0 and the test scene
 - `docs/OPEN_QUESTIONS.md`: conflicts between sources, gaps and decisions
 - `data/rules.json`: goals, consequence rules and evaluation questions. All numbers are model assumptions.
@@ -26,6 +26,8 @@ The teacher view, save codes and secret agreements do not exist yet. Answers and
 - `js/rules.js`: counts votes and applies the consequence rules
 - `js/seats.js`: works out where each deputy sits
 - `js/chamber3d.js`: the 3D chamber (three.js)
+- `js/materials.js`: wood, soft shadows, people and vote cards
+- `js/models.js`: shapes of people and benches
 - `js/chamber2d.js`: the flat seating plan (D3)
 - `js/text.js`: loads the data and turns it into text with glossary terms and source numbers
 - `lib/`: three.js, D3 and two fonts, packed with the site. `tools/libs/` shows how to renew them.
