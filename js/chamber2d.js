@@ -12,12 +12,13 @@ export function createPlan(svgNode, layout, colours, names, onTap) {
   const plate = svg.append("g").selectAll("text").data(layout.blocks).join("text")
     .attr("class", "plan-name").attr("text-anchor", (b) => (Math.cos(b.middle) > 0.35 ? "start" : Math.cos(b.middle) < -0.35 ? "end" : "middle"))
     .attr("x", (b) => 17.5 * Math.cos(b.middle)).attr("y", (b) => -17.5 * Math.sin(b.middle) - (Math.abs(Math.cos(b.middle)) > 0.35 ? 0 : 0.3))
-    .text((b) => names[b.party]);
+    .text((b) => names(b.party));
   svg.on("click", (event) => {
     const d = select(event.target).datum(); // the seat or the name that was tapped
     if (d?.party) onTap(d.party);
   });
   return {
+    rename() { plate.text((b) => names(b.party)); }, // after a change of language
     highlight(parties) {
       const on = (p) => !parties?.length || parties.includes(p);
       seat.attr("opacity", (s) => (on(s.party) ? 1 : 0.25)); plate.attr("opacity", (b) => (on(b.party) ? 1 : 0.45));

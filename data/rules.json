@@ -1,6 +1,7 @@
 {
-  "_help": "The consequence rules. Every number and every reason here is a MODEL ASSUMPTION and no historical fact. Change numbers or sentences as you like, then run: node tools/check-data.mjs. 'when' can hold: party (a list), vote, result (passes or fails), agreement (kept or broken), bothInCabinet. An agreement rule counts once, however many agreements there are. All conditions must be true. 'bar' is trust or unity (the acting party) or stability or parliament (shared by all).",
+  "_help": "The consequence rules. Every number and every reason here is a MODEL ASSUMPTION and no historical fact. Change numbers or sentences as you like, then run: node tools/check-data.mjs. 'when' can hold: party (a list), vote, result (passes or fails), agreement (kept or broken), bothInCabinet. An agreement rule counts once, however many agreements there are. All conditions must be true. 'bar' is trust or unity (the acting party) or stability or parliament (shared by all). 'reason' is the English text, 'reasonDe' the German one.",
   "label": "Model assumptions, no historical facts",
+  "labelDe": "Modellannahmen, keine historischen Fakten",
   "start": {
     "trust": 50,
     "unity": 50,
@@ -10,27 +11,39 @@
   "bars": {
     "trust": {
       "name": "Voter trust",
+      "nameDe": "Vertrauen der Wähler",
       "scope": "party",
       "low": "voters turn away",
-      "high": "voters stay loyal"
+      "lowDe": "Wähler wenden sich ab",
+      "high": "voters stay loyal",
+      "highDe": "Wähler bleiben treu"
     },
     "unity": {
       "name": "Party unity",
+      "nameDe": "Geschlossenheit der Partei",
       "scope": "party",
       "low": "open conflict",
-      "high": "the group stands together"
+      "lowDe": "offener Streit",
+      "high": "the group stands together",
+      "highDe": "die Fraktion hält zusammen"
     },
     "stability": {
       "name": "Government stability",
+      "nameDe": "Stabilität der Regierung",
       "scope": "shared",
       "low": "close to collapse",
-      "high": "secure"
+      "lowDe": "kurz vor dem Sturz",
+      "high": "secure",
+      "highDe": "gesichert"
     },
     "parliament": {
       "name": "Strength of parliament",
+      "nameDe": "Stärke des Parlaments",
       "scope": "shared",
       "low": "the President decides",
-      "high": "the Reichstag decides"
+      "lowDe": "der Reichspräsident entscheidet",
+      "high": "the Reichstag decides",
+      "highDe": "der Reichstag entscheidet"
     }
   },
   "cabinet": [
@@ -44,30 +57,35 @@
     {
       "id": "promise",
       "text": "Keep the trust of our voters",
+      "textDe": "Das Vertrauen unserer Wähler behalten",
       "bar": "trust",
       "direction": 1
     },
     {
       "id": "together",
       "text": "Keep our own group together",
+      "textDe": "Die eigene Fraktion zusammenhalten",
       "bar": "unity",
       "direction": 1
     },
     {
       "id": "cabinet",
       "text": "Keep the cabinet in office",
+      "textDe": "Das Kabinett im Amt halten",
       "bar": "stability",
       "direction": 1
     },
     {
       "id": "pressure",
       "text": "Put the cabinet under pressure",
+      "textDe": "Das Kabinett unter Druck setzen",
       "bar": "stability",
       "direction": -1
     },
     {
       "id": "reichstag",
       "text": "Show that the Reichstag can decide",
+      "textDe": "Zeigen, dass der Reichstag entscheiden kann",
       "bar": "parliament",
       "direction": 1
     }
@@ -83,7 +101,8 @@
       },
       "bar": "trust",
       "change": 10,
-      "reason": "The SPD votes as it promised in the campaign."
+      "reason": "The SPD votes as it promised in the campaign.",
+      "reasonDe": "Die SPD stimmt so, wie sie es im Wahlkampf versprochen hat."
     },
     {
       "id": "spd-yes-stability",
@@ -95,7 +114,8 @@
       },
       "bar": "stability",
       "change": -10,
-      "reason": "SPD ministers vote against a decision of their own cabinet."
+      "reason": "SPD ministers vote against a decision of their own cabinet.",
+      "reasonDe": "SPD-Minister stimmen gegen einen Beschluss ihres eigenen Kabinetts."
     },
     {
       "id": "spd-abstain-trust",
@@ -107,7 +127,8 @@
       },
       "bar": "trust",
       "change": -10,
-      "reason": "SPD voters expected a clear vote against the cruiser."
+      "reason": "SPD voters expected a clear vote against the cruiser.",
+      "reasonDe": "Die SPD-Wähler haben eine klare Stimme gegen den Panzerkreuzer erwartet."
     },
     {
       "id": "spd-abstain-unity",
@@ -119,7 +140,8 @@
       },
       "bar": "unity",
       "change": -5,
-      "reason": "The left wing and the ministers of the SPD blame each other."
+      "reason": "The left wing and the ministers of the SPD blame each other.",
+      "reasonDe": "Der linke Flügel und die Minister der SPD geben sich gegenseitig die Schuld."
     },
     {
       "id": "spd-no-trust",
@@ -131,7 +153,8 @@
       },
       "bar": "trust",
       "change": -15,
-      "reason": "The SPD breaks its campaign promise in public."
+      "reason": "The SPD breaks its campaign promise in public.",
+      "reasonDe": "Die SPD bricht öffentlich ihr Wahlversprechen."
     },
     {
       "id": "spd-no-unity",
@@ -143,7 +166,8 @@
       },
       "bar": "unity",
       "change": -15,
-      "reason": "Many SPD members reject the decision of their ministers."
+      "reason": "Many SPD members reject the decision of their ministers.",
+      "reasonDe": "Viele SPD-Mitglieder lehnen die Entscheidung ihrer Minister ab."
     },
     {
       "id": "spd-no-stability",
@@ -155,7 +179,8 @@
       },
       "bar": "stability",
       "change": 10,
-      "reason": "The largest party in the cabinet supports the cabinet's decision."
+      "reason": "The largest party in the cabinet supports the cabinet's decision.",
+      "reasonDe": "Die größte Regierungspartei stützt den Beschluss des Kabinetts."
     },
     {
       "id": "kpd-yes-trust",
@@ -167,7 +192,8 @@
       },
       "bar": "trust",
       "change": 5,
-      "reason": "The KPD repeats its demand to ban armoured cruisers."
+      "reason": "The KPD repeats its demand to ban armoured cruisers.",
+      "reasonDe": "Die KPD bekräftigt ihre Forderung, Panzerkreuzer zu verbieten."
     },
     {
       "id": "kpd-abstain-trust",
@@ -179,7 +205,8 @@
       },
       "bar": "trust",
       "change": -15,
-      "reason": "KPD voters do not understand why their party gives up its own demand."
+      "reason": "KPD voters do not understand why their party gives up its own demand.",
+      "reasonDe": "Die KPD-Wähler verstehen nicht, warum ihre Partei die eigene Forderung aufgibt."
     },
     {
       "id": "kpd-abstain-unity",
@@ -191,7 +218,8 @@
       },
       "bar": "unity",
       "change": -10,
-      "reason": "Members ask whether the party still follows its line."
+      "reason": "Members ask whether the party still follows its line.",
+      "reasonDe": "Mitglieder fragen, ob die Partei noch ihrer Linie folgt."
     },
     {
       "id": "line-unity",
@@ -208,7 +236,8 @@
       },
       "bar": "unity",
       "change": 5,
-      "reason": "The group votes together and follows the party line."
+      "reason": "The group votes together and follows the party line.",
+      "reasonDe": "Die Fraktion stimmt geschlossen und folgt der Parteilinie."
     },
     {
       "id": "centre-no-trust",
@@ -223,7 +252,8 @@
       },
       "bar": "trust",
       "change": 5,
-      "reason": "Voters see that the party keeps to its decision."
+      "reason": "Voters see that the party keeps to its decision.",
+      "reasonDe": "Die Wähler sehen, dass die Partei zu ihrer Entscheidung steht."
     },
     {
       "id": "partner-abstain-stability",
@@ -238,7 +268,8 @@
       },
       "bar": "stability",
       "change": -5,
-      "reason": "A partner in the cabinet no longer defends the cabinet's decision."
+      "reason": "A partner in the cabinet no longer defends the cabinet's decision.",
+      "reasonDe": "Ein Partner im Kabinett verteidigt den Beschluss des Kabinetts nicht mehr."
     },
     {
       "id": "partner-abstain-unity",
@@ -253,7 +284,8 @@
       },
       "bar": "unity",
       "change": -10,
-      "reason": "Part of the group wanted to support the cabinet openly."
+      "reason": "Part of the group wanted to support the cabinet openly.",
+      "reasonDe": "Ein Teil der Fraktion wollte das Kabinett offen unterstützen."
     },
     {
       "id": "bvp-yes-stability",
@@ -265,7 +297,8 @@
       },
       "bar": "stability",
       "change": -10,
-      "reason": "A partner in the cabinet votes against the cabinet's decision."
+      "reason": "A partner in the cabinet votes against the cabinet's decision.",
+      "reasonDe": "Ein Partner im Kabinett stimmt gegen den Beschluss des Kabinetts."
     },
     {
       "id": "bvp-yes-trust",
@@ -277,7 +310,8 @@
       },
       "bar": "trust",
       "change": -10,
-      "reason": "Conservative voters are surprised to see the BVP vote with the SPD and the KPD."
+      "reason": "Conservative voters are surprised to see the BVP vote with the SPD and the KPD.",
+      "reasonDe": "Konservative Wähler sind überrascht, dass die BVP mit SPD und KPD stimmt."
     },
     {
       "id": "dnvp-no-trust",
@@ -289,7 +323,8 @@
       },
       "bar": "trust",
       "change": 5,
-      "reason": "DNVP voters want a stronger navy."
+      "reason": "DNVP voters want a stronger navy.",
+      "reasonDe": "Die DNVP-Wähler wollen eine stärkere Marine."
     },
     {
       "id": "passes-stability",
@@ -298,7 +333,8 @@
       },
       "bar": "stability",
       "change": -20,
-      "reason": "The Reichstag overturns a decision of the cabinet."
+      "reason": "The Reichstag overturns a decision of the cabinet.",
+      "reasonDe": "Der Reichstag hebt einen Beschluss des Kabinetts auf."
     },
     {
       "id": "passes-parliament",
@@ -307,7 +343,8 @@
       },
       "bar": "parliament",
       "change": 10,
-      "reason": "The Reichstag corrects the government by its own majority."
+      "reason": "The Reichstag corrects the government by its own majority.",
+      "reasonDe": "Der Reichstag korrigiert die Regierung mit eigener Mehrheit."
     },
     {
       "id": "fails-stability",
@@ -316,7 +353,8 @@
       },
       "bar": "stability",
       "change": 5,
-      "reason": "The cabinet's decision stands and the government stays in office."
+      "reason": "The cabinet's decision stands and the government stays in office.",
+      "reasonDe": "Der Beschluss des Kabinetts gilt weiter, und die Regierung bleibt im Amt."
     },
     {
       "id": "fails-parliament",
@@ -325,7 +363,8 @@
       },
       "bar": "parliament",
       "change": -5,
-      "reason": "The public sees a Reichstag that argues for weeks and changes nothing."
+      "reason": "The public sees a Reichstag that argues for weeks and changes nothing.",
+      "reasonDe": "Die Öffentlichkeit sieht einen Reichstag, der wochenlang streitet und nichts ändert."
     },
     {
       "id": "kept-cabinet",
@@ -335,7 +374,8 @@
       },
       "bar": "stability",
       "change": 5,
-      "reason": "Partners in the cabinet kept their agreements."
+      "reason": "Partners in the cabinet kept their agreements.",
+      "reasonDe": "Partner im Kabinett haben ihre Absprachen gehalten."
     },
     {
       "id": "kept-unity",
@@ -344,7 +384,8 @@
       },
       "bar": "unity",
       "change": 5,
-      "reason": "The group sees that its leaders can negotiate."
+      "reason": "The group sees that its leaders can negotiate.",
+      "reasonDe": "Die Fraktion sieht, dass ihre Führung verhandeln kann."
     },
     {
       "id": "broken-unity",
@@ -353,7 +394,8 @@
       },
       "bar": "unity",
       "change": -5,
-      "reason": "The group asks why an agreement was not kept."
+      "reason": "The group asks why an agreement was not kept.",
+      "reasonDe": "Die Fraktion fragt, warum eine Absprache nicht gehalten wurde."
     },
     {
       "id": "broken-cabinet",
@@ -363,36 +405,51 @@
       },
       "bar": "stability",
       "change": -10,
-      "reason": "Partners in the cabinet trust each other less."
+      "reason": "Partners in the cabinet trust each other less.",
+      "reasonDe": "Partner im Kabinett vertrauen einander weniger."
     }
   ],
   "evaluation": [
     {
       "id": "pressures",
       "question": "Which pressures on real deputies were missing here?",
+      "questionDe": "Welcher Druck auf die echten Abgeordneten hat hier gefehlt?",
       "prompts": [
         "street violence",
         "mass unemployment",
         "threats",
         "party members",
         "Hindenburg's aims"
+      ],
+      "promptsDe": [
+        "Straßengewalt",
+        "Massenarbeitslosigkeit",
+        "Drohungen",
+        "Parteimitglieder",
+        "Hindenburgs Ziele"
       ]
     },
     {
       "id": "hindsight",
       "question": "What did you know that people at the time could not know?",
-      "prompts": []
+      "questionDe": "Was habt ihr gewusst, was die Menschen damals nicht wissen konnten?",
+      "prompts": [],
+      "promptsDe": []
     },
     {
       "id": "rule",
       "question": "Pick one consequence rule. Do you find it convincing? Why?",
+      "questionDe": "Wählt eine Regel für die Folgen aus. Überzeugt sie euch? Warum?",
       "prompts": [],
+      "promptsDe": [],
       "pickRule": true
     },
     {
       "id": "limits",
       "question": "What could your choice not have changed?",
-      "prompts": []
+      "questionDe": "Was hätte eure Entscheidung nicht ändern können?",
+      "prompts": [],
+      "promptsDe": []
     }
   ]
 }

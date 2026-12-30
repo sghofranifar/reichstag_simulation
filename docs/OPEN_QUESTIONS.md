@@ -26,8 +26,15 @@
 ## Decisions
 
 - Decided by the teacher: a student group plays the DNVP. The party was antisemitic and campaigned with the NSDAP in 1929. The extract chosen here contains no antisemitism.
+- No group plays the NSDAP. This rule comes from the build brief ("Students never write or perform Nazi speeches").
+  - For the rule: a speech in the role would repeat propaganda in class, some students could be hurt by it or enjoy it, and with 12 of 491 seats in 1928 the group would have little to negotiate.
+  - Against the rule: students may ask why this party is missing, its appeal to voters stays unexplained, and the DNVP, which was also antisemitic, is played by a group. In July 1932 the NSDAP is the largest party, so the gap becomes much larger.
+  - What the app does now: it shows the seats of the NSDAP and casts its votes as printed in the roll call.
+  - Still open: an info box about the NSDAP written from the outside and based on sources, or a task in which every group analyses its strategy.
 - Should the BVP be a student group or be played by the app? It had 16 seats.
 - Decided by the teacher: the app gets a 3D chamber already now. Build steps 2 and 3 were done together for the first round.
+
+- The German word Protokoll is called "minutes" in English. "Protocol" would be a false friend, and "Reichstag minutes" is the usual term for the Reichstagsprotokolle.
 
 ## Please check in round 1 (cruiser vote)
 

@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weimar Reichstag</title>
-  <meta name="claude:search" content="A 3D classroom simulation of the Weimar Reichstag in 1928. Groups choose a party, negotiate, give a short speech and vote on the armoured cruiser while 491 wooden figures raise their cards. Consequence bars, a comparison with the real roll call and a written evaluation follow. There is also a flat seating plan.">
+  <meta name="claude:search" content="A 3D classroom simulation of the Weimar Reichstag in 1928. Groups choose a party, negotiate, give a short speech and vote on the armoured cruiser while 491 wooden figures raise their cards. Consequence bars, a comparison with the real roll call and a written evaluation follow. A German and English switch, a guide with questions and answers, minutes of every step and a flat seating plan are included.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- The two pictures of the chamber. Only one is visible at a time. -->
   <canvas id="stage" aria-hidden="true"></canvas>
-  <div id="plan" hidden><svg role="img" aria-label="Seating plan of the Reichstag"></svg></div>
+  <div id="plan" hidden><svg role="img"></svg></div>
   <div id="plates"></div>
 
   <header id="top">
+    <button id="guide-button" type="button"></button>
     <p id="brand">Reichstag <span>1928</span></p>
-    <ol id="steps" aria-label="Phases of this round"></ol>
+    <ol id="steps"></ol>
     <div id="tools">
-      <button id="view-button" type="button"></button>
-      <button id="quality-button" type="button"></button>
+      <div class="lang" role="group"><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+      <button id="minutes-button" type="button"></button>
+      <button id="options-button" type="button"></button>
     </div>
   </header>
 
@@ -26,11 +28,13 @@
     <section id="start" aria-labelledby="start-title"></section>
     <section id="panel" aria-live="polite" hidden></section>
     <section id="caption" aria-live="polite" hidden></section>
-    <section id="counter" aria-label="Seats and votes" hidden></section>
+    <section id="counter" hidden></section>
   </main>
 
   <dialog id="pop" aria-labelledby="pop-title"></dialog>
-  <p id="loading" role="status">Building the chamber</p>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="print"></div>
+  <p id="loading" role="status">Der Saal wird aufgebaut / Building the chamber</p>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

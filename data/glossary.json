@@ -1,40 +1,49 @@
 {
-  "_help": "German terms that students can tap. In any text, write [[Term]] to make it tappable. The word in the brackets must match a key below.",
+  "_help": "German terms that students can tap. In any text, write [[Term]] to make it tappable. The word in the brackets must match a key below. In German texts you can write [[Term|other form]] when the grammar needs another ending.",
   "terms": {
     "Panzerkreuzer A": {
       "text": "An armoured warship for the navy. Its military value was doubtful, and it was very expensive.",
+      "textDe": "Ein gepanzertes Kriegsschiff für die Marine. Sein militärischer Wert war fraglich, und es war sehr teuer.",
       "source": "lemo-cruiser"
     },
     "Große Koalition": {
       "text": "A government of the SPD together with middle-class parties, including the DVP. Müller's cabinet of 1928 to 1930 is an example.",
+      "textDe": "Eine Regierung der SPD mit bürgerlichen Parteien bis hin zur DVP. Ein Beispiel ist das Kabinett Müller von 1928 bis 1930.",
       "source": "bpb-1924"
     },
     "Bürgerblock": {
       "text": "A government of middle-class and right-wing parties without the SPD: Zentrum, BVP, DVP and DNVP.",
+      "textDe": "Eine Regierung bürgerlicher und rechter Parteien ohne die SPD: Zentrum, BVP, DVP und DNVP.",
       "source": "bpb-1924"
     },
     "Fraktionszwang": {
       "text": "Pressure on deputies to vote with their own parliamentary group. In November 1928 it forced SPD ministers to vote against the decision of their own cabinet.",
+      "textDe": "Druck auf die Abgeordneten, mit der eigenen Fraktion zu stimmen. Im November 1928 mussten SPD-Minister deshalb gegen den Beschluss ihres eigenen Kabinetts stimmen.",
       "source": "lemo-cruiser"
     },
     "Arbeitslosenversicherung": {
       "text": "Unemployment insurance, introduced in 1927. Employers and employees each paid half of the contributions.",
+      "textDe": "1927 eingeführte Versicherung gegen Arbeitslosigkeit. Arbeitgeber und Arbeitnehmer zahlten je die Hälfte der Beiträge.",
       "source": "bpb-1924"
     },
     "Young-Plan": {
       "text": "A new plan for German reparations, named after the American expert Owen Young and presented in 1929. It lowered the yearly payments, which were to run until 1988.",
+      "textDe": "Ein neuer Plan für die deutschen Reparationen, benannt nach dem amerikanischen Fachmann Owen Young und 1929 vorgelegt. Er senkte die jährlichen Zahlungen, die bis 1988 laufen sollten.",
       "source": "lemo-young"
     },
     "Volksbegehren": {
       "text": "A petition for a referendum. If enough voters sign, a [[Volksentscheid]] can follow.",
+      "textDe": "Ein Antrag auf einen [[Volksentscheid]]. Wenn genug Wähler unterschreiben, kann der Volksentscheid folgen.",
       "source": "lemo-cruiser"
     },
     "Volksentscheid": {
       "text": "A referendum: the voters decide on a law directly.",
+      "textDe": "Eine Volksabstimmung: Die Wähler entscheiden direkt über ein Gesetz.",
       "source": "lemo-constitution"
     },
     "Mittelstand": {
       "text": "The middle class of small business owners, craftsmen and property owners.",
+      "textDe": "Die Mittelschicht der kleinen Unternehmer, Handwerker und Hausbesitzer.",
       "source": "lemo-wp"
     }
   }

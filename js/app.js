@@ -1,6 +1,7 @@
-// The course of the round: phases, buttons, texts. The pictures are in chamber3d.js and chamber2d.js,
-// the game logic is in rules.js, and all historical content is in the files in /data.
-import { session, rules, parties, party, election, result, sources, terms, safe, rich, value, footnotes, sourceLink, VOTE_WORDS, VOTE_SIGNS } from "./text.js";
+// The course of the round: phases, buttons, panels. The pictures are in chamber3d.js and chamber2d.js,
+// the game logic is in rules.js, the minutes in minutes.js, and all texts are in the files in /data.
+import { session, rules, guide, parties, party, election, result, sources, terms, safe, rich, value, percent, footnotes, sourceLink, VOTE_SIGNS, t, tr, lang, setLang, shortName, longDate } from "./text.js";
+import * as minutes from "./minutes.js";
 import { layoutSeats } from "./seats.js";
 import { allowedVotes, countVotes, consequences, VOTES } from "./rules.js";
 import { createPlan } from "./chamber2d.js";
@@ -13,36 +14,39 @@ const seats = Object.fromEntries(election.results.map((r) => [r.party, r.seats])
 const majority = Math.floor(election.totalSeats / 2) + 1;
 const layout = layoutSeats(election.results);
 const colours = Object.fromEntries(parties.map((p) => [p.id, p.colour]));
-const names = Object.fromEntries(parties.map((p) => [p.id, p.short]));
 
 // ---- What this iPad remembers. Stored only on this device, without names. ----
 const KEY = "reichstag-1928-round1";
-const fresh = () => ({ party: null, phase: "start", goal: null, deals: {}, speech: "", votes: {}, answers: {}, flat: false, low: false });
+const fresh = () => ({ party: null, phase: "start", goal: null, deals: {}, speech: "", votes: {}, answers: {}, log: null, flat: false, low: false });
 let state = fresh();
 try { state = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; } catch { /* storage is switched off: play without saving */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* see above */ } };
 
-const PHASES = [["chamber", "Party"], ["situation", "Situation"], ["talks", "Talks"], ["speech", "Speech"], ["vote", "Vote"], ["effects", "Effects"], ["history", "History"], ["evaluation", "Evaluation"]];
-const known = ["start", "done", ...PHASES.map(([id]) => id)];
+const PHASES = ["chamber", "situation", "talks", "speech", "vote", "effects", "history", "evaluation"];
+const AFTER_VOTE = PHASES.indexOf("effects");
+const known = ["start", "done", ...PHASES];
 if (!known.includes(state.phase) || (state.phase !== "start" && !groups.includes(state.party))) state = fresh();
+if (state.party && !minutes.find(state.log)) state.log = minutes.begin(round.id, state.party);
+const log = (entry) => minutes.add(state.log, entry);
 
 // ---- The two pictures of the chamber ----
-const plan = createPlan(document.querySelector("#plan svg"), layout, colours, names, (id) => openPeek(id));
+const plan = createPlan(document.querySelector("#plan svg"), layout, colours, shortName, (id) => openPeek(id));
 let chamber = null; // stays empty if this device cannot draw 3D
 const both = (action) => { action(plan); if (chamber) action(chamber); };
 
 for (const b of layout.blocks) {
   const plate = document.createElement("button");
   plate.className = "plate"; plate.dataset.plate = b.party; plate.style.setProperty("--c", colours[b.party]);
-  plate.innerHTML = `<i></i><b>${safe(names[b.party])}</b><span>${b.seats}</span>`;
+  plate.innerHTML = `<i></i><b></b><span>${b.seats}</span>`;
   $("plates").append(plate);
 }
 const plates = [...document.querySelectorAll(".plate")];
 
 // Puts the name plates above their blocks and pushes them up where they would overlap.
 function placePlates() {
-  const placed = [], css = getComputedStyle($("panel")), side = innerWidth >= 900 && !$("panel").hidden;
-  const w = side ? innerWidth - parseFloat(css.width) - 24 : innerWidth, bottom = side || $("panel").hidden ? innerHeight : innerHeight * 0.4;
+  const placed = [], css = getComputedStyle($("panel")), review = document.body.classList.contains("review");
+  const side = innerWidth >= 900 && !$("panel").hidden && !review;
+  const w = side ? innerWidth - parseFloat(css.width) - 24 : innerWidth, bottom = side || review || $("panel").hidden ? innerHeight : innerHeight * 0.4;
   const list = plates.map((el) => ({ el, ...chamber.screenPoint(el.dataset.plate), w: el.offsetWidth + 8, h: el.offsetHeight + 6 }))
     .sort((a, b) => b.w - a.w || a.x - b.x);
   for (const p of list) {
@@ -72,41 +76,42 @@ function drawCounter(title, parts, total, line, text) {
 }
 const showSeats = (chosen) => {
   const sum = chosen.reduce((n, p) => n + seats[p], 0);
-  drawCounter(`${sum} seats`, layout.blocks.filter((b) => chosen.includes(b.party)).map((b) => ({ id: b.party, n: b.seats, label: names[b.party], colour: colours[b.party] })),
-    election.totalSeats, majority, sum >= majority ? `More than half of all ${election.totalSeats} seats` : `${majority - sum} more for half of the house`);
+  drawCounter(t("nSeats", { n: sum }), layout.blocks.filter((b) => chosen.includes(b.party)).map((b) => ({ id: b.party, n: b.seats, label: shortName(b.party), colour: colours[b.party] })),
+    election.totalSeats, majority, sum >= majority ? t("half", { n: election.totalSeats }) : t("missingSeats", { n: majority - sum }));
 };
-const showTotals = (t, sum) => drawCounter(`${t.yes} yes, ${t.no} no, ${t.abstain} abstentions`,
-  VOTES.filter((v) => t[v]).sort((a, b) => "yan".indexOf(a[0]) - "yan".indexOf(b[0])).map((v) => ({ id: v, n: t[v], label: `${VOTE_SIGNS[v]} ${t[v]}`, kind: v })),
-  sum, 0, t.yes > t.no ? "The motion passes" : "The motion fails");
+const showTotals = (n, sum) => drawCounter(t("totals", n),
+  VOTES.filter((v) => n[v]).sort((a, b) => "yan".indexOf(a[0]) - "yan".indexOf(b[0])).map((v) => ({ id: v, n: n[v], label: `${VOTE_SIGNS[v]} ${n[v]}`, kind: v })),
+  sum, 0, t(n.yes > n.no ? "passes" : "fails"));
 
 // ---- Building blocks for the panel ----
-const chip = (id) => `<span class="chip" style="--c:${colours[id]}">${safe(names[id])}</span>`;
+const chip = (id) => `<span class="chip" style="--c:${colours[id]}">${safe(shortName(id))}</span>`;
 const next = (label, id = "next") => `<button class="go" id="${id}" type="button">${label}</button>`;
 const facts = (heading, list, notes, kind = "") => `<section class="facts ${kind}"><h3>${heading}</h3><ul>${list.map((f) =>
-  `<li>${rich(f.text)}${notes.mark(f.source)}${f.inferred ? ' <em class="ours">our interpretation</em>' : ""}</li>`).join("")}</ul></section>`;
+  `<li>${rich(tr(f))}${notes.mark(f.source)}${f.inferred ? ` <em class="ours">${t("interpretation")}</em>` : ""}</li>`).join("")}</ul></section>`;
 
 function infoBox(id) {
-  const p = party[id], box = session.infoBoxes[id], r = result[id], notes = footnotes();
-  const head = `<header class="party-head" style="--c:${p.colour}"><h2>${safe(p.short)}</h2><p>${safe(p.nameEn)}<br><span lang="de">${safe(p.nameDe)}</span></p>
-    <dl><div><dt>Seats</dt><dd>${value(r.seats)}${notes.mark(r.source ?? election.source)}</dd></div><div><dt>Vote</dt><dd>${value(r.votePercent, "%")}</dd></div></dl></header>`;
-  if (!box) return `${head}<p>The app plays this party. It has no info box.</p>${notes.list()}`;
+  const p = party[id], box = session.infoBoxes[id], r = result[id], notes = footnotes(), de = lang === "de";
+  const head = `<header class="party-head" style="--c:${p.colour}"><h2>${safe(shortName(id))}</h2><p><span lang="${de ? "de" : "en"}">${safe(de ? p.nameDe : p.nameEn)}</span><br><span lang="${de ? "en" : "de"}">${safe(de ? p.nameEn : p.nameDe)}</span></p>
+    <dl><div><dt>${t("seatsLabel")}</dt><dd>${value(r.seats)}${notes.mark(r.source ?? election.source)}</dd></div><div><dt>${t("voteShare")}</dt><dd>${percent(r.votePercent)}</dd></div></dl></header>`;
+  if (!box) return `${head}<p>${p.note ? safe(tr(p, "note")) : ""}</p><p>${t("noBox")}</p>${notes.list()}`;
+  const english = `<p lang="en">${rich(box.extract.translation)}</p>`;
   return `${head}
-    ${facts("Red lines", box.redLines, notes, "red")}${facts("Open to negotiation", box.negotiable, notes, "open")}
-    ${facts("Priorities", box.priorities, notes)}${facts("Possible partners", box.partners, notes)}
-    ${facts("Programme", box.programme, notes)}${facts("Voters", box.voters, notes)}
-    <figure><blockquote lang="de">${rich(box.extract.original)}</blockquote><p>${rich(box.extract.translation)}</p>
-    <figcaption>${rich(box.extract.origin)}${notes.mark(box.extract.source)}</figcaption></figure>${notes.list()}`;
+    ${facts(t("redLines"), box.redLines, notes, "red")}${facts(t("negotiable"), box.negotiable, notes, "open")}
+    ${["priorities", "partners", "programme", "voters"].map((k) => facts(t(k), box[k], notes)).join("")}
+    <figure><blockquote lang="de">${rich(box.extract.original)}</blockquote>${de ? `<details class="sources"><summary>${t("translation")}</summary>${english}</details>` : english}
+    <figcaption>${rich(tr(box.extract, "origin"))}${notes.mark(box.extract.source)}</figcaption></figure>${notes.list()}`;
 }
 
-const voteButtons = (id) => `<div class="votes" role="group" aria-label="Vote of ${safe(names[id])}">${["yes", "abstain", "no"].map((v) => {
+const voteButtons = (id) => `<div class="votes" role="group" aria-label="${safe(t("voteOf", { party: shortName(id) }))}">${["yes", "abstain", "no"].map((v) => {
   const ok = allowedVotes(round, id).includes(v);
-  return `<button type="button" class="${v}" data-vote="${v}" data-of="${id}" aria-pressed="${state.votes[id] === v}" ${ok ? "" : 'disabled title="Against the party line"'}>${VOTE_SIGNS[v]} ${VOTE_WORDS[v]}</button>`;
+  return `<button type="button" class="${v}" data-vote="${v}" data-of="${id}" aria-pressed="${state.votes[id] === v}" ${ok ? "" : `disabled title="${t("againstLine")}"`}>${VOTE_SIGNS[v]} ${t(v)}</button>`;
 }).join("")}</div>`;
 
 const outcome = () => countVotes(round, seats, state.votes);
 const deals = () => Object.entries(state.deals).filter(([, vote]) => vote).map(([partner, vote]) => ({ partner, vote }));
 const effects = () => consequences(rules, round, state.party, state.votes, outcome().result, deals());
-const wordCount = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+const wordCount = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0);
+const ruleOf = (id) => rules.rules.find((r) => r.id === id);
 const historySplit = Object.fromEntries(Object.entries(round.history.votes).map(([id, v]) => [id, v]));
 
 // Moves the camera. It waits one moment, until the panel and the counter have their final size.
@@ -114,95 +119,97 @@ let flown = null;
 function fly(...view) { flown = view; requestAnimationFrame(() => { updateInsets(); chamber?.flyTo(...flown); }); }
 
 // ---- The phases. Each one fills the panel and tells the chamber what to show. ----
+const PROMISE = { yes: "willYes", no: "willNo", abstain: "willAbstain" }, MAY = { yes: "voteYes", no: "voteNo", abstain: "voteAbstain" };
+const signed = (n) => `${n > 0 ? "+" : "−"}${Math.abs(n)}`;
 const screens = {
   chamber() {
     both((c) => { c.clearVotes(); c.highlight([state.party]); }); fly("party", state.party);
     showSeats([state.party]);
-    return `<p class="lead">You speak for this party. Read your box, then tap another party in the chamber to read theirs.</p>${infoBox(state.party)}${next("Hear the situation")}`;
+    return `<p class="lead">${t("chamberLead")}</p>${infoBox(state.party)}${next(t("toSituation"))}`;
   },
   situation() {
-    both((c) => c.highlight()); fly("overview"); $("counter").hidden = true;
+    both((c) => { c.clearVotes(); c.highlight(); }); fly("overview"); $("counter").hidden = true;
     const notes = footnotes();
-    return `<h2>${safe(round.title)}</h2><p class="date">${new Date(`${round.date}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-      <ul class="story">${round.situation.map((f) => `<li>${rich(f.text)}${notes.mark(f.source)}</li>`).join("")}</ul>
-      <p class="motion"><b>The motion</b>${rich(round.motion)}${notes.mark(round.motionSource)}</p>
-      <h3>What is your goal in this round?</h3>
-      <div class="choices">${rules.goals.map((g) => `<button type="button" data-goal="${g.id}" aria-pressed="${state.goal === g.id}">${safe(g.text)}</button>`).join("")}</div>
-      ${notes.list()}${next("Start the talks")}`;
+    return `<h2>${safe(tr(round, "title"))}</h2><p class="date">${longDate(round.date)}</p>
+      <ul class="story">${round.situation.map((f) => `<li>${rich(tr(f))}${notes.mark(f.source)}</li>`).join("")}</ul>
+      <p class="motion"><b>${t("motion")}</b>${rich(tr(round, "motion"))}${notes.mark(round.motionSource)}</p>
+      <h3>${t("goalQuestion")}</h3>
+      <div class="choices">${rules.goals.map((g) => `<button type="button" data-goal="${g.id}" aria-pressed="${state.goal === g.id}">${safe(tr(g))}</button>`).join("")}</div>
+      ${notes.list()}${next(t("toTalks"))}`;
   },
   talks() {
     fly("overview"); showDeals();
-    return `<h2>Talks</h2><p class="lead">Leave your seats and talk to the other groups. The motion needs more yes votes than no votes. Abstentions count for neither side.</p>
-      <p class="own">${chip(state.party)} can vote: ${allowedVotes(round, state.party).map((v) => `<b>${VOTE_WORDS[v].toLowerCase()}</b>`).join(" or ")}. <small>${safe(round.positions[state.party].reason)}</small></p>
-      <h3>What did the others promise you?</h3>
-      <div class="deals">${groups.filter((p) => p !== state.party).map((p) => `<div>${chip(p)}<span class="n">${seats[p]} seats</span>
-        <select data-deal="${p}" aria-label="Agreement with ${safe(names[p])}"><option value="">No agreement</option>${allowedVotes(round, p).map((v) =>
-          `<option value="${v}" ${state.deals[p] === v ? "selected" : ""}>will vote ${VOTE_WORDS[v].toLowerCase()}</option>`).join("")}</select></div>`).join("")}</div>
-      ${next("Go to the speech")}`;
+    return `<h2>${t("talks")}</h2><p class="lead">${t("talksLead")}</p>
+      <p class="own">${chip(state.party)} ${t("canVote", { party: "" }).trim()} ${allowedVotes(round, state.party).map((v) => `<b>${t(MAY[v])}</b>`).join(` ${t("or")} `)}. <small>${safe(tr(round.positions[state.party], "reason"))}</small></p>
+      <h3>${t("promised")}</h3>
+      <div class="deals">${groups.filter((p) => p !== state.party).map((p) => `<div>${chip(p)}<span class="n">${t("nSeats", { n: seats[p] })}</span>
+        <select data-deal="${p}" aria-label="${safe(t("dealWith", { party: shortName(p) }))}"><option value="">${t("noDeal")}</option>${allowedVotes(round, p).map((v) =>
+          `<option value="${v}" ${state.deals[p] === v ? "selected" : ""}>${t(PROMISE[v])}</option>`).join("")}</select></div>`).join("")}</div>
+      ${next(t("toSpeech"))}`;
   },
   speech() {
     both((c) => { c.clearVotes(); c.highlight([state.party]); }); fly("speaker"); chamber?.speaker(colours[state.party]); $("counter").hidden = true;
-    const note = round.speechNotes[state.party];
-    return `<h2>Your speech</h2><p class="lead">Write 60 to 100 words for your party. Say how you will vote and give one reason from your info box.</p>
+    const note = tr(round, "speechNotes")[state.party];
+    return `<h2>${t("speechTitle")}</h2><p class="lead">${t("speechLead")}</p>
       ${note ? `<p class="rule">${safe(note)}</p>` : ""}
-      <div class="starters">${round.speechStarters.map((s) => `<button type="button" data-starter="${safe(s)}">${safe(s)}</button>`).join("")}</div>
-      <label for="speech">Speech</label><textarea id="speech" rows="8">${safe(state.speech)}</textarea><p id="words" class="small"></p>
-      <button class="second" id="deliver" type="button">Show it in the chamber</button>${next("Go to the vote")}`;
+      <div class="starters">${tr(round, "speechStarters").map((s) => `<button type="button" data-starter="${safe(s)}">${safe(s)}</button>`).join("")}</div>
+      <label for="speech">${t("speech")}</label><textarea id="speech" rows="8">${safe(state.speech)}</textarea><p id="words" class="small"></p>
+      <button class="second" id="deliver" type="button">${t("deliver")}</button>${next(t("toVote"))}`;
   },
   vote() {
     both((c) => { c.clearVotes(); c.highlight(); }); fly("vote"); $("counter").hidden = true;
-    return `<h2>The vote</h2><p class="motion">${rich(round.motion)}</p><h3>Your vote</h3>
+    return `<h2>${t("voteTitle")}</h2><p class="motion">${rich(tr(round, "motion"))}</p><h3>${t("yourVote")}</h3>
       <div class="ballot">${chip(state.party)}${voteButtons(state.party)}</div>
-      <h3>Ask the other groups and enter their votes</h3>
+      <h3>${t("othersVote")}</h3>
       ${groups.filter((p) => p !== state.party).map((p) => `<div class="ballot">${chip(p)}${voteButtons(p)}</div>`).join("")}
-      <button class="second" id="fill" type="button">Fill open entries with the party line</button>
-      <p class="small">A greyed button would break the party line. The app votes for WP, NSDAP and the small parties.</p>${next("Call the vote", "call")}`;
+      <button class="second" id="fill" type="button">${t("fill")}</button>
+      <p class="small">${t("voteNote")}</p>${next(t("call"), "call")}`;
   },
   effects() {
     const o = outcome(), e = effects(), goal = rules.goals.find((g) => g.id === state.goal), bar = e.bars[goal?.bar];
     both((c) => { c.highlight(); c.showVotes(o.perParty); }); fly("vote"); showTotals(o.totals, election.totalSeats);
     const way = bar ? Math.sign(bar.after - bar.before) * goal.direction : 0;
-    return `<h2>${o.result === "passes" ? "The motion passes" : "The motion fails"}</h2><p class="lead">${o.totals.yes} yes, ${o.totals.no} no, ${o.totals.abstain} abstentions.</p>
-      ${goal ? `<p class="own">Your goal: <b>${safe(goal.text)}</b>. The bar moved ${way > 0 ? "towards" : way < 0 ? "away from" : "neither towards nor away from"} it.</p>` : ""}
+    return `<h2>${t(o.result)}</h2><p class="lead">${t("totals", o.totals)}.</p>
+      ${goal ? `<p class="own">${t("yourGoal")} <b>${safe(tr(goal))}</b>. ${t(way > 0 ? "goalTowards" : way < 0 ? "goalAway" : "goalSame")}</p>` : ""}
       ${Object.entries(rules.bars).map(([id, b]) => {
         const v = e.bars[id], own = e.steps.filter((s) => s.bar === id), d = v.after - v.before;
-        return `<section class="bar"><h3>${safe(b.name)}${b.scope === "party" ? ` <small>${safe(names[state.party])}</small>` : ""}<span>${v.before} → <b>${v.after}</b></span></h3>
-          <div class="meter ${d < 0 ? "down" : "up"}" style="--from:${v.before}%;--to:${v.after}%"><i></i></div><p class="ends"><span>${safe(b.low)}</span><span>${safe(b.high)}</span></p>
-          <ul>${own.length ? own.map((s) => `<li><b>${s.change > 0 ? "+" : "−"}${Math.abs(s.change)}</b><span>${safe(s.reason)}${s.party && s.party !== state.party ? ` <small>(${safe(names[s.party])})</small>` : ""}</span></li>`).join("") : "<li><b>0</b><span>No rule applies here.</span></li>"}</ul></section>`;
+        return `<section class="bar"><h3>${safe(tr(b, "name"))}${b.scope === "party" ? ` <small>${safe(shortName(state.party))}</small>` : ""}<span>${v.before} → <b>${v.after}</b></span></h3>
+          <div class="meter ${d < 0 ? "down" : "up"}" style="--from:${v.before}%;--to:${v.after}%"><i></i></div><p class="ends"><span>${safe(tr(b, "low"))}</span><span>${safe(tr(b, "high"))}</span></p>
+          <ul>${own.length ? own.map((s) => `<li><b>${signed(s.change)}</b><span>${safe(tr(ruleOf(s.rule), "reason"))}${s.party && s.party !== state.party ? ` <small>(${safe(shortName(s.party))})</small>` : ""}</span></li>`).join("") : `<li><b>0</b><span>${t("noRule")}</span></li>`}</ul></section>`;
       }).join("")}
-      <p class="rule">${safe(rules.label)}. You can question every rule in the evaluation.</p>${next("Compare with history")}`;
+      <p class="rule">${safe(tr(rules, "label"))}. ${t("ruleNote")}</p>${next(t("toHistory"))}`;
   },
   history() {
     both((c) => { c.highlight(); c.showVotes(historySplit); }); fly("vote");
     const h = round.history, sum = h.totals.yes + h.totals.no + h.totals.abstain, notes = footnotes(), mine = outcome();
     showTotals(h.totals, sum);
     const word = (v) => VOTES.filter((x) => v[x]).map((x) => `${v[x]} ${VOTE_SIGNS[x]}`).join(", ");
-    return `<h2>What really happened</h2><p class="lead">The chamber now shows the real vote of 16 November 1928. Deputies without a card did not take part.</p>
-      <ul class="story">${h.facts.map((f) => `<li>${rich(f.text)}${notes.mark(f.source)}</li>`).join("")}</ul>
-      <table><thead><tr><th scope="col">Party</th><th scope="col">Your vote</th><th scope="col">1928${notes.mark(h.source)}</th></tr></thead><tbody>${layout.blocks.map((b) =>
+    return `<h2>${t("historyTitle")}</h2><p class="lead">${t("historyLead", { date: longDate(round.date) })}</p>
+      <ul class="story">${h.facts.map((f) => `<li>${rich(tr(f))}${notes.mark(f.source)}</li>`).join("")}</ul>
+      <table><thead><tr><th scope="col">${t("chamber")}</th><th scope="col">${t("yourVote")}</th><th scope="col">1928${notes.mark(h.source)}</th></tr></thead><tbody>${layout.blocks.map((b) =>
         `<tr><th scope="row">${chip(b.party)}</th><td>${word(mine.perParty[b.party])}</td><td>${word(h.votes[b.party])}</td></tr>`).join("")}
-        <tr class="sum"><th scope="row">Result</th><td>${mine.result}</td><td>fails</td></tr></tbody></table>
-      <p class="small">✓ yes, ✕ no, – abstain</p>
-      <button class="second" id="replay" type="button">Play the real vote again</button>
-      <details class="sources"><summary>What came next, up to March 1930</summary><ol class="events">${session.events.filter((x) => x.date > round.date).map((x) => `<li><b>${safe(x.date)}</b> ${rich(x.text)}${notes.mark(x.source)}</li>`).join("")}</ol></details>
-      ${notes.list()}${next("Go to the evaluation")}`;
+        <tr class="sum"><th scope="row">${t("result")}</th><td>${t(`${mine.result}Short`)}</td><td>${t(h.totals.yes > h.totals.no ? "passesShort" : "failsShort")}</td></tr></tbody></table>
+      <p class="small">${t("legend")}</p>
+      <button class="second" id="replay" type="button">${t("replay")}</button>
+      <details class="sources"><summary>${t("later")}</summary><ol class="events">${session.events.filter((x) => x.date > round.date).map((x) => `<li><b>${longDate(x.date)}</b> ${rich(tr(x))}${notes.mark(x.source)}</li>`).join("")}</ol></details>
+      ${notes.list()}${next(t("toEvaluation"))}`;
   },
   evaluation() {
     both((c) => { c.clearVotes(); c.highlight(); }); fly("intro"); $("counter").hidden = true;
-    const used = [...new Set(effects().steps.map((s) => s.rule))].map((id) => rules.rules.find((r) => r.id === id));
-    return `<h2>Why is parliament not a game?</h2><p class="lead">Answer in full sentences. Your answers stay on this iPad.</p>
-      ${rules.evaluation.map((q, i) => `<div class="question"><label for="q-${q.id}">${i + 1}. ${safe(q.question)}</label>
-        ${q.prompts.length ? `<p class="small">Think about: ${q.prompts.map(safe).join(", ")}</p>` : ""}
-        ${q.pickRule ? `<select id="pick" aria-label="Consequence rule"><option value="">Choose a rule from your round</option>${used.map((r) => `<option value="${r.id}" ${state.answers.pick === r.id ? "selected" : ""}>${safe(rules.bars[r.bar].name)} ${r.change > 0 ? "+" : "−"}${Math.abs(r.change)}: ${safe(r.reason)}</option>`).join("")}</select>` : ""}
+    const used = [...new Set(effects().steps.map((s) => s.rule))].map(ruleOf);
+    return `<h2>${t("evaluationTitle")}</h2><p class="lead">${t("evaluationLead")}</p>
+      ${rules.evaluation.map((q, i) => `<div class="question"><label for="q-${q.id}">${i + 1}. ${safe(tr(q, "question"))}</label>
+        ${q.prompts.length ? `<p class="small">${t("think")} ${tr(q, "prompts").map(safe).join(", ")}</p>` : ""}
+        ${q.pickRule ? `<select id="pick" aria-label="${t("ruleLabel")}"><option value="">${t("chooseRule")}</option>${used.map((r) => `<option value="${r.id}" ${state.answers.pick === r.id ? "selected" : ""}>${safe(tr(rules.bars[r.bar], "name"))} ${signed(r.change)}: ${safe(tr(r, "reason"))}</option>`).join("")}</select>` : ""}
         <textarea id="q-${q.id}" data-answer="${q.id}" rows="4">${safe(state.answers[q.id] ?? "")}</textarea></div>`).join("")}
-      <button class="second" id="copy" type="button">Copy our speech and answers</button>${next("Finish round 1")}`;
+      ${next(t("finish"))}`;
   },
   done() {
-    both((c) => { c.clearVotes(); c.highlight(); }); fly("overview"); showSeats([]); $("counter").hidden = true;
-    return `<h2>Round 1 is finished</h2><p class="lead">More rounds for session 1 are still to be built.</p>
-      <button class="second" id="copy" type="button">Copy our speech and answers</button>
-      <button class="second" id="back" type="button">Back to the evaluation</button>${next("Start again with a new group", "reset")}
-      <p class="small">Starting again deletes the speech and the answers on this iPad.</p>`;
+    both((c) => { c.clearVotes(); c.highlight(); }); fly("overview"); $("counter").hidden = true;
+    return `<h2>${t("doneTitle")}</h2><p class="lead">${t("doneLead")}</p>
+      <button class="second" id="minutes-button-2" type="button">${t("minutes")}</button>
+      <button class="second" id="back" type="button">${t("backToEvaluation")}</button>${next(t("reset"), "reset")}
+      <p class="small">${t("resetNote")}</p>`;
   }
 };
 
@@ -214,57 +221,142 @@ function showDeals() {
 
 // What still has to be done before the next phase? An empty text means: nothing.
 function missingStep() {
-  if (state.phase === "situation" && !state.goal) return "Choose a goal first.";
-  if (state.phase === "speech" && wordCount(state.speech) < 20) return "Write at least 20 words first.";
-  if (state.phase === "vote" && groups.some((p) => !state.votes[p])) return "Some votes are still open.";
-  if (state.phase === "evaluation" && (!state.answers.pick || rules.evaluation.some((q) => wordCount(state.answers[q.id] ?? "") < 5))) return "Answer all four questions and choose a rule first.";
+  if (state.phase === "situation" && !state.goal) return t("needGoal");
+  if (state.phase === "speech" && wordCount(state.speech) < 20) return t("needWords");
+  if (state.phase === "vote" && groups.some((p) => !state.votes[p])) return t("needVotes");
+  if (state.phase === "evaluation" && (!state.answers.pick || rules.evaluation.some((q) => wordCount(state.answers[q.id] ?? "") < 5))) return t("needAnswers");
   return "";
 }
+
+// Writes into the minutes what a group has finished when it leaves a phase
+function logPhase() {
+  const once = (type, entry) => { const old = minutes.last(state.log, type); if (!old || Object.entries(entry).some(([k, v]) => JSON.stringify(old[k]) !== JSON.stringify(v))) log({ type, ...entry }); };
+  if (state.phase === "situation") once("goal", { goal: state.goal });
+  if (state.phase === "speech") once("speech", { text: state.speech.trim() });
+  if (state.phase === "vote") {
+    const o = outcome(), e = effects();
+    log({ type: "vote", perParty: o.perParty, totals: o.totals, result: o.result, agreements: e.outcome.map(({ partner, vote, state: s }) => ({ partner, vote, state: s })) });
+    log({ type: "effects", bars: e.bars, steps: e.steps.map(({ rule, bar, change }) => ({ rule, bar, change })) });
+  }
+  if (state.phase === "effects") once("history", {});
+  if (state.phase === "evaluation") {
+    const { pick, ...answers } = state.answers;
+    once("answers", { pick, answers }); minutes.finish(state.log);
+  }
+}
+
+// ---- Going back. After the vote, everything before it is closed. ----
+const voted = () => !!minutes.last(state.log, "vote");
+const reached = () => (state.phase === "done" ? PHASES.length : Math.max(state.furthest ?? 0, PHASES.indexOf(state.phase)));
+const canGoTo = (i) => state.phase !== "start" && i !== PHASES.indexOf(state.phase) && i <= reached() && i < PHASES.length && (!voted() || i >= AFTER_VOTE);
 
 // ---- Showing a phase ----
 let peek = null; // another party's info box, opened by tapping on the chamber
 function show(keepScroll) {
   const start = state.phase === "start", panel = $("panel"), top = panel.scrollTop;
-  document.body.dataset.phase = state.phase;
+  document.body.dataset.phase = state.phase; document.body.classList.remove("speaking", "review");
   $("start").hidden = !start; panel.hidden = start; $("caption").hidden = true;
+  state.furthest = start ? 0 : reached();
   if (state.phase !== "speech") chamber?.speaker(null);
   if (start) {
     $("counter").hidden = true; both((c) => { c.clearVotes(); c.highlight(); }); fly("intro");
   } else {
     panel.innerHTML = screens[state.phase]();
     panel.scrollTop = keepScroll ? top : 0;
-    panel.classList.remove("enter"); void panel.offsetWidth; panel.classList.add("enter");
+    if (!keepScroll) { panel.classList.remove("enter"); void panel.offsetWidth; panel.classList.add("enter"); }
     if (state.phase === "speech") countWords();
   }
-  const now = PHASES.findIndex(([id]) => id === state.phase);
-  $("steps").innerHTML = PHASES.map(([, name], i) => `<li ${i === now ? 'aria-current="step"' : ""} class="${state.phase === "done" || i < now ? "past" : ""}"><span>${name}</span></li>`).join("");
-  save();
+  drawSteps(); save();
+}
+function drawSteps() {
+  const now = PHASES.indexOf(state.phase);
+  $("steps").innerHTML = PHASES.map((id, i) => `<li class="${i <= reached() ? "past" : ""}"><button type="button" data-go="${id}" ${i === now ? 'aria-current="step"' : ""} ${canGoTo(i) || i === now ? "" : "disabled"}>${t(id)}</button></li>`).join("");
 }
 function go(phase) { peek = null; state.phase = phase; show(); }
 
-function openPeek(id) {
-  if (state.phase === "start") return;
+function openPeek(id, again) {
+  if (state.phase === "start" || document.body.classList.contains("review")) return;
   peek = id;
-  both((c) => c.highlight([id])); fly("party", id);
-  $("panel").innerHTML = `<button class="second" id="unpeek" type="button">Back to ${PHASES.find(([p]) => p === state.phase)?.[1].toLowerCase() ?? "the round"}</button>${infoBox(id)}`;
-  $("panel").scrollTop = 0;
+  if (!again) {
+    if (id !== state.party && !minutes.last(state.log, "read", (e) => e.party === id)) log({ type: "read", party: id });
+    both((c) => c.highlight([id])); fly("party", id);
+  }
+  $("panel").innerHTML = `<button class="second" id="unpeek" type="button">${t("backTo", { phase: t(state.phase === "done" ? "round" : state.phase) })}</button>${infoBox(id)}`;
+  if (!again) $("panel").scrollTop = 0;
+}
+
+// ---- The fixed texts of the page, drawn again after a change of language ----
+function drawFrame() {
+  document.title = t("title");
+  $("start").innerHTML = `<div class="title"><h1 id="start-title">${t("title")}</h1><p>${t("startLead", { n: election.totalSeats })}</p></div>
+  <div class="cards">${groups.map((id, i) => `<button type="button" data-choose="${id}" style="--c:${colours[id]};--i:${i}"><b>${safe(shortName(id))}</b><span lang="${lang}">${safe(lang === "de" ? party[id].nameDe : party[id].nameEn)}</span><strong>${seats[id]}<small> ${t("seats")}</small></strong></button>`).join("")}</div>`;
+  $("guide-button").innerHTML = `<i aria-hidden="true">?</i>${t("guide")}`; $("minutes-button").textContent = t("minutes"); $("options-button").textContent = t("options");
+  $("steps").setAttribute("aria-label", t("stepsLabel")); $("counter").setAttribute("aria-label", t("counterLabel"));
+  document.querySelector("#plan svg").setAttribute("aria-label", t("planLabel")); document.querySelectorAll(".lang").forEach((x) => x.setAttribute("aria-label", t("language")));
+  document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.lang === lang));
+  plates.forEach((x) => { x.querySelector("b").textContent = shortName(x.dataset.plate); });
+  plan.rename();
+}
+const languageSwitch = () => `<div class="lang" role="group" aria-label="${t("language")}">${["de", "en"].map((l) => `<button type="button" data-lang="${l}" lang="${l}" aria-label="${l === "de" ? "Deutsch" : "English"}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
+
+// ---- Large windows: the guide and the minutes ----
+let sheet = null, chosen = null; // which window is open, and which minutes are shown
+function openSheet(kind) {
+  sheet = kind;
+  const top = $("sheet").scrollTop, was = $("sheet").open;
+  $("sheet").innerHTML = `<div class="bar-top">${languageSwitch()}<button type="button" class="x" data-shut>${t("close")}</button></div>${kind === "guide" ? guideHtml() : minutesHtml()}`;
+  if (!was) $("sheet").showModal();
+  $("sheet").scrollTop = was ? top : 0;
+}
+function guideHtml() {
+  const now = PHASES.indexOf(state.phase);
+  return `<h2 id="sheet-title">${safe(tr(guide, "title"))}</h2>${tr(guide, "intro").map((x) => `<p>${safe(x)}</p>`).join("")}
+    <h3>${safe(tr(guide, "stepsTitle"))}</h3><ol class="guide">${PHASES.map((id, i) => `<li class="${i === now ? "now" : ""}"><b>${t(id)}</b><p>${safe(tr(guide.steps[id]))}</p>
+      ${i === now ? `<em>${t("here")}</em>` : canGoTo(i) ? `<button type="button" class="see" data-go="${id}">${t("goBack")}</button>` : voted() && i < AFTER_VOTE && state.phase !== "start" ? `<em class="shut">${t("closedStep")}</em>` : ""}</li>`).join("")}</ol>
+    <h3>${safe(tr(guide, "faqTitle"))}</h3>${guide.faq.map((f) => `<details class="faq"><summary>${safe(tr(f, "question"))}</summary><p>${safe(tr(f, "answer"))}</p></details>`).join("")}`;
+}
+const framed = self !== top; // inside another page, browsers block files and printing
+function minutesHtml() {
+  const list = minutes.all(), m = minutes.find(chosen) ?? minutes.find(state.log) ?? list[0];
+  chosen = m?.id ?? null;
+  const open = framed ? "" : `<label class="file">${t("openFile")}<input type="file" id="open-minutes" accept=".json,application/json" multiple></label>`;
+  if (!m) return `<h2 id="sheet-title">${t("minutes")}</h2><p>${t("minutesNone")}</p>${open}`;
+  return `<div class="tools"><h2 id="sheet-title" class="hide">${t("minutes")}</h2>
+      ${list.length > 1 ? `<select id="choose-minutes" aria-label="${t("minutesChoose")}">${list.map((x) => `<option value="${safe(x.id)}" ${x.id === m.id ? "selected" : ""}>${safe(minutes.label(x))}</option>`).join("")}</select>` : ""}
+      <div class="buttons">${framed ? "" : `<button type="button" id="save-minutes">${t("saveFile")}</button><button type="button" id="print-minutes">${t("print")}</button>`}<button type="button" id="copy-minutes">${t("copy")}</button>${open}</div>
+      <p class="small">${t(framed ? "minutesFramed" : "minutesHint")}</p><p class="hint" id="file-hint" role="alert" hidden></p></div>
+    ${minutes.toHtml(m, true)}${m.id === state.log && state.phase !== "done" ? "" : `<button type="button" class="second" id="delete-minutes">${t("delete")}</button>`}`;
+}
+
+// Shows one entry of the minutes in the chamber: a speech, a vote or the real vote
+function replay(index) {
+  const m = minutes.find(chosen), e = m?.entries[index];
+  if (!e) return;
+  const d = minutes.describe(m, e), num = (n) => Math.max(0, Number(n) || 0), text = d.quote;
+  $("sheet").close(); $("counter").hidden = true;
+  document.body.classList.toggle("speaking", !!text); document.body.classList.add("review");
+  $("caption").hidden = false;
+  $("caption").innerHTML = `<p class="who">${chip(m.party)}</p><p class="${text ? "said" : "vote-line"}">${safe(text ? d.lines[0] : d.head)}</p><button class="second" id="end-review" type="button">${t("backToMinutes")}</button>`;
+  if (text) { both((c) => { c.clearVotes(); c.highlight([m.party]); }); chamber?.speaker(colours[m.party]); return fly("speaker"); }
+  chamber?.speaker(null);
+  const split = e.type === "history" ? minutes.roundOf(m).history.votes : Object.fromEntries(Object.entries(e.perParty ?? {}).map(([id, v]) => [id, { yes: num(v?.yes), no: num(v?.no), abstain: num(v?.abstain) }]));
+  both((c) => { c.highlight(); c.showVotes(split); }); fly("vote");
 }
 
 // Tells the chamber which parts of the window are covered, so that the panel never hides it
 function updateInsets() {
   const box = (id) => $(id).getBoundingClientRect(), top = box("top").bottom;
-  if (state.phase === "start") return chamber?.setInsets({ left: 0, right: 0, top: document.querySelector(".title").getBoundingClientRect().bottom, bottom: innerHeight - document.querySelector(".cards").getBoundingClientRect().top });
   if (!$("caption").hidden) return chamber?.setInsets({ left: 0, right: 0, top, bottom: innerHeight - box("caption").top });
+  if (state.phase === "start") return chamber?.setInsets({ left: 0, right: 0, top: document.querySelector(".title").getBoundingClientRect().bottom, bottom: innerHeight - document.querySelector(".cards").getBoundingClientRect().top });
   const upright = innerWidth < 900, cover = upright ? innerHeight - box("panel").top : 0;
   const counter = $("counter").hidden ? 0 : box("counter").height + 14;
   chamber?.setInsets({ left: 0, right: upright ? 0 : innerWidth - box("panel").left, top, bottom: cover + counter });
 }
 
-function countWords() { const n = wordCount(state.speech); $("words").textContent = `${n} ${n === 1 ? "word" : "words"}`; }
+function countWords() { const n = wordCount(state.speech); $("words").textContent = n === 1 ? t("word") : t("words", { n }); }
 
-let popped = 0;
-function pop(title, html, lang = "en") {
-  $("pop").innerHTML = `<h2 id="pop-title" lang="${lang}">${safe(title)}</h2>${html}<button class="second" data-close type="button">Close</button>`;
+function pop(title, html, language = lang) {
+  $("pop").innerHTML = `<h2 id="pop-title" lang="${language}">${safe(title)}</h2>${html}<button class="second" data-close type="button">${t("close")}</button>`;
   if (!$("pop").open) $("pop").showModal();
 }
 
@@ -272,23 +364,40 @@ function applyView() {
   const flat = state.flat || !chamber;
   $("plan").hidden = !flat; $("stage").hidden = flat; $("plates").hidden = flat; document.body.classList.toggle("flat", flat);
   chamber?.run(!flat); chamber?.setQuality(state.low ? "low" : "high");
-  $("view-button").textContent = flat ? "3D view" : "Flat view"; $("view-button").hidden = !chamber;
-  $("quality-button").textContent = state.low ? "Quality: low" : "Quality: high"; $("quality-button").hidden = flat;
+}
+function openOptions() {
+  const flat = state.flat || !chamber;
+  pop(t("options"), `${chamber ? `<button class="second" id="view-button" type="button">${t(flat ? "to3d" : "to2d")}</button>` : ""}
+    ${flat ? "" : `<button class="second" id="quality-button" type="button">${t(state.low ? "toHigh" : "toLow")}</button>`}
+    ${state.phase === "start" ? "" : `<button class="second" id="reset" type="button">${t("reset")}</button><p class="small">${t("resetNote")}</p>`}`);
 }
 
-// ---- Start screen ----
-$("start").innerHTML = `<div class="title"><h1 id="start-title">Weimar Reichstag</h1><p>${election.totalSeats} seats and no party with a majority. Choose your party and take your seats.</p></div>
-  <div class="cards">${groups.map((id, i) => `<button type="button" data-choose="${id}" style="--c:${colours[id]};--i:${i}"><b>${safe(names[id])}</b><span>${safe(party[id].nameEn)}</span><strong>${seats[id]}<small> seats</small></strong></button>`).join("")}</div>`;
+// Two taps for everything that cannot be undone
+let armed = null;
+function sure(button, text) {
+  if (armed?.button === button && Date.now() - armed.at < 5000) { armed = null; return true; }
+  armed = { button, at: Date.now() }; button.textContent = text; return false;
+}
 
 // ---- One listener for all taps ----
 document.addEventListener("click", async (event) => {
   const b = event.target.closest("button");
   if (!b) return;
   const d = b.dataset;
-  if (d.term) return pop(d.term, `<p>${rich(terms[d.term]?.text ?? "[Fact missing]")}</p>${terms[d.term] ? `<p class="small">Source: ${sourceLink(terms[d.term].source)}</p>` : ""}`, "de");
-  if (d.source) return pop("Source", `<p>${sourceLink(d.source)}</p>`);
+  if (d.lang) {
+    if (d.lang === lang) return;
+    setLang(d.lang); drawFrame();
+    if ($("sheet").open) openSheet(sheet);
+    if (state.phase !== "start") { if (peek) { openPeek(peek, true); drawSteps(); } else show(true); }
+    return;
+  }
+  if (d.term) return pop(d.term, `<p>${rich(terms[d.term] ? tr(terms[d.term]) : "[Fact missing]")}</p>${terms[d.term] ? `<p class="small">${t("source")}: ${sourceLink(terms[d.term].source)}</p>` : ""}`, "de");
+  if (d.source) return pop(t("source"), `<p>${sourceLink(d.source)}</p>`);
   if ("close" in d) return $("pop").close();
-  if (d.choose) { state = { ...fresh(), party: d.choose, flat: state.flat, low: state.low }; return go("chamber"); }
+  if ("shut" in d) return $("sheet").close();
+  if (d.see) return replay(Number(d.see));
+  if (d.go) { if (canGoTo(PHASES.indexOf(d.go))) { $("sheet").close(); go(d.go); } return; }
+  if (d.choose) { state = { ...fresh(), party: d.choose, flat: state.flat, low: state.low, log: minutes.begin(round.id, d.choose) }; chosen = null; return go("chamber"); }
   if (d.plate) return d.plate === state.party && state.phase === "chamber" ? show() : openPeek(d.plate);
   if (d.goal) { state.goal = d.goal; document.querySelectorAll("[data-goal]").forEach((x) => x.setAttribute("aria-pressed", x === b)); return save(); }
   if (d.vote) {
@@ -296,45 +405,63 @@ document.addEventListener("click", async (event) => {
     b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); return;
   }
   if (d.starter) {
-    const t = $("speech"), text = d.starter.replace(/ ?\.\.\./g, " ").trimEnd() + " ";
-    t.value = `${t.value}${t.value && !/\s$/.test(t.value) ? " " : ""}${text}`; state.speech = t.value; countWords(); t.focus(); return save();
+    const area = $("speech"), text = d.starter.replace(/ ?\.\.\./g, " ").trimEnd() + " ";
+    area.value = `${area.value}${area.value && !/\s$/.test(area.value) ? " " : ""}${text}`; state.speech = area.value; countWords(); area.focus(); return save();
   }
+  const m = minutes.find(chosen);
   switch (b.id) {
+    case "guide-button": return openSheet("guide");
+    case "minutes-button": case "minutes-button-2": if (state.log) chosen = state.log; return openSheet("minutes");
+    case "options-button": return openOptions();
     case "unpeek": peek = null; return show();
     case "next": case "call": {
       const problem = missingStep();
-      if (problem) { document.querySelector(".hint")?.remove(); b.insertAdjacentHTML("beforebegin", `<p class="hint" role="alert">${problem}</p>`); return; }
-      const i = PHASES.findIndex(([id]) => id === state.phase);
-      return go(PHASES[i + 1]?.[0] ?? "done");
+      if (problem) { document.querySelector("#panel .hint")?.remove(); b.insertAdjacentHTML("beforebegin", `<p class="hint" role="alert">${problem}</p>`); return; }
+      logPhase();
+      return go(PHASES[PHASES.indexOf(state.phase) + 1] ?? "done");
     }
     case "fill": for (const p of groups) state.votes[p] ??= round.positions[p].line; return show(true);
     case "deliver": {
       if (!state.speech.trim()) return $("speech").focus();
-      $("caption").hidden = false; $("caption").style.setProperty("--c", colours[state.party]);
-      $("caption").innerHTML = `<p class="who">${chip(state.party)}</p><p class="said">${safe(state.speech)}</p><button class="second" id="end-speech" type="button">Back to the text</button>`;
-      document.body.classList.add("speaking"); fly("speaker"); return;
+      logPhase();
+      $("caption").hidden = false;
+      $("caption").innerHTML = `<p class="who">${chip(state.party)}</p><p class="said">${safe(state.speech)}</p><button class="second" id="end-speech" type="button">${t("endSpeech")}</button>`;
+      document.body.classList.add("speaking"); return fly("speaker");
     }
     case "end-speech": $("caption").hidden = true; document.body.classList.remove("speaking"); return fly("speaker");
+    case "end-review": show(); return openSheet("minutes");
     case "replay": return both((c) => c.showVotes(historySplit));
     case "back": return go("evaluation");
-    case "copy": {
-      const rule = rules.rules.find((r) => r.id === state.answers.pick);
-      const text = [`${names[state.party]}, ${round.title}`, "", "Speech", state.speech, ...rules.evaluation.flatMap((q) => ["", q.question, ...(q.pickRule && rule ? [`Rule: ${rule.reason}`] : []), state.answers[q.id] ?? ""])].join("\n");
-      try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { pop("Speech and answers", `<textarea rows="12" readonly>${safe(text)}</textarea>`); }
+    case "copy-minutes":
+      try { await navigator.clipboard.writeText(minutes.toText(m)); b.textContent = t("copied"); } catch { pop(t("minutes"), `<textarea rows="12" readonly>${safe(minutes.toText(m))}</textarea>`); }
       return;
+    case "save-minutes": {
+      const link = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify(m, null, 2)], { type: "application/json" }));
+      link.href = url; link.download = minutes.fileName(m); link.click(); setTimeout(() => URL.revokeObjectURL(url), 60000); return;
     }
-    case "reset": if (Date.now() - popped > 4000) { popped = Date.now(); b.textContent = "Tap again to delete everything"; return; } state = { ...fresh(), flat: state.flat, low: state.low }; return show();
-    case "view-button": state.flat = !state.flat; applyView(); return save();
-    case "quality-button": state.low = !state.low; applyView(); return save();
+    case "print-minutes": $("print").innerHTML = minutes.toHtml(m, false); return window.print();
+    case "delete-minutes": if (sure(b, t("deleteSure"))) { minutes.remove(m.id); chosen = null; openSheet("minutes"); } return;
+    case "reset": if (sure(b, t("resetSure"))) { $("pop").close(); peek = null; state = { ...fresh(), flat: state.flat, low: state.low }; show(); } return;
+    case "view-button": state.flat = !state.flat; applyView(); save(); return $("pop").close();
+    case "quality-button": state.low = !state.low; applyView(); save(); return $("pop").close();
   }
 });
 document.addEventListener("input", (event) => {
-  const t = event.target;
-  if (t.id === "speech") { state.speech = t.value; countWords(); }
-  if (t.dataset.answer) state.answers[t.dataset.answer] = t.value;
-  if (t.id === "pick") state.answers.pick = t.value;
-  if (t.dataset.deal) { state.deals[t.dataset.deal] = t.value; showDeals(); }
+  const el = event.target;
+  if (el.id === "speech") { state.speech = el.value; countWords(); }
+  if (el.dataset.answer) state.answers[el.dataset.answer] = el.value;
+  if (el.id === "pick") state.answers.pick = el.value;
+  if (el.dataset.deal) { state.deals[el.dataset.deal] = el.value; log({ type: "deal", party: el.dataset.deal, vote: el.value }); showDeals(); }
   save();
+});
+document.addEventListener("change", async (event) => {
+  if (event.target.id === "choose-minutes") { chosen = event.target.value; openSheet("minutes"); }
+  if (event.target.id === "open-minutes") {
+    const { first, bad } = await minutes.openFiles([...event.target.files]);
+    if (first) chosen = first;
+    openSheet("minutes");
+    if (bad.length) { const h = $("file-hint"); if (h) { h.hidden = false; h.textContent = t("badFile", { name: bad.join(", ") }); } else pop(t("minutes"), `<p>${safe(t("badFile", { name: bad.join(", ") }))}</p>`); }
+  }
 });
 
 // A short tap on the chamber opens a party. Dragging turns the camera.
@@ -355,6 +482,7 @@ try {
 } catch (error) {
   console.warn("No 3D on this device, showing the flat plan.", error);
 }
+drawFrame();
 applyView();
 show();
 document.body.classList.add("ready");

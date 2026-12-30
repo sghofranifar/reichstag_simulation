@@ -71,12 +71,15 @@
       "nameDe": "Nationalsozialistische Deutsche Arbeiterpartei",
       "nameEn": "National Socialist German Workers' Party",
       "playedBy": "app",
-      "colour": "#6B4A2B"
+      "colour": "#6B4A2B",
+      "note": "Nobody in class speaks for the NSDAP. The app casts its votes, and they follow the printed roll call.",
+      "noteDe": "Niemand im Kurs spricht für die NSDAP. Die App gibt ihre Stimmen ab und folgt dabei der gedruckten Abstimmungsliste."
     },
     {
       "id": "OTH",
       "short": "Others",
-      "nameDe": "Sonstige",
+      "shortDe": "Sonstige",
+      "nameDe": "Sonstige kleine Parteien",
       "nameEn": "Other small parties",
       "playedBy": "app",
       "colour": "#8C8C8C"

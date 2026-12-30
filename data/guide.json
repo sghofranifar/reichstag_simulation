@@ -1,0 +1,107 @@
+{
+  "_help": "The guide behind the button 'How to play'. Every text has a German twin with the ending De.",
+  "title": "How to play",
+  "titleDe": "Spielanleitung",
+  "intro": [
+    "You are the deputies of one party in the Reichstag of 1928. Your group shares one iPad and speaks for this party during the whole round.",
+    "One round deals with one real vote. You negotiate, speak and vote, and then you compare your result with what really happened. There is no score and no winner. At the end you judge how much a simulation like this can explain."
+  ],
+  "introDe": [
+    "Ihr seid die Abgeordneten einer Partei im Reichstag von 1928. Eure Gruppe teilt sich ein iPad und spricht die ganze Runde lang für diese Partei.",
+    "In jeder Runde geht es um eine echte Abstimmung. Ihr verhandelt, redet und stimmt ab. Danach vergleicht ihr euer Ergebnis mit dem, was wirklich geschah. Es gibt keine Punkte und keinen Sieger. Am Ende beurteilt ihr, wie viel eine solche Simulation erklären kann."
+  ],
+  "stepsTitle": "The eight steps of a round",
+  "stepsTitleDe": "Die acht Schritte einer Runde",
+  "steps": {
+    "chamber": {
+      "text": "Read the info box of your party. Tap other parties in the chamber to read theirs.",
+      "textDe": "Lest die Infobox eurer Partei. Tippt im Saal auf andere Parteien, um deren Box zu lesen."
+    },
+    "situation": {
+      "text": "Read what has happened and what the Reichstag has to decide. Choose a goal for your group.",
+      "textDe": "Lest, was passiert ist und worüber der Reichstag entscheiden muss. Wählt ein Ziel für eure Gruppe."
+    },
+    "talks": {
+      "text": "Leave your seats and negotiate face to face. Enter what the other groups promise you.",
+      "textDe": "Steht auf und verhandelt von Angesicht zu Angesicht. Tragt ein, was euch die anderen Gruppen zusagen."
+    },
+    "speech": {
+      "text": "Write a short speech. You can show it in the chamber and read it aloud.",
+      "textDe": "Schreibt eine kurze Rede. Ihr könnt sie im Saal zeigen und vorlesen."
+    },
+    "vote": {
+      "text": "Enter your vote and the votes of the other groups. Then call the vote and watch the cards go up.",
+      "textDe": "Tragt eure Stimme und die Stimmen der anderen Gruppen ein. Lasst dann abstimmen und seht zu, wie die Karten hochgehen."
+    },
+    "effects": {
+      "text": "Four bars show what your decision changes in the model. Every change comes with a reason.",
+      "textDe": "Vier Balken zeigen, was eure Entscheidung im Modell verändert. Zu jeder Änderung gibt es einen Grund."
+    },
+    "history": {
+      "text": "The chamber replays the real vote. Compare it with yours.",
+      "textDe": "Der Saal zeigt die echte Abstimmung. Vergleicht sie mit eurer."
+    },
+    "evaluation": {
+      "text": "Answer four questions about the limits of the simulation.",
+      "textDe": "Beantwortet vier Fragen zu den Grenzen der Simulation."
+    }
+  },
+  "faqTitle": "Questions and answers",
+  "faqTitleDe": "Fragen und Antworten",
+  "faq": [
+    {
+      "question": "Can we go back to an earlier step?",
+      "answer": "Yes. Tap a finished step in the line at the top or in this guide. Once the vote is over, the steps before it are closed, because a vote in parliament cannot be repeated either. You can read them in the minutes.",
+      "questionDe": "Können wir zu einem früheren Schritt zurück?",
+      "answerDe": "Ja. Tippt oben in der Leiste oder in dieser Anleitung auf einen erledigten Schritt. Nach der Abstimmung sind die Schritte davor geschlossen, denn eine Abstimmung wird auch im Parlament nicht einfach wiederholt. Ihr könnt sie im Protokoll nachlesen."
+    },
+    {
+      "question": "Why are some votes blocked?",
+      "answer": "Every party has a party line with red lines. A grey button would break this line. You can use the room that is left, for example an abstention.",
+      "questionDe": "Warum sind manche Stimmen gesperrt?",
+      "answerDe": "Jede Partei hat eine Parteilinie mit roten Linien. Ein grauer Knopf würde diese Linie brechen. Nutzt den Spielraum, der bleibt, zum Beispiel eine Enthaltung."
+    },
+    {
+      "question": "Can we change history?",
+      "answer": "You can reach a different result in this vote. The seats stay as the voters decided in 1928, whatever you do.",
+      "questionDe": "Können wir die Geschichte ändern?",
+      "answerDe": "Ihr könnt in dieser Abstimmung ein anderes Ergebnis erreichen. Die Sitze bleiben so, wie die Wähler 1928 entschieden haben, egal was ihr tut."
+    },
+    {
+      "question": "How do we win?",
+      "answer": "Nobody wins. Look at whether you came closer to your own goal and what it cost you.",
+      "questionDe": "Wie gewinnen wir?",
+      "answerDe": "Niemand gewinnt. Schaut, ob ihr eurem eigenen Ziel näher gekommen seid und was euch das gekostet hat."
+    },
+    {
+      "question": "Where do the numbers in the bars come from?",
+      "answer": "They are assumptions made for this simulation. No source gives such numbers. In the evaluation you choose one rule and judge it.",
+      "questionDe": "Woher kommen die Zahlen in den Balken?",
+      "answerDe": "Sie sind Annahmen für diese Simulation. Keine Quelle nennt solche Zahlen. In der Auswertung wählt ihr eine Regel aus und beurteilt sie."
+    },
+    {
+      "question": "Why can no group play the NSDAP?",
+      "answer": "A speech for the NSDAP would repeat its propaganda in class. You see its seats and its votes in the chamber, and you examine the party from the outside.",
+      "questionDe": "Warum kann keine Gruppe die NSDAP spielen?",
+      "answerDe": "Eine Rede für die NSDAP würde ihre Propaganda im Unterricht wiederholen. Ihr seht ihre Sitze und ihre Stimmen im Saal und untersucht die Partei von außen."
+    },
+    {
+      "question": "What do the small numbers and dotted words mean?",
+      "answer": "A small number shows the source of a sentence. A dotted word is a German term with an explanation. Tap it.",
+      "questionDe": "Was bedeuten die kleinen Zahlen und die gepunkteten Wörter?",
+      "answerDe": "Eine kleine Zahl zeigt die Quelle eines Satzes. Ein gepunktetes Wort ist ein Fachbegriff mit einer Erklärung. Tippt darauf."
+    },
+    {
+      "question": "Who can read our texts?",
+      "answer": "They stay on this iPad and are listed in the minutes. Everybody who uses this iPad can open them, so do not write any names.",
+      "questionDe": "Wer kann unsere Texte lesen?",
+      "answerDe": "Sie bleiben auf diesem iPad und stehen im Protokoll. Alle, die dieses iPad benutzen, können sie öffnen. Schreibt deshalb keine Namen hinein."
+    },
+    {
+      "question": "The picture is slow. What can we do?",
+      "answer": "Open the options and lower the picture quality, or switch to the flat view. Everything works there too.",
+      "questionDe": "Das Bild ruckelt. Was können wir tun?",
+      "answerDe": "Öffnet die Optionen und senkt die Bildqualität oder wechselt zur flachen Ansicht. Dort funktioniert alles genauso."
+    }
+  ]
+}

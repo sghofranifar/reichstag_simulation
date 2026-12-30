@@ -1,53 +1,64 @@
 {
-  "_help": "Scenario for session 1. 'source' points to an id in data/sources.json. 'inferred': true means: our interpretation of that source, because no source states the point in this form.",
+  "_help": "Scenario for session 1. 'source' points to an id in data/sources.json. 'inferred': true means: our interpretation of that source, because no source states the point in this form. Every text has a German twin: 'text' and 'textDe'. Please change both.",
   "id": "session1",
   "title": "Coalition talks and votes",
+  "titleDe": "Koalitionsgespräche und Abstimmungen",
   "period": "1928 to March 1930",
+  "periodDe": "1928 bis März 1930",
   "election": "1928",
   "events": [
     {
       "date": "1928-05-20",
       "text": "Reichstag election. The SPD wins clearly, the DNVP loses heavily, small parties gain.",
+      "textDe": "Reichstagswahl. Die SPD gewinnt klar, die DNVP verliert stark, kleine Parteien legen zu.",
       "source": "bpb-1924"
     },
     {
       "date": "1928-06-28",
       "text": "Hermann Müller (SPD) becomes chancellor. The cabinet has ministers from SPD, Zentrum, DVP, DDP and BVP. Historians call it a [[Große Koalition]].",
+      "textDe": "Hermann Müller (SPD) wird Reichskanzler. Im Kabinett sitzen Minister von SPD, Zentrum, DVP, DDP und BVP. In der Geschichtsschreibung heißt es [[Große Koalition]].",
       "source": "lemo-cabinets"
     },
     {
       "date": "1928-07-05",
       "text": "The Reichstag approves the government's statement: 261 yes, 134 no, 28 abstentions.",
+      "textDe": "Der Reichstag billigt die Regierungserklärung: 261 Ja, 134 Nein, 28 Enthaltungen.",
       "source": "rt-1928-07-05-votes"
     },
     {
       "date": "1928-11-16",
       "text": "The SPD's motion to stop [[Panzerkreuzer A]] fails: 202 yes, 257 no, 8 abstentions.",
+      "textDe": "Der Antrag der SPD, den Bau von [[Panzerkreuzer A]] einzustellen, scheitert: 202 Ja, 257 Nein, 8 Enthaltungen.",
       "source": "rt-1928-11-16-votes"
     },
     {
       "date": "1928-11-16",
       "text": "Because of [[Fraktionszwang]], the SPD ministers vote for this motion and so against the decision of their own cabinet.",
+      "textDe": "Wegen des [[Fraktionszwang|Fraktionszwangs]] stimmen die SPD-Minister für diesen Antrag und damit gegen den Beschluss ihres eigenen Kabinetts.",
       "source": "lemo-cruiser"
     },
     {
       "date": "1929-10-03",
       "text": "Gustav Stresemann (DVP) dies.",
+      "textDe": "Gustav Stresemann (DVP) stirbt.",
       "source": "bpb-1924"
     },
     {
       "date": "1929-12-22",
       "text": "The [[Volksentscheid]] against the [[Young-Plan]] fails: 5.8 million votes in favour, 21 million were needed.",
+      "textDe": "Der [[Volksentscheid]] gegen den [[Young-Plan]] scheitert: 5,8 Millionen Stimmen dafür, nötig waren 21 Millionen.",
       "source": "bpb-1924"
     },
     {
       "date": "1930-03-12",
       "text": "The Reichstag passes the main Young Plan law (law on the Hague Conference): 265 yes, 192 no, 3 abstentions. Ten of the fourteen BVP deputies who took part vote no.",
+      "textDe": "Der Reichstag nimmt das wichtigste Young-Plan-Gesetz an (Gesetz über die Haager Konferenz): 265 Ja, 192 Nein, 3 Enthaltungen. Zehn der vierzehn BVP-Abgeordneten, die teilnehmen, stimmen mit Nein.",
       "source": "rt-1930-03-12-votes"
     },
     {
       "date": "1930-03-27",
       "text": "The coalition breaks over the [[Arbeitslosenversicherung]]. The DVP accepts Brüning's compromise, the SPD rejects it. Müller's cabinet resigns.",
+      "textDe": "Die Koalition zerbricht an der [[Arbeitslosenversicherung]]. Die DVP nimmt Brünings Kompromiss an, die SPD lehnt ihn ab. Das Kabinett Müller tritt zurück.",
       "source": "bpb-1930"
     }
   ],
@@ -56,56 +67,67 @@
       "voters": [
         {
           "text": "The party's strongholds were large cities and industrial districts in northern, western and central Germany.",
+          "textDe": "Ihre Hochburgen hatte die Partei in Großstädten und Industriegebieten in Nord-, West- und Mitteldeutschland.",
           "source": "lemo-kpd"
         },
         {
           "text": "Exact make-up of KPD voters in 1928: [Fact missing]",
+          "textDe": "Genaue Zusammensetzung der KPD-Wählerschaft 1928: [Fakt fehlt]",
           "source": null
         }
       ],
       "programme": [
         {
           "text": "The KPD wanted a revolution on the Soviet model and took its instructions from Moscow.",
+          "textDe": "Die KPD wollte eine Revolution nach sowjetischem Vorbild und bekam ihre Anweisungen aus Moskau.",
           "source": "lemo-kpd"
         },
         {
           "text": "It called for the fall of the bourgeoisie and a dictatorship of the proletariat.",
+          "textDe": "Sie forderte den Sturz der Bourgeoisie und eine Diktatur des Proletariats.",
           "source": "rt-1928-07-04-p72"
         }
       ],
       "redLines": [
         {
           "text": "No coalition with the parties of the middle class.",
+          "textDe": "Keine Koalition mit den bürgerlichen Parteien.",
           "source": "rt-1928-07-04-p68"
         },
         {
           "text": "It rejected the republic, its institutions and its policies on principle.",
+          "textDe": "Die Republik, ihre Institutionen und ihre Politik lehnte sie grundsätzlich ab.",
           "source": "rt-1928-07-04-p67"
         }
       ],
       "negotiable": [
         {
           "text": "Single votes together with others: in November 1928 the KPD voted with the SPD to stop [[Panzerkreuzer A]].",
+          "textDe": "Einzelne Abstimmungen gemeinsam mit anderen: Im November 1928 stimmte die KPD mit der SPD dafür, den Bau von [[Panzerkreuzer A]] einzustellen.",
           "source": "rt-1928-11-16-votes"
         }
       ],
       "priorities": [
         {
           "text": "Win over workers who still followed the SPD.",
+          "textDe": "Arbeiter gewinnen, die noch zur SPD hielten.",
           "source": "rt-1928-07-04-p72"
         },
         {
           "text": "Ban the building of armoured cruisers: the KPD started a [[Volksbegehren]] in 1928, which failed.",
+          "textDe": "Den Bau von Panzerkreuzern verbieten: 1928 leitete die KPD ein [[Volksbegehren]] ein, das scheiterte.",
           "source": "lemo-cruiser"
         }
       ],
       "partners": [
         {
           "text": "None for a government. The KPD refused to join one.",
+          "textDe": "Für eine Regierung keine. Die KPD lehnte jede Beteiligung ab.",
           "source": "rt-1928-07-04-p67"
         },
         {
           "text": "From 1929 it called the governing Social Democrats \"social fascists\" and its main enemy.",
+          "textDe": "Ab 1929 nannte sie die regierenden Sozialdemokraten „Sozialfaschisten“ und ihren „Hauptfeind“.",
           "source": "bpb-1924"
         }
       ],
@@ -113,6 +135,7 @@
         "original": "Die Kommunistische Partei steht diesem Staat, seinen Institutionen und seiner Politik grundsätzlich ablehnend gegenüber. […] Wir sind der Meinung, daß die Koalition mit bürgerlichen Parteien […] nicht den Interessen des Proletariats dient […].",
         "translation": "The Communist Party rejects this state, its institutions and its policies on principle. […] We are of the opinion that a coalition with bourgeois parties […] does not serve the interests of the proletariat […].",
         "origin": "Ewert (KPD) in the Reichstag, 4 July 1928, pp. 67-68. Translation made for this project.",
+        "originDe": "Ewert (KPD) im Reichstag, 4. Juli 1928, S. 67-68. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p68"
       }
     },
@@ -120,64 +143,77 @@
       "voters": [
         {
           "text": "The SPD was the party of employees and had to show clearly that it stood for their interests.",
+          "textDe": "Die SPD war die Partei der Arbeitnehmer und musste klar zeigen, dass sie deren Interessen vertrat.",
           "source": "bpb-1924"
         },
         {
           "text": "Exact make-up of SPD voters in 1928: [Fact missing]",
+          "textDe": "Genaue Zusammensetzung der SPD-Wählerschaft 1928: [Fakt fehlt]",
           "source": null
         }
       ],
       "programme": [
         {
           "text": "A clear commitment to the republic and to democracy.",
+          "textDe": "Ein klares Bekenntnis zur Republik und zur Demokratie.",
           "source": "rt-1928-07-04-p55"
         },
         {
           "text": "Peace with the former enemies and an end to the occupation of German territory.",
+          "textDe": "Frieden mit den früheren Kriegsgegnern und ein Ende der Besetzung deutschen Gebiets.",
           "source": "rt-1928-07-04-p55"
         },
         {
           "text": "Its slogan in the 1928 campaign was \"Kinderspeisung statt Panzerkreuzer\" (school meals instead of an armoured cruiser).",
+          "textDe": "Ihre Parole im Wahlkampf 1928 lautete „Kinderspeisung statt Panzerkreuzer“.",
           "source": "lemo-cruiser"
         }
       ],
       "redLines": [
         {
           "text": "No cuts to unemployment benefits.",
+          "textDe": "Keine Kürzung der Arbeitslosenunterstützung.",
           "source": "bpb-1930"
         },
         {
           "text": "No public action by state servants that turns against the Weimar constitution.",
+          "textDe": "Keine öffentlichen Handlungen von Staatsdienern gegen die Weimarer Verfassung.",
           "source": "rt-1928-07-04-p55"
         }
       ],
       "negotiable": [
         {
           "text": "The cruiser: SPD ministers agreed to it in cabinet, although the party had campaigned against it.",
+          "textDe": "Der Panzerkreuzer: Die SPD-Minister stimmten ihm im Kabinett zu, obwohl die Partei im Wahlkampf dagegen gewesen war.",
           "source": "bpb-1924"
         },
         {
           "text": "How to pay for the [[Arbeitslosenversicherung]]: the SPD proposed raising contributions by half a percentage point.",
+          "textDe": "Die Finanzierung der [[Arbeitslosenversicherung]]: Die SPD schlug vor, die Beiträge um einen halben Prozentpunkt zu erhöhen.",
           "source": "lemo-insurance"
         }
       ],
       "priorities": [
         {
           "text": "Keep up the social duties of the state.",
+          "textDe": "Die sozialen Pflichten des Staates erhalten.",
           "source": "lemo-insurance"
         },
         {
           "text": "Results for working people.",
+          "textDe": "Ergebnisse für die arbeitende Bevölkerung.",
           "source": "rt-1928-07-04-p55"
         }
       ],
       "partners": [
         {
           "text": "Zentrum, BVP, DDP and DVP: these parties governed with the SPD from June 1928.",
+          "textDe": "Zentrum, BVP, DDP und DVP: Diese Parteien regierten ab Juni 1928 mit der SPD.",
           "source": "bpb-1924"
         },
         {
           "text": "The left wing of the SPD rejected coalitions on principle.",
+          "textDe": "Der linke Flügel der SPD lehnte Koalitionen grundsätzlich ab.",
           "source": "bpb-1924"
         }
       ],
@@ -185,6 +221,7 @@
         "original": "Das Volk hat gesprochen. Und wenn auch sein Votum infolge der unheilvollen Vielzahl von Parteien und Gruppen nicht durchaus eindeutig genannt werden kann, so steht doch das Eine unbedingt fest: daß es gesprochen und entschieden hat gegen das, was wir den Bürgerblock nannten.",
         "translation": "The people have spoken. And even if their vote cannot be called entirely clear, because of the disastrous number of parties and groups, one thing is certain: they have spoken and decided against what we called the Bürgerblock.",
         "origin": "Breitscheid (SPD) in the Reichstag, 4 July 1928, p. 50. Translation made for this project.",
+        "originDe": "Breitscheid (SPD) im Reichstag, 4. Juli 1928, S. 50. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p50"
       }
     },
@@ -192,61 +229,73 @@
       "voters": [
         {
           "text": "Educated middle class, senior employees and civil servants, industrialists (mainly chemicals and electrical goods), small business owners and liberal Jews. This describes the party when it was founded.",
+          "textDe": "Bildungsbürger, leitende Angestellte und Beamte, Industrielle (vor allem aus der Chemie- und Elektroindustrie), Mittelständler und liberale Juden. Diese Beschreibung gilt für die Gründungszeit der Partei.",
           "source": "bpb-1918"
         }
       ],
       "programme": [
         {
           "text": "No other party identified so fully with the parliamentary democracy of Weimar.",
+          "textDe": "Keine andere Partei stand so uneingeschränkt zur parlamentarischen Demokratie von Weimar.",
           "source": "lemo-ddp"
         },
         {
           "text": "Private enterprise, with the right of the state to step in.",
+          "textDe": "Privatwirtschaft, in die der Staat eingreifen darf.",
           "source": "lemo-ddp"
         },
         {
           "text": "Support for the League of Nations as a place to settle conflicts peacefully.",
+          "textDe": "Unterstützung für den Völkerbund als Ort, an dem Konflikte friedlich gelöst werden.",
           "source": "lemo-ddp"
         }
       ],
       "redLines": [
         {
           "text": "Nothing that weakens the parliamentary republic.",
+          "textDe": "Nichts, was die parlamentarische Republik schwächt.",
           "source": "lemo-ddp",
           "inferred": true
         },
         {
           "text": "No coalition with the DNVP: the two parties were unable to govern together.",
+          "textDe": "Keine Koalition mit der DNVP: Die beiden Parteien konnten nicht gemeinsam regieren.",
           "source": "bpb-1924"
         }
       ],
       "negotiable": [
         {
           "text": "Social policy: the DDP looked for a balance between workers and the middle class by working with the SPD.",
+          "textDe": "Sozialpolitik: Die DDP suchte durch die Zusammenarbeit mit der SPD einen Ausgleich zwischen Arbeiterschaft und Bürgertum.",
           "source": "lemo-ddp"
         },
         {
           "text": "The cruiser: all DDP deputies who took part voted against stopping it.",
+          "textDe": "Der Panzerkreuzer: Alle DDP-Abgeordneten, die teilnahmen, stimmten gegen den Baustopp.",
           "source": "rt-1928-11-16-votes"
         }
       ],
       "priorities": [
         {
           "text": "A chancellor who chooses his own ministers. The parliamentary groups should not vote on persons.",
+          "textDe": "Ein Kanzler, der seine Minister selbst auswählt. Die Fraktionen sollen nicht über Personen abstimmen.",
           "source": "rt-1928-07-04-p78"
         },
         {
           "text": "A clear separation of state and church, also in schools.",
+          "textDe": "Eine klare Trennung von Staat und Kirche, auch in der Schule.",
           "source": "lemo-ddp"
         }
       ],
       "partners": [
         {
           "text": "SPD and Zentrum: the three parties had formed the Weimar Coalition in 1919.",
+          "textDe": "SPD und Zentrum: Die drei Parteien hatten 1919 die Weimarer Koalition gebildet.",
           "source": "lemo-ddp"
         },
         {
           "text": "DVP and BVP, which governed with the DDP from June 1928.",
+          "textDe": "DVP und BVP, die ab Juni 1928 mit der DDP regierten.",
           "source": "bpb-1924"
         }
       ],
@@ -254,6 +303,7 @@
         "original": "Fraktionen sind die Hüter und Schützer der eigenen Programme, und wenn in Fraktionsverhandlungen Kompromisse abgeschlossen werden sollen, ist das eine schwere Arbeit.",
         "translation": "Parliamentary groups are the guardians and protectors of their own programmes, and when compromises are to be made in talks between them, that is hard work.",
         "origin": "Haas (DDP) in the Reichstag, 4 July 1928, p. 78. Translation made for this project.",
+        "originDe": "Haas (DDP) im Reichstag, 4. Juli 1928, S. 78. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p78"
       }
     },
@@ -261,60 +311,72 @@
       "voters": [
         {
           "text": "Catholics of all social classes, from noble landowners to members of Christian trade unions.",
+          "textDe": "Katholiken aller Schichten, vom adligen Großgrundbesitzer bis zum christlichen Gewerkschafter.",
           "source": "bpb-1918"
         }
       ],
       "programme": [
         {
           "text": "The party of political Catholicism. It accepted the republic and helped to build it.",
+          "textDe": "Die Partei des politischen Katholizismus. Sie akzeptierte die Republik und half, sie aufzubauen.",
           "source": "lemo-zentrum"
         },
         {
           "text": "Protection of the family, of parents' rights and of the churches.",
+          "textDe": "Schutz der Familie, des Elternrechts und der Kirchen.",
           "source": "rt-1928-07-04-p66"
         },
         {
           "text": "A foreign policy of peaceful understanding.",
+          "textDe": "Eine Außenpolitik der friedlichen Verständigung.",
           "source": "rt-1928-07-04-p65"
         }
       ],
       "redLines": [
         {
           "text": "No school law that ignores freedom of conscience and parents' rights.",
+          "textDe": "Kein Schulgesetz, das Gewissensfreiheit und Elternrecht missachtet.",
           "source": "rt-1928-07-04-p66"
         },
         {
           "text": "No easier divorce and no weaker abortion law.",
+          "textDe": "Keine Erleichterung der Ehescheidung und keine Lockerung des Abtreibungsverbots.",
           "source": "rt-1928-07-04-p66"
         }
       ],
       "negotiable": [
         {
           "text": "Coalition partners: the Zentrum had governed with the left and with the right.",
+          "textDe": "Koalitionspartner: Das Zentrum hatte mit der Linken und mit der Rechten regiert.",
           "source": "lemo-zentrum"
         },
         {
           "text": "The [[Arbeitslosenversicherung]]: in March 1930 Brüning (Zentrum) proposed to postpone the main decision.",
+          "textDe": "Die [[Arbeitslosenversicherung]]: Im März 1930 schlug Brüning (Zentrum) vor, die Hauptentscheidung zu vertagen.",
           "source": "bpb-1930"
         }
       ],
       "priorities": [
         {
           "text": "Tariffs to protect German farming.",
+          "textDe": "Zölle zum Schutz der deutschen Landwirtschaft.",
           "source": "rt-1928-07-04-p66"
         },
         {
           "text": "Reform of the electoral system. The Zentrum named this aim in the Reichstag in July 1928.",
+          "textDe": "Reform des Wahlrechts. Dieses Ziel nannte das Zentrum im Juli 1928 im Reichstag.",
           "source": "rt-1928-07-04-p65"
         }
       ],
       "partners": [
         {
           "text": "SPD, DDP, DVP and BVP.",
+          "textDe": "SPD, DDP, DVP und BVP.",
           "source": "bpb-1924"
         },
         {
           "text": "From December 1928 the conservative Ludwig Kaas led the party, and the wing that was friendly to the SPD lost influence.",
+          "textDe": "Ab Dezember 1928 führte der konservative Ludwig Kaas die Partei. Der SPD-freundliche Flügel verlor an Einfluss.",
           "source": "bpb-1924"
         }
       ],
@@ -322,6 +384,7 @@
         "original": "Die Zentrumsfraktion wird keiner Lösung dieser für die innere Volksentwicklung entscheidenden Frage zustimmen, die nicht der in der Reichsverfassung gewährleisteten Gewissensfreiheit und dem Elternrecht entspricht.",
         "translation": "The Zentrum group will not agree to any solution of this question [schools], which is decisive for the inner development of the people, unless it respects the freedom of conscience guaranteed in the constitution and the rights of parents.",
         "origin": "Perlitius (Zentrum) in the Reichstag, 4 July 1928, p. 66. Translation made for this project.",
+        "originDe": "Perlitius (Zentrum) im Reichstag, 4. Juli 1928, S. 66. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p66"
       }
     },
@@ -329,53 +392,63 @@
       "voters": [
         {
           "text": "Bavaria only. The BVP was the strongest party there, with over 30% in most elections of the 1920s and over 50% in the Oberpfalz region.",
+          "textDe": "Nur in Bayern. Dort war die BVP die stärkste Partei, mit über 30 % bei den meisten Wahlen der 1920er Jahre und über 50 % in der Oberpfalz.",
           "source": "lemo-bvp"
         }
       ],
       "programme": [
         {
           "text": "Conservative and Catholic, with strong rights for the German states.",
+          "textDe": "Konservativ und katholisch, mit starken Rechten für die Länder.",
           "source": "lemo-bvp"
         },
         {
           "text": "It accepted the republic in principle but preferred a loose union of states.",
+          "textDe": "Sie akzeptierte die Republik im Grundsatz, wünschte sich aber einen lockeren Bund der Länder.",
           "source": "lemo-bvp"
         }
       ],
       "redLines": [
         {
           "text": "No further loss of Bavarian rights to the central government.",
+          "textDe": "Kein weiterer Verlust bayerischer Rechte an das Reich.",
           "source": "lemo-bvp",
           "inferred": true
         },
         {
           "text": "No duty to support the whole government programme: the BVP said it was not bound by it.",
+          "textDe": "Keine Pflicht, das ganze Regierungsprogramm mitzutragen: Die BVP erklärte, sie sei nicht daran gebunden.",
           "source": "rt-1928-07-04-p82"
         }
       ],
       "negotiable": [
         {
           "text": "Support case by case, depending on how far a measure fits BVP principles.",
+          "textDe": "Unterstützung von Fall zu Fall, je nachdem, wie gut eine Maßnahme zu den Grundsätzen der BVP passt.",
           "source": "rt-1928-07-04-p82"
         },
         {
           "text": "All BVP deputies who took part approved the Müller government on 5 July 1928.",
+          "textDe": "Alle BVP-Abgeordneten, die teilnahmen, billigten am 5. Juli 1928 die Regierung Müller.",
           "source": "rt-1928-07-05-votes"
         }
       ],
       "priorities": [
         {
           "text": "Its own principles in culture, the structure of the state and the economy.",
+          "textDe": "Die eigenen Grundsätze in Kultur, Staatsaufbau und Wirtschaft.",
           "source": "rt-1928-07-04-p82"
         }
       ],
       "partners": [
         {
           "text": "Zentrum: the two parties agreed to work together in the Reichstag from November 1927.",
+          "textDe": "Zentrum: Beide Parteien vereinbarten ab November 1927 eine Zusammenarbeit im Reichstag.",
           "source": "lemo-bvp"
         },
         {
           "text": "In the early 1920s the BVP preferred a conservative government without the SPD.",
+          "textDe": "Anfang der 1920er Jahre bevorzugte die BVP eine konservative Regierung ohne die SPD.",
           "source": "lemo-bvp"
         }
       ],
@@ -383,6 +456,7 @@
         "original": "Die neue Reichsregierung hat sich nicht als Koalitionsregierung, sondern als Kabinett der Persönlichkeiten konstituiert. Es ist also den Parteien, die durch Persönlichkeiten im Kabinett vertreten sind, keine koalitionsmäßige Bindung an das Programm auferlegt […].",
         "translation": "The new government has been set up as a cabinet of personalities and not as a coalition government. The parties represented in the cabinet by personalities are therefore not bound to the programme as coalition partners would be […].",
         "origin": "Leicht (BVP) in the Reichstag, 4 July 1928, p. 82. Translation made for this project.",
+        "originDe": "Leicht (BVP) im Reichstag, 4. Juli 1928, S. 82. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p82"
       }
     },
@@ -390,52 +464,62 @@
       "voters": [
         {
           "text": "Parts of the educated middle class, of industry (above all heavy industry) and of the [[Mittelstand]] that favoured free markets and the monarchy. This describes the party when it was founded.",
+          "textDe": "Teile des Bildungsbürgertums, der Industrie (vor allem der Schwerindustrie) und des [[Mittelstand|Mittelstands]], die für freie Märkte und die Monarchie waren. Diese Beschreibung gilt für die Gründungszeit der Partei.",
           "source": "bpb-1918"
         }
       ],
       "programme": [
         {
           "text": "Economic liberalism and the interests of large industry.",
+          "textDe": "Wirtschaftsliberalismus und die Interessen der Großindustrie.",
           "source": "bpb-1924"
         },
         {
           "text": "Its leader Gustav Stresemann was foreign minister until his death in October 1929 and worked for understanding with the Allies.",
+          "textDe": "Ihr Vorsitzender Gustav Stresemann war bis zu seinem Tod im Oktober 1929 Außenminister und arbeitete für die Verständigung mit den Alliierten.",
           "source": "lemo-dvp"
         }
       ],
       "redLines": [
         {
           "text": "No higher contributions to the [[Arbeitslosenversicherung]], because employers would pay part of them.",
+          "textDe": "Keine höheren Beiträge zur [[Arbeitslosenversicherung]], weil die Arbeitgeber einen Teil davon zahlen müssten.",
           "source": "lemo-insurance"
         }
       ],
       "negotiable": [
         {
           "text": "Working with the SPD: Stresemann overcame strong resistance in his own party.",
+          "textDe": "Zusammenarbeit mit der SPD: Stresemann überwand starken Widerstand in der eigenen Partei.",
           "source": "bpb-1924"
         },
         {
           "text": "In March 1930 the DVP accepted Brüning's proposal to postpone the main decision.",
+          "textDe": "Im März 1930 nahm die DVP Brünings Vorschlag an, die Hauptentscheidung zu vertagen.",
           "source": "bpb-1930"
         }
       ],
       "priorities": [
         {
           "text": "A simpler administration and a new relationship between Prussia and the Reich.",
+          "textDe": "Eine einfachere Verwaltung und ein neues Verhältnis zwischen Preußen und dem Reich.",
           "source": "rt-1928-07-04-p73"
         },
         {
           "text": "Lower benefits to balance the insurance fund.",
+          "textDe": "Niedrigere Leistungen, um die Versicherungskasse auszugleichen.",
           "source": "lemo-insurance"
         }
       ],
       "partners": [
         {
           "text": "Zentrum, DDP and BVP, and the SPD while Stresemann led the party.",
+          "textDe": "Zentrum, DDP und BVP sowie die SPD, solange Stresemann die Partei führte.",
           "source": "bpb-1924"
         },
         {
           "text": "From December 1929 the party leader was Ernst Scholz, who was close to industry. The conflict with the SPD grew sharper.",
+          "textDe": "Ab Dezember 1929 war Ernst Scholz Parteivorsitzender, der der Industrie nahestand. Der Konflikt mit der SPD verschärfte sich.",
           "source": "bpb-1924"
         }
       ],
@@ -443,6 +527,7 @@
         "original": "[…] so ergibt sich eins ganz klar, nämlich daß eine Koalition oder auch eine losere Gemeinschaft selbstverständlich immer den Stempel des Kompromisses an sich trägt.",
         "translation": "[…] one thing becomes very clear, namely that a coalition, or even a looser partnership, naturally always bears the stamp of compromise.",
         "origin": "Scholz (DVP) in the Reichstag, 4 July 1928, p. 77. Translation made for this project.",
+        "originDe": "Scholz (DVP) im Reichstag, 4. Juli 1928, S. 77. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p77"
       }
     },
@@ -450,60 +535,72 @@
       "voters": [
         {
           "text": "Officers, civil servants, employees, academics, small business owners and farmers. Large landowners from the east and heavy industry set the tone. This describes the party when it was founded.",
+          "textDe": "Offiziere, Beamte, Angestellte, Akademiker, Mittelständler und Bauern. Ostelbische Großgrundbesitzer und die Schwerindustrie gaben den Ton an. Diese Beschreibung gilt für die Gründungszeit der Partei.",
           "source": "bpb-1918"
         }
       ],
       "programme": [
         {
           "text": "The DNVP was nationalist, conservative and antisemitic. It rejected the republic and democracy.",
+          "textDe": "Die DNVP war nationalistisch, konservativ und antisemitisch. Republik und Demokratie lehnte sie ab.",
           "source": "bpb-1918"
         },
         {
           "text": "It wanted the Hohenzollern monarchy back.",
+          "textDe": "Sie wollte die Monarchie der Hohenzollern zurück.",
           "source": "bpb-1918"
         },
         {
           "text": "It wanted the Treaty of Versailles cancelled.",
+          "textDe": "Sie wollte den Versailler Vertrag aufheben.",
           "source": "lemo-dnvp"
         }
       ],
       "redLines": [
         {
           "text": "No support for a government led by the SPD: the DNVP saw itself in sharp opposition to it.",
+          "textDe": "Keine Unterstützung für eine Regierung unter Führung der SPD: Die DNVP sah sich in scharfem Gegensatz zu ihr.",
           "source": "rt-1928-07-04-p65"
         },
         {
           "text": "No acceptance of the [[Young-Plan]].",
+          "textDe": "Keine Zustimmung zum [[Young-Plan]].",
           "source": "lemo-dnvp"
         }
       ],
       "negotiable": [
         {
           "text": "Governing inside the system: the DNVP had ministers in 1925 and in 1927/28.",
+          "textDe": "Mitregieren innerhalb des Systems: Die DNVP stellte 1925 und 1927/28 Minister.",
           "source": "lemo-dnvp"
         },
         {
           "text": "Single votes: the DNVP voted with the parties of the centre against stopping the cruiser.",
+          "textDe": "Einzelne Abstimmungen: Die DNVP stimmte mit den Parteien der Mitte gegen den Baustopp beim Panzerkreuzer.",
           "source": "rt-1928-11-16-votes"
         }
       ],
       "priorities": [
         {
           "text": "A school law on a Christian basis.",
+          "textDe": "Ein Schulgesetz auf christlicher Grundlage.",
           "source": "rt-1928-07-04-p65"
         },
         {
           "text": "From October 1928 Alfred Hugenberg led the party into strict opposition to the republic.",
+          "textDe": "Ab Oktober 1928 führte Alfred Hugenberg die Partei in die strikte Opposition zur Republik.",
           "source": "bpb-1924"
         }
       ],
       "partners": [
         {
           "text": "Zentrum, BVP and DVP: together they had formed the [[Bürgerblock]] government before 1928.",
+          "textDe": "Zentrum, BVP und DVP: Gemeinsam hatten sie vor 1928 die [[Bürgerblock]]-Regierung gebildet.",
           "source": "bpb-1924"
         },
         {
           "text": "In 1929 the DNVP campaigned with the NSDAP against the Young Plan. This helped the NSDAP to become known across the country.",
+          "textDe": "1929 warb die DNVP zusammen mit der NSDAP gegen den Young-Plan. Das half der NSDAP, im ganzen Land bekannt zu werden.",
           "source": "bpb-1924"
         }
       ],
@@ -511,6 +608,7 @@
         "original": "Wir verzichten nicht auf die Betonung des nationalen Standpunktes in dem Bewußtsein, daß wir auch damit in starkem Gegensatz zu der internationalen, jetzt führenden Sozialdemokratie stehen.",
         "translation": "We will not give up stressing the national point of view, and we are aware that this too places us in strong opposition to the international Social Democrats who now lead.",
         "origin": "Graf von Westarp (DNVP) in the Reichstag, 4 July 1928, p. 65. Translation made for this project.",
+        "originDe": "Graf von Westarp (DNVP) im Reichstag, 4. Juli 1928, S. 65. Die englische Übersetzung wurde für dieses Projekt angefertigt.",
         "source": "rt-1928-07-04-p65"
       }
     }
@@ -520,24 +618,30 @@
       "id": "cruiser",
       "number": 1,
       "title": "The cruiser vote",
+      "titleDe": "Die Abstimmung über den Panzerkreuzer",
       "date": "1928-11-16",
       "motion": "The Reichstag asks the government to stop building [[Panzerkreuzer A]].",
+      "motionDe": "Der Reichstag ersucht die Regierung, den Bau von [[Panzerkreuzer A]] einzustellen.",
       "motionSource": "rt-1928-11-16-votes",
       "situation": [
         {
           "text": "In the 1928 campaign the SPD criticised the plan to build the cruiser. Its slogan was \"Kinderspeisung statt Panzerkreuzer\" (school meals instead of an armoured cruiser).",
+          "textDe": "Im Wahlkampf 1928 kritisierte die SPD den geplanten Bau des Panzerkreuzers. Ihre Parole lautete „Kinderspeisung statt Panzerkreuzer“.",
           "source": "lemo-cruiser"
         },
         {
           "text": "After the election the new cabinet under Hermann Müller (SPD) agreed to build the ship, in order to avoid a government crisis.",
+          "textDe": "Nach der Wahl stimmte das neue Kabinett unter Hermann Müller (SPD) dem Bau des Schiffs zu, um eine Regierungskrise zu vermeiden.",
           "source": "lemo-cruiser"
         },
         {
           "text": "Many SPD members were outraged. Under this pressure the SPD group now asks the Reichstag to stop the construction.",
+          "textDe": "Viele SPD-Mitglieder waren empört. Unter diesem Druck beantragt die SPD-Fraktion nun im Reichstag, den Bau einzustellen.",
           "source": "lemo-cruiser"
         },
         {
           "text": "The military value of the ship was doubtful, and it was very expensive.",
+          "textDe": "Der militärische Wert des Schiffs war fraglich, und es war sehr teuer.",
           "source": "lemo-cruiser"
         }
       ],
@@ -548,7 +652,8 @@
           "open": [
             "abstain"
           ],
-          "reason": "The KPD wanted to ban armoured cruisers."
+          "reason": "The KPD wanted to ban armoured cruisers.",
+          "reasonDe": "Die KPD wollte Panzerkreuzer verbieten."
         },
         "SPD": {
           "line": "yes",
@@ -556,21 +661,24 @@
             "abstain",
             "no"
           ],
-          "reason": "The SPD had campaigned against the cruiser, but its ministers had agreed to it."
+          "reason": "The SPD had campaigned against the cruiser, but its ministers had agreed to it.",
+          "reasonDe": "Die SPD war im Wahlkampf gegen den Panzerkreuzer, ihre Minister hatten ihm aber zugestimmt."
         },
         "DDP": {
           "line": "no",
           "open": [
             "abstain"
           ],
-          "reason": "The DDP holds to the decision of the cabinet."
+          "reason": "The DDP holds to the decision of the cabinet.",
+          "reasonDe": "Die DDP hält am Beschluss des Kabinetts fest."
         },
         "Z": {
           "line": "no",
           "open": [
             "abstain"
           ],
-          "reason": "The Zentrum holds to the decision of the cabinet."
+          "reason": "The Zentrum holds to the decision of the cabinet.",
+          "reasonDe": "Das Zentrum hält am Beschluss des Kabinetts fest."
         },
         "BVP": {
           "line": "no",
@@ -578,19 +686,22 @@
             "abstain",
             "yes"
           ],
-          "reason": "The BVP decides case by case and is not bound to the government programme."
+          "reason": "The BVP decides case by case and is not bound to the government programme.",
+          "reasonDe": "Die BVP entscheidet von Fall zu Fall und ist nicht an das Regierungsprogramm gebunden."
         },
         "DVP": {
           "line": "no",
           "open": [
             "abstain"
           ],
-          "reason": "The DVP holds to the decision of the cabinet."
+          "reason": "The DVP holds to the decision of the cabinet.",
+          "reasonDe": "Die DVP hält am Beschluss des Kabinetts fest."
         },
         "DNVP": {
           "line": "no",
           "open": [],
-          "reason": "The DNVP wants the ship to be built."
+          "reason": "The DNVP wants the ship to be built.",
+          "reasonDe": "Die DNVP will, dass das Schiff gebaut wird."
         }
       },
       "_help_appVotes": "Votes of the parties that the app plays, for all seats of the election table. Others: the eight deputies of the Bauernpartei abstained in the roll call, the rest is counted as no.",
@@ -612,8 +723,17 @@
         "The government has decided ... We believe ...",
         "We ask the other parties to consider ..."
       ],
+      "speechStartersDe": [
+        "Meine Damen und Herren, unsere Partei ...",
+        "Vor der Wahl haben wir unseren Wählern gesagt ...",
+        "Die Regierung hat beschlossen ... Wir meinen ...",
+        "Wir bitten die anderen Parteien zu bedenken ..."
+      ],
       "speechNotes": {
         "DNVP": "Argue from the party's positions on the monarchy, Versailles, defence and the coalition. Do not write or perform antisemitic statements. Name the party's antisemitism in your evaluation instead."
+      },
+      "speechNotesDe": {
+        "DNVP": "Argumentiert mit den Positionen der Partei zu Monarchie, Versailles, Verteidigung und Koalition. Schreibt und sprecht keine antisemitischen Aussagen. Benennt den Antisemitismus der Partei stattdessen in eurer Auswertung."
       },
       "history": {
         "source": "rt-1928-11-16-votes",
@@ -688,18 +808,22 @@
         "facts": [
           {
             "text": "The motion failed: 202 yes, 257 no, 8 abstentions.",
+            "textDe": "Der Antrag scheiterte: 202 Ja, 257 Nein, 8 Enthaltungen.",
             "source": "rt-1928-11-16-votes"
           },
           {
             "text": "The SPD ministers had to vote with their group, against the decision of their own cabinet.",
+            "textDe": "Die SPD-Minister mussten mit ihrer Fraktion stimmen und damit gegen den Beschluss ihres eigenen Kabinetts.",
             "source": "lemo-cruiser"
           },
           {
             "text": "A government crisis was avoided, but many people accused the SPD of hypocrisy.",
+            "textDe": "Eine Regierungskrise wurde vermieden, aber viele warfen der SPD Heuchelei vor.",
             "source": "lemo-cruiser"
           },
           {
             "text": "The groups in the chamber differed a little from the election table. The DNVP group had 78 members in this roll call, the election table gives the party 73 seats.",
+            "textDe": "Die Fraktionen im Saal wichen etwas von der Wahltabelle ab. Die DNVP-Fraktion hatte bei dieser namentlichen Abstimmung 78 Mitglieder, die Wahltabelle nennt 73 Sitze.",
             "source": "rt-1928-11-16-votes"
           }
         ]
